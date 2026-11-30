@@ -10,6 +10,9 @@ function start(){
  if(loaded)return;
  loaded=true;
  window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments);}
+ gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+ gtag("consent","update",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
  window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
  const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+id;document.head.appendChild(s);
 }
@@ -19,6 +22,7 @@ function set(v){
  panel.hidden=true;
  if(v==="yes")start();
  else if(was==="yes"||loaded){
+  if(window.dataLayer){(function(){window.dataLayer.push(arguments);})("consent","update",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});}
   document.cookie.split(";").forEach(c=>{const n=c.split("=")[0].trim();if(/^(_ga|_gid|_gat|_gac|_gcl)/.test(n)){for(const d of ["", "; domain="+location.hostname, "; domain=.foreverypath.com"]){document.cookie=n+"=; Max-Age=0; path=/"+d;}}});
   location.reload();
  }

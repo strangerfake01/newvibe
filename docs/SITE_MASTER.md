@@ -1,10 +1,10 @@
 # FOR EVERY PATH / DIÓFA MŰHELY — AZ OLDAL TELJES RENDSZERDOKUMENTÁCIÓJA
 
 > **Master documentation · magyar · 2026-11-21**  
-> **Repository:** [`880rzz/newvibe`](https://github.com/880rzz/newvibe)  
+> **Repository:** [`strangerfake01/newvibe`](https://github.com/strangerfake01/newvibe)  
 > **#24 javítás kiinduló commitja:** `0fca811b80e21a700495ac4615718e75e04f6ae8`  
 > **#27 funkcionális kiadás (GitHub Pages + statikus CI):** `9065c114bcbf7693d0afd724e4e5da07127195b6`  
-> **Jelenlegi kanonikus host:** https://880rzz.github.io/newvibe/  
+> **Jelenlegi kanonikus host:** https://www.foreverypath.com/  
 > **Tervezett, még be nem kötött domain:** `foreverypath.com`  
 > **Nyelvek:** angol (EN), magyar (HU), német (DE), francia (FR)  
 > **Alkotó / kiadói kapcsolattartó:** Sajbán-Frőhner Alexandra  
@@ -62,7 +62,7 @@ Az öt másodperces érthetőség **dizájncél**, nem eddig mért felhasználó
 
 ## 3. Információarchitektúra, oldaltípusok és URL-ek
 
-**Kanonikus bázis:** `https://880rzz.github.io/newvibe/`.
+**Kanonikus bázis:** `https://www.foreverypath.com/`.
 
 | Oldaltípus | EN | HU | DE | FR |
 | --- | --- | --- | --- | --- |
@@ -298,7 +298,7 @@ A #20 kiadás nyolc önálló, kéziratokhoz kapcsolt SVG-jelenetet és Alexandr
 
 ### 2026-11-21 — az eredeti termékkártya szerkezetének visszaállítása (9 kiadvány × 4 nyelv)
 
-**Történeti forrás:** a 880rzz/newvibe korai termékkártyája és bemutatója: ff44da034440, a későbbi e-mailes előrendelésre bővített változat: 6c67587d409a. Az eredeti három kérdés — Kinek szól? Mi van benne? Hogyan használd? — megmarad mind a 36 lokalizált termékoldalon.
+**Történeti forrás:** a strangerfake01/newvibe korai termékkártyája és bemutatója: ff44da034440, a későbbi e-mailes előrendelésre bővített változat: 6c67587d409a. Az eredeti három kérdés — Kinek szól? Mi van benne? Hogyan használd? — megmarad mind a 36 lokalizált termékoldalon.
 
 **Kötelező termékoldali szerkezet:**
 1. Egyedi termékcím, eredeti magyar kiadványnyelv, tényleges fotó vagy pontosan megjelölt szemléltető borítókép, előrendelési státusz.
@@ -494,7 +494,7 @@ A jelenlegi ellenőrzési körök:
 
 ### Nyilvános GitHub Pages forrásparitás (2026-11-21)
 
-Az új `scripts/live-pages-source-parity.cjs` a GitHub-hosted Actions futtatón HTTPS-en **nem a lokális tesztszervert**, hanem a `https://880rzz.github.io/newvibe/` publikus oldalt olvassa vissza. Mind a **48 lokalizált HTML-oldal** és további **8 állomány** (sitemap, robots, katalógusadatok, CSS, menü JavaScript, három valódi kártyafotó) SHA-256 tartalmi egyezését követeli meg az adott `main` commit fájljaival; ellenőrzi a HTTP 200-at és a hosztot is. A GitHub Pages/CDN késleltetésére időkorlátos újrapróbálkozást alkalmaz.
+Az új `scripts/live-pages-source-parity.cjs` a GitHub-hosted Actions futtatón HTTPS-en **nem a lokális tesztszervert**, hanem a `https://www.foreverypath.com/` publikus oldalt olvassa vissza. Mind a **48 lokalizált HTML-oldal** és további **8 állomány** (sitemap, robots, katalógusadatok, CSS, menü JavaScript, három valódi kártyafotó) SHA-256 tartalmi egyezését követeli meg az adott `main` commit fájljaival; ellenőrzi a HTTP 200-at és a hosztot is. A GitHub Pages/CDN késleltetésére időkorlátos újrapróbálkozást alkalmaz.
 
 A workflow `main` push után automatikusan indul, kézzel is futtatható. A **sikeres** eredmény erős forrás–publikus fájltartalom bizonyíték az ellenőrzött 56 erőforrásra. A **sikertelen** eredmény nem tüntethető el a kiadás lezárásakor, hanem konkrét HTTP, CDN, DNS, tartalom vagy átirányítási problémaként vizsgálandó. Ez sem helyettesít fizikai iPhone tesztet, valós e-mail kliens ellenőrzést vagy jogi felülvizsgálatot.
 
@@ -539,8 +539,8 @@ kiadás dokumentált lezárása
 
 ## 15. Infrastruktúra, domain és ismert függőségek
 
-- **GitHub repo / main:** `880rzz/newvibe`; változtatás PR-en keresztül.
-- **Éles publikáció:** GitHub Pages, jelenleg `https://880rzz.github.io/newvibe/`.
+- **GitHub repo / main:** `strangerfake01/newvibe`; változtatás PR-en keresztül.
+- **Éles publikáció:** GitHub Pages, jelenleg `https://www.foreverypath.com/`.
 - **Domain:** `foreverypath.com` tervezett, de ezen dokumentáció időpontjában **nem igazoltan bekötött**; ne hozz létre `CNAME`-et, és ne migráld át a canonical/sitemap URL-eket DNS + TLS + Pages + élő ellenőrzés nélkül.
 - **Fizetés:** nincs backend, pénztár, árlista vagy online rendelésfelfogadó adatbázis.
 - **Kommunikáció:** jelenleg felhasználó által indított `mailto:` e-mail.
@@ -676,3 +676,7 @@ CI-kontraktus: a `scripts/card-demo-smoke.cjs` 20 determinisztikus kiválasztás
 **Kártya:** 1120 px és legalább 620 px magas kijelzőn a `.fep-menu-moment` a menü tartalmának elejéhez igazodik (`top:clamp(50px,7vh,66px)`) a korábbi `top:50%;transform:translateY(-50%)` helyett. A keskeny nézetekben a navigáció után, normál dokumentumfolyamban marad. Sem a négy nyelvű szövegek, sem a holdfázis-kalkuláció vagy a menü működése nem változik.
 
 **Cache / regresszió:** 48/48 HTML `catalog.css?v=15`; `scripts/visual-design-smoke.cjs`, `scripts/menu-moment-smoke.cjs`, `scripts/browser-visual-qa.cjs` és a GitHub Actions quality-kapu ellenőrzi az egységes verziót, a felső térközt, a kártya/nav ütközésmentességét, az Escape/zárógombot és a vízszintes túlfutást. Élesítés csak sikeres CI, GitHub Pages deployment és exact-live ellenőrzés után tekinthető lezártnak.
+
+
+## 2026-11-30 – Karácsonyi kiadvány és domain
+A kanonikus cím https://www.foreverypath.com/. A katalógus 10 terméket, 40 termékoldalt és 52 indexelhető lokalizált oldalt tartalmaz. Az új magyar A4-es Karácsonyi történetek kötet 64 oldalas, hét történettel és hét színezővel. A PDF nem publikus; a borító az eredeti PDF-ből származik. A favicon a feltöltött embléma, az OG-kép a kollekció illusztratív csoportképe. A korábbi kilenctermékes állapot történeti adat; az új kiadvány szakmai jóváhagyása és készlete külön igazolandó.

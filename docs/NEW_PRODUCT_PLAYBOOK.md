@@ -1,7 +1,7 @@
 # FOR EVERY PATH — új termék felvételi és szerkesztési kézikönyv
 
 **Verzió:** 1.0 · **Frissítve:** 2026-11-21  
-**Érvényesség:** `880rzz/newvibe`, a For Every Path / Diófa Műhely négy nyelvű bemutatkozó és termékkatalógus-oldala.  
+**Érvényesség:** `strangerfake01/newvibe`, a For Every Path / Diófa Műhely négy nyelvű bemutatkozó és termékkatalógus-oldala.  
 **Elsődleges kapcsolattartás:** `diofamuhelykozosseg@gmail.com`
 
 > **Alapmondat:** a For Every Path jelenleg alkotói bemutatkozó és termékkatalógus, ahol **e-mailben már jelezhető az előrendelési szándék**. Nem működő webshop, nem online pénztár, és az elküldött e-mail önmagában nem visszaigazolt rendelés. A webshop és az árak később érkeznek.
@@ -94,7 +94,7 @@ A `catalog.json` globális `email_preorders` blokkja és minden egyes termék `p
 
 ## 7. Jelenlegi infrastruktúra — mit ne ronts el?
 
-- A **valós jelenlegi host**: `https://880rzz.github.io/newvibe/`.
+- A **valós jelenlegi host**: `https://www.foreverypath.com/`.
 - A `foreverypath.com` **tervezett**, nem igazoltan bekötött domain. Ne készíts `CNAME`-et és ne írd át a canonical/sitemap URL-eket, amíg DNS, TLS, GitHub Pages domain-ellenőrzés és élő teszt nem sikeres.
 - Elsődleges forrás: `main` ág. Változtatás külön branch + PR útvonalon; a merge még nem bizonyít élesítést.
 - A publikus repóba ne tölts fel teljes kéziratot, nyomdai PDF-et, forrásjog-iratot, privát elérhetőségeket vagy engedély nélküli tartalmat. A forrásokból csak a szükséges, jogosan közzétehető adatot és elfogadott képet használd.
@@ -119,3 +119,7 @@ A 30 kérdésből minden körben 6 eltérőt kiválasztó, felnőtteknek szóló
 - [ ] CI zöld, PR felülvizsgálva, merge-elve, GitHub Pages deployment és konkrét éles URL-ek ellenőrizve.
 
 **Döntési szabály:** ha a kiadvány tartalma, a jogosultság vagy a szállíthatóság nem bizonyított, ezt pontosan jelöld, és ne ígérj teljesítést. Ettől az e-mailes **érdeklődés / előrendelési igény** még fogadható, ha az alkotó ezt engedélyezte. A bizalom forrása a valóságot tükröző, könnyen követhető folyamat.
+
+
+## 2026-11-30 – Karácsonyi kiadvány és domain
+A kanonikus cím https://www.foreverypath.com/. A katalógus 10 terméket, 40 termékoldalt és 52 indexelhető lokalizált oldalt tartalmaz. Az új magyar A4-es Karácsonyi történetek kötet 64 oldalas, hét történettel és hét színezővel. A PDF nem publikus; a borító az eredeti PDF-ből származik. A favicon a feltöltött embléma, az OG-kép a kollekció illusztratív csoportképe. A korábbi kilenctermékes állapot történeti adat; az új kiadvány szakmai jóváhagyása és készlete külön igazolandó.
