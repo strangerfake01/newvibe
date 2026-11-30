@@ -13,7 +13,7 @@
   "physical_product_language": "hu",
   "online_shop": {
     "status": "not_connected",
-    "price_display": "selected_publication_price_only"
+    "price_display": "published_formats_or_price_on_request"
   },
   "products": [
     {
@@ -50,7 +50,14 @@
           "gls_home": 2790
         },
         "conditions": "MPL webshop registration; GLS XS; excludes packaging, cash on delivery and surcharges; final fee confirmed by email."
-      }
+      },
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": 5999,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "egy-kis-ter",
@@ -70,7 +77,14 @@
         "request_not_binding_without_confirmation": true
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "segito-onreflexio"
+      "category_id": "segito-onreflexio",
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "lepesrol-lepesre-2027",
@@ -90,7 +104,14 @@
         "request_not_binding_without_confirmation": true
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "naplok-tervezok"
+      "category_id": "naplok-tervezok",
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "tanari-hataridonaplo-2027-szines",
@@ -110,7 +131,20 @@
         "request_not_binding_without_confirmation": true
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "naplok-tervezok"
+      "category_id": "naplok-tervezok",
+      "price_currency": "HUF",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        },
+        {
+          "id": "print",
+          "price": 11990,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "tanari-hataridonaplo-2027-letisztult",
@@ -130,7 +164,20 @@
         "request_not_binding_without_confirmation": true
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "naplok-tervezok"
+      "category_id": "naplok-tervezok",
+      "price_currency": "HUF",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        },
+        {
+          "id": "print",
+          "price": 11990,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "veled-a-mindennapokban",
@@ -155,7 +202,14 @@
         "confirmation_required": true,
         "request_not_binding_without_confirmation": true
       },
-      "category_id": "naplok-tervezok"
+      "category_id": "naplok-tervezok",
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "mesek-a-vilag-korul",
@@ -183,7 +237,14 @@
         "fulfilment_condition": "Any commercial fulfilment is subject to individually confirmed terms and lawful publication rights"
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "mesek-foglalkoztatok"
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "mesek-a-vilag-korul-szinezo",
@@ -210,7 +271,14 @@
         "fulfilment_condition": "Any commercial fulfilment is subject to individually confirmed terms and lawful publication rights"
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "mesek-foglalkoztatok"
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "na-most-mit-csinaljak",
@@ -237,7 +305,14 @@
         "request_not_binding_without_confirmation": true
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "mesek-foglalkoztatok"
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ]
     },
     {
       "id": "karacsonyi-tortenetek",
@@ -263,7 +338,14 @@
         "confirmation_required": true,
         "request_not_binding_without_confirmation": true
       },
-      "category_id": "mesek-foglalkoztatok"
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ]
     }
   ],
   "collection_image": "assets/fep-collection-concept.webp",
