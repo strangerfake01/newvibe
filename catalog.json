@@ -13,7 +13,7 @@
   "physical_product_language": "hu",
   "online_shop": {
     "status": "not_connected",
-    "price_display": "in_future_shop_only"
+    "price_display": "selected_publication_price_only"
   },
   "products": [
     {
@@ -22,7 +22,7 @@
       "original_language": "hu",
       "production_status": "physical_product_photographed",
       "shop_url": null,
-      "price": null,
+      "price": 5999,
       "image_type": "original_product_photo",
       "variants": null,
       "image_path": "assets/helyed-van-koztunk-03.jpg",
@@ -34,7 +34,23 @@
         "request_not_binding_without_confirmation": true
       },
       "editorial_status": "professionally_approved_per_publisher_update_2026-11-21",
-      "category_id": "segito-onreflexio"
+      "category_id": "segito-onreflexio",
+      "price_currency": "HUF",
+      "shipping_estimate": {
+        "country": "HU",
+        "dispatch_country": "HU",
+        "verified_date": "2026-11-30",
+        "single_box_only": true,
+        "confirmed_by_email": true,
+        "rates_huf": {
+          "mpl_pickup": 1040,
+          "mpl_home": 2090,
+          "gls_locker": 2140,
+          "gls_pickup": 2640,
+          "gls_home": 2790
+        },
+        "conditions": "MPL webshop registration; GLS XS; excludes packaging, cash on delivery and surcharges; final fee confirmed by email."
+      }
     },
     {
       "id": "egy-kis-ter",
@@ -263,7 +279,7 @@
     ],
     "request_is_confirmed_order": false,
     "payment_on_website": false,
-    "price_on_website": false,
+    "price_on_website": true,
     "process": "A request may be sent by email. Product-specific price, availability, payment and delivery terms are communicated before any order is confirmed.",
     "publisher": "Sajbán-Frőhner Alexandra"
   },
