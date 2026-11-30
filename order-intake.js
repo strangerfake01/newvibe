@@ -42,7 +42,8 @@ format.addEventListener("change",update);qty.addEventListener("input",update);
 function item(){return {product:slug,format:format.value,quantity:Number(qty.value)};}
 form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(window.FEPBasket.add(item())){feedback.textContent=T[3];next.href=orderURL;}else feedback.textContent=T[4];});
 next.addEventListener("click",e=>{if(!form.reportValidity()){e.preventDefault();return;}const already=window.FEPBasket.read().find(x=>x.product===slug&&x.format===format.value);if(!already&&window.FEPBasket.add(item()))next.href=orderURL;else if(already)next.href=orderURL;});
-form.append(heading,intro,label(T[5],format),label(D[4],qty),total,add,next,feedback);
+const browse=document.createElement("a");browse.className="button";browse.href=prefix+"catalog/";browse.textContent=({hu:"Tovább böngészek",en:"Continue browsing",de:"Weiter stöbern",fr:"Continuer à explorer"}[l]);
+form.append(heading,intro,label(T[5],format),label(D[4],qty),total,add,next,browse,feedback);
 section.replaceChildren(form);update();
 }).catch(()=>{});
 })();
