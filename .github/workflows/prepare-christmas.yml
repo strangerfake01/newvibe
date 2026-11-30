@@ -1,0 +1,20 @@
+name: Prepare brand and Christmas product update
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare-christmas.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git switch -c christmas-publication
+          python3 scripts/add-christmas.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Christmas publication and global brand metadata"
+          git push origin HEAD:christmas-publication
