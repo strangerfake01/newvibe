@@ -256,3 +256,6 @@ html,body{max-width:100%;overflow-x:hidden}
   .coming-object .coming-product-photo{width:min(210px,77%);max-height:255px}
 }
 @media(max-width:380px){.product-visual{min-height:0}}
+
+/* Brand text links, including visited links; component-specific colors remain intact. */
+:where(a:any-link:not(.button):not(.lang):not(.brand):not(.fep-cart-link)){color:var(--fep-cta-primary,#1f4a3d)}
