@@ -3,7 +3,7 @@
 > For Every Path / Diófa Műhely: conversation cards, reflection workbooks, journals, planners, stories and creative activity books developed under Sajbán-Frőhner Alexandra's editorial direction. Company formation was reported as underway on 2026-11-21; verified legal identifiers will be published when available. No active online checkout is claimed.
 
 Canonical website for now: https://www.foreverypath.com/
-Planned future domain: https://foreverypath.com/ (not connected; do not treat as canonical yet)
+Canonical domain: www.foreverypath.com
 Available site languages: EN (default), HU, DE, FR. Original physical publications are in Hungarian.
 Localized brandlines: EN “Room for every journey.”; HU “Minden úton van helyed.”; DE “Raum für deinen Weg.”; FR “À chacun son chemin.”
 
@@ -22,7 +22,7 @@ The creator reported on 2026-11-21 that the content of all nine editions is fina
 - Reflection & conversation: Helyed van köztünk; Egy kis tér.
 - Stories & activities: Mesék a világ körül; its 42 colouring pages; Na, most mit csináljak?
 
-## Nine product editions
+## Ten product editions
 - Helyed van köztünk: https://www.foreverypath.com/products/helyed-van-koztunk.html
   A 36-card illustrated discussion deck on bullying and exclusion with 16-part safety/help leaflet. Real product photos available.
 - Egy kis tér: https://www.foreverypath.com/products/egy-kis-ter.html
@@ -43,8 +43,11 @@ The creator reported on 2026-11-21 that the content of all nine editions is fina
 - Na, most mit csináljak?: https://www.foreverypath.com/products/na-most-mit-csinaljak.html
   Diófa Műhely A4 activity/story book, 139 pages, 32 stories for ages 8–11. Based on Sajbán-Frőhner Alexandra's editorial concept; source acknowledges AI-assisted text and illustration. Fictional Kóka-inspired settings do not imply institutional affiliation.
 
+- Karácsonyi történetek – Színezhető oldalakkal: https://www.foreverypath.com/products/karacsonyi-tortenetek.html
+  Hungarian A4 anthology, 64 pages, seven stories from seven countries and seven colouring illustrations. Compiled and edited by Sajbán-Frőhner Alexandra. Original PDF cover; no physical stock or separate professional approval verified.
+
 ## Email pre-order requests
-Pre-order requests for all nine product editions can be sent to diofamuhelykozosseg@gmail.com. This is an email inquiry channel; sending an email does not confirm a binding purchase, reserve inventory, or collect payment. Prices, delivery expectations and terms will be confirmed individually before an order can be finalised. The standalone webshop and domain remain in preparation. Binding orders are confirmed only after prices and delivery terms are agreed.
+Pre-order requests for all ten product editions can be sent to diofamuhelykozosseg@gmail.com. This is an email inquiry channel; sending an email does not confirm a binding purchase, reserve inventory, or collect payment. Prices, delivery expectations and terms will be confirmed individually before an order can be finalised. The standalone webshop remains in preparation. Binding orders are confirmed only after prices and delivery terms are agreed.
 
 ## Truthfulness and safeguards
 No public product prices, checkout or live webshop links. Email pre-order requests are available, but there is no confirmed website order, stock reservation or automatic payment. No unverified commercial offers, company identifiers, reviews, endorsements or clinical claims.
