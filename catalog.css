@@ -36,7 +36,7 @@
 .fep-intro{max-width:830px;padding-top:0;padding-bottom:80px}.fep-intro p{font-size:18px;line-height:1.75;color:#4b565a}
 .fep-catalog{padding-top:65px;padding-bottom:100px;border-top:1px solid var(--line)}
 .fep-catalog h2,.fep-trust h2,.fep-faq h2{font:600 clamp(31px,3.5vw,46px)/1.1 Fraunces,serif;letter-spacing:-.035em;margin:0 0 27px}
-.fep-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.fep-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
 .fep-card{background:#fff9ec;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .fep-card>a:first-child{display:block;text-decoration:none;color:inherit}.fep-card .fep-visual{min-height:0;display:block;aspect-ratio:4/5;background:transparent;overflow:hidden}
 .fep-card .fep-visual img{display:block;width:100%;height:100%;aspect-ratio:inherit;object-fit:contain;padding:0;background:transparent}
@@ -394,7 +394,7 @@ body.fep-menu-open{overflow:hidden}
 .fep-page .fep-trust .fep-about-cta{margin-top:16px;color:var(--paper)}
 .fep-page .fep-about .fep-about-contact{max-width:100%;overflow-wrap:anywhere;word-break:normal;padding:12px 16px;text-align:center;font-size:13px}
 .fep-page .fep-about .fep-about-shop-button{margin-top:28px}
-.fep-page .fep-catalog-category .fep-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.fep-page .fep-catalog-category .fep-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
 .fep-page .fep-catalog-category#segito-onreflexio .fep-catalog-grid{max-width:820px}
 @media(min-width:851px){.fep-page .fep-catalog-category#segito-onreflexio .fep-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fep-page .fep-catalog-category{scroll-margin-top:24px}
