@@ -2,3 +2,5 @@
 /* Checkout uses the common header. At compact widths give the controls their own row. */
 .fep-page .fep-restored-header .header-actions{min-width:0;flex-wrap:nowrap}
 @media(max-width:600px){.fep-page .fep-restored-header{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 15px}.fep-page .fep-restored-header .brand{max-width:none;justify-self:start}.fep-page .fep-restored-header .brand>span:nth-child(2){white-space:normal}.fep-page .fep-restored-header .header-actions{width:100%;justify-content:flex-end;gap:6px}.fep-page .fep-restored-header .language-switcher{margin-right:auto;gap:3px}.fep-page .fep-restored-header .lang{min-width:34px;min-height:44px}.fep-page .fep-restored-header .menu-toggle{width:44px;height:44px}}
+
+.fep-pickup-selector{display:grid;gap:10px;min-width:0}.fep-pickup-selector iframe{display:block;width:100%;height:480px;border:1px solid var(--line,#ddd);border-radius:8px}.fep-pickup-selector p{margin:0;font-size:.9em}.fep-pickup-selector a{white-space:normal}
