@@ -11,23 +11,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract verified archive into separate branch
+      - name: Extract website and install consent-gated GTM
         run: |
           git switch -c unpacked-website
           python3 - <<'PY'
           from zipfile import ZipFile
-          from pathlib import PurePosixPath
+          from pathlib import Path, PurePosixPath
+          import re
           with ZipFile('foreverypath-github-ready.zip') as z:
               for n in z.namelist():
                   p = PurePosixPath(n)
-                  if p.is_absolute() or '..' in p.parts or '.git' in p.parts or '.github' in p.parts:
+                  if p.is_absolute() or '..' in p.parts or '.git' in p.parts:
                       raise ValueError(n)
-              z.extractall('.')
+                  if '.github' in p.parts:
+                      continue
+                  z.extract(n, '.')
+          Path('analytics-consent.js').write_text("(() => {\n\"use strict\";\nconst key=\"fep-analytics-v1\", id=\"GTM-ND5FWJ9P\";\nconst lang=(document.documentElement.lang||\"en\").slice(0,2);\nconst t=({en:[\"Optional analytics\",\"We use Google Tag Manager for optional website analytics. Accept only if you agree. You can change your choice at any time.\",\"Accept analytics\",\"Reject analytics\",\"Privacy settings\"],hu:[\"Opcionális analitika\",\"A Google Tag Managert opcionális látogatottságméréshez használjuk. Csak akkor fogadd el, ha hozzájárulsz. Döntésed bármikor módosíthatod.\",\"Analitika elfogadása\",\"Analitika elutasítása\",\"Adatvédelmi beállítások\"],de:[\"Optionale Analyse\",\"Wir verwenden Google Tag Manager für optionale Website-Analysen. Stimmen Sie nur zu, wenn Sie einverstanden sind. Ihre Auswahl ist jederzeit änderbar.\",\"Analyse akzeptieren\",\"Analyse ablehnen\",\"Datenschutzeinstellungen\"],fr:[\"Analyse facultative\",\"Nous utilisons Google Tag Manager pour les statistiques facultatives du site. Acceptez uniquement si vous y consentez. Vous pouvez modifier votre choix à tout moment.\",\"Accepter les statistiques\",\"Refuser les statistiques\",\"Paramètres de confidentialité\"]})[lang]||null;\nconst copy=t||[\"Optional analytics\",\"Google Tag Manager is optional.\",\"Accept analytics\",\"Reject analytics\",\"Privacy settings\"];\nlet choice=null, loaded=false;\ntry {choice=localStorage.getItem(key);} catch(e){}\nfunction start(){\n if(loaded)return;\n loaded=true;\n window.dataLayer=window.dataLayer||[];\n window.dataLayer.push({\"gtm.start\":Date.now(),event:\"gtm.js\"});\n const s=document.createElement(\"script\");s.async=true;s.src=\"https://www.googletagmanager.com/gtm.js?id=\"+id;document.head.appendChild(s);\n}\nfunction set(v){\n const was=choice;\n choice=v;try{localStorage.setItem(key,v);}catch(e){}\n panel.hidden=true;\n if(v===\"yes\")start();\n else if(was===\"yes\"||loaded){\n  document.cookie.split(\";\").forEach(c=>{const n=c.split(\"=\")[0].trim();if(/^(_ga|_gid|_gat|_gac|_gcl)/.test(n)){for(const d of [\"\", \"; domain=\"+location.hostname, \"; domain=.foreverypath.com\"]){document.cookie=n+\"=; Max-Age=0; path=/\"+d;}}});\n  location.reload();\n }\n}\nconst panel=document.createElement(\"section\");panel.hidden=true;panel.setAttribute(\"aria-label\",copy[0]);\npanel.style.cssText=\"position:fixed;bottom:52px;left:12px;right:12px;max-width:560px;margin:auto;padding:18px;background:#fff;color:#222;border:1px solid #999;border-radius:5px;z-index:2147483646;font:15px/1.5 system-ui;box-shadow:0 3px 18px #0002\";\nconst title=document.createElement(\"strong\");title.textContent=copy[0];panel.append(title);\nconst p=document.createElement(\"p\");p.textContent=copy[1];panel.append(p);\nfunction button(label,fn){const b=document.createElement(\"button\");b.type=\"button\";b.textContent=label;b.onclick=fn;b.style.cssText=\"padding:10px 12px;margin:4px;border:1px solid #555;background:#fff;color:#222;border-radius:4px;font:inherit;cursor:pointer\";return b;}\npanel.append(button(copy[2],()=>set(\"yes\")),button(copy[3],()=>set(\"no\")));\nconst settings=button(copy[4],()=>{panel.hidden=!panel.hidden;});\nsettings.style.cssText+=\";position:fixed;bottom:5px;left:5px;z-index:2147483645;font-size:12px\";\ndocument.body.append(panel,settings);\nif(choice===\"yes\")start();else if(choice!==\"no\")panel.hidden=false;\n})();", encoding='utf-8')
+          count = 0
+          for p in Path('.').rglob('*.html'):
+              if '.git' in p.parts or '.github' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8')
+              if 'analytics-consent.js' not in s:
+                  s, n = re.subn(r'</head\s*>', '<script defer src="/analytics-consent.js"></script>\\n</head>', s, count=1, flags=re.I)
+                  assert n == 1, str(p)
+                  p.write_text(s, encoding='utf-8')
+              count += 1
+          assert count == 49, count
+          print(f'GTM consent loader installed on {count} HTML files')
           PY
           test -f index.html
           test "$(cat CNAME)" = www.foreverypath.com
+          node --check analytics-consent.js
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract website source files"
+          git commit -m "Extract website and add consent-gated GTM"
           git push origin HEAD:unpacked-website
