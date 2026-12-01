@@ -183,3 +183,6 @@
   .fep-cart-item { grid-template-columns: minmax(0, 1fr); }
   .fep-cart-item > label { grid-column: auto; }
 }
+
+/* The catalogue-backed form is inserted after fetch; keep the footer stable while it loads. */
+#order-cart { min-block-size: min(80svh, 800px); }

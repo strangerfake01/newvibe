@@ -65,10 +65,10 @@ async function screenshots(page,base,tag,paths){
     check(v.cart&&v.menu&&v.header<134,key+' header');
     check(v.overflow<2&&v.outside.length===0,key+' overflow '+JSON.stringify(v));
    }
-   if((route==='about/'||route==='catalog/'||route==='order/'||route==='')&&engine==='chromium'&&process.env.QA_AXE_PATH){
+   if(engine==='chromium'&&process.env.QA_AXE_PATH){
     await p.setViewportSize({width:390,height:900});
     await p.addScriptTag({path:process.env.QA_AXE_PATH});
-    const out=await p.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+    const out=await p.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
     a11y.push(...out.violations.map(v=>({route:prefix+route,id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})));
    }
   }

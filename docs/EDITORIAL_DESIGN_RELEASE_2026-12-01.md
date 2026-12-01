@@ -23,3 +23,16 @@ Baseline: `b50de046721e2a62ebcc1c7afbd5591c84d1b46f`. Production home HTML match
 - Separate local Chromium checkout: 44 width/locale views, 4 workflows; verified conditional GLS and MPL UI with no real orders. All integration destinations, server pricing and final submission logic remain unchanged.
 - Baseline and revised Chromium screenshots gathered for representative templates. CI attaches the matching browser artifacts. Automated WebKit approximates the browser engine, not physical iOS. No live order, payment or dispatch is triggered. Lighthouse is lab evidence, not field Core Web Vitals. External fulfillment and human screen-reader QA are not claimed.
 - Publish only after PR checks and inspect the intended bytes and browser UI on the canonical domain. Rollback: revert the resulting PR commit through normal review.
+
+### Mobile Lighthouse comparison (lab, same gzip-capable local server configuration)
+These are representative single runs, not live traffic or an unconditional 100/100 claim. The baseline font CDN request was not served in this runner; retest both against from-real-production performance data if available.
+
+| Sample | Performance before → after | Accessibility before → after | LCP before → after | CLS before → after |
+|---|---:|---:|---:|---:|
+| EN home | 97 → 94 | 95 → 100 | 2.14 → 2.79 s | .048 → .000 |
+| HU catalogue | 91 → 94 | 92 → 100 | 3.30 → 2.86 s | .000 → .000 |
+| DE about | 97 → 97 | 96 → 100 | 2.06 → 2.26 s | .000 → .000 |
+| FR cards | 97 → 96 | 97 → 97 | 2.14 → 2.49 s | .048 → .003 |
+| HU order | 83 → 97 | 91 → 100 | 1.99 → 2.11 s | .279 → .000 |
+
+The article demo contrast issues in this sample were subsequently corrected and are covered by the expanded automated accessibility checks on all 56 routes. The home now renders a genuine photograph rather than the simulated sketch. Its measured mobile LCP warrants another pass before release. The order page is intentionally noindex; SEO scoring there is not a release target.

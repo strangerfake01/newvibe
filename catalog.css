@@ -292,7 +292,7 @@ body.fep-menu-open{overflow:hidden}
 .fep-page a.button,.fep-page button.button{justify-content:center;text-decoration:none}
 .fep-page a.button .fep-vector-icon,.fep-page button.button .fep-vector-icon{display:none}
 .fep-page .fep-product-media>.fep-diofa-image,.fep-page .fep-product-media>.fep-concept-image{object-fit:contain}
-.fep-page .fep-product-language,.fep-page .fep-card-language{font-size:12px;color:#697276}
+.fep-page .fep-product-language,.fep-page .fep-card-language{font-size:12px;color:var(--muted)}
 @media (max-width:800px){
  .fep-page .site-menu-inner{padding-left:22px;padding-right:22px}
 }
