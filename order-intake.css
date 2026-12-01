@@ -1,0 +1,77 @@
+/* Form controls shared by checkout and any order-intake embedding. */
+:where(.fep-order-form, .fep-cart-item) label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  gap: var(--space-1, 4px);
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+:where(.fep-order-form, .fep-cart-item) :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  margin: 0;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--form-line, #748079);
+  border-radius: var(--radius, 4px);
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+:where(.fep-order-form, .fep-cart-item) select {
+  padding-inline-end: var(--space-3, 12px);
+}
+:where(.fep-order-form, .fep-cart-item) select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+.fep-order-form textarea { min-block-size: var(--space-9, 96px); resize: vertical; }
+
+:where(.fep-order-form, .fep-cart-item) :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--green, #1f4a3d);
+  outline-offset: 2px;
+}
+:where(.fep-order-form, .fep-cart-item) input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--paper) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+.fep-order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4, 16px);
+  min-inline-size: 0;
+}
+.fep-order-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2, 8px);
+  min-block-size: 44px;
+  inline-size: fit-content;
+}
+.fep-order-form input[type="checkbox"] {
+  flex: none;
+  order: -1;
+  inline-size: 19px;
+  block-size: 19px;
+  margin: .125rem 0 0;
+  accent-color: var(--green, #1f4a3d);
+}
+.fep-order-form [role="status"] { min-block-size: 1.5em; margin: 0; }
+.fep-order-form [data-total] { font-weight: 600; }
+.fep-order-form > :is(button, a.button) { justify-self: start; }
+
+@media (max-width: 600px) {
+  .fep-order-form > :is(button, a.button) { inline-size: 100%; }
+}

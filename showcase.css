@@ -1,0 +1,109 @@
+/* The studio composition is art-directed, not cropped, at the mobile breakpoint. */
+.fep-page .fep-showcase {
+  display:block;
+  margin:0;
+  inline-size:100%;
+}
+/* One seamless photo treatment in two independently composed orientations. */
+.fep-showcase-art {position:relative;margin:0;background:#cdbca7;clip-path:url(#fep-studio-wave);-webkit-clip-path:url(#fep-studio-wave)}
+.fep-studio-picture {
+  display:block;
+  inline-size:100%;
+  max-inline-size:2160px;
+  margin-inline:auto;
+}
+.fep-page .fep-studio-picture img {
+  display:block;
+  inline-size:100%;
+  block-size:auto;
+  border-radius:0;
+}
+@media(min-width:2161px) {
+  .fep-showcase-art {background:linear-gradient(100deg,#c7b49f 0%,#d1bfad 30%,#c9b8a5 70%,#b4a38c 100%)}
+}
+.fep-showcase-wave {position:absolute;inline-size:0;block-size:0;pointer-events:none}
+.fep-page .fep-showcase .fep-showcase-caption {
+  margin:0 auto;
+  padding-block:var(--space-2) 0;
+  color:var(--muted);
+  font-size:12px;
+}
+.fep-page .fep-hero.fep-showcase-intro {
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  padding-block:var(--space-6) var(--section);
+}
+.fep-showcase-intro .fep-home-hero-copy,.fep-showcase-intro .fep-home-hero-side {min-width:0}
+.fep-page .fep-showcase-intro .fep-lede {margin:0 0 var(--space-3)}
+.fep-page .fep-showcase-intro .fep-home-hero-second {margin:0 0 var(--space-5)}
+@media(max-width:850px) {
+  .fep-page .fep-hero.fep-showcase-intro {grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+}
+
+/* One entry to the check-in, next to the opening message. */
+.fep-home-checkin {display:flow-root;max-inline-size:var(--reading)}
+.fep-home-checkin h2 {margin:0 0 var(--space-3);font:500 clamp(23px,3vw,34px)/1.18 var(--heading);text-wrap:balance}
+.fep-page .fep-home-checkin .fep-motion-quiz {width:clamp(54px,8vw,95px);margin:0 0 var(--space-1) var(--space-2)}
+.fep-page .fep-home-checkin .fep-quiz-start {margin:0;max-inline-size:100%;min-block-size:44px}
+.fep-home-checkin #checkin-privacy {clear:both;margin:var(--space-3) 0 0}
+
+/* A quiet ending to the reflection, not a second store entrance. */
+.fep-page.fep-home .fep-checkin-result {
+  display:block;
+  inline-size:100%;
+  max-inline-size:36rem;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  text-align:start;
+  scroll-margin-block-start:5.75rem;
+}
+.fep-page.fep-home .fep-checkin-result[hidden] {display:none}
+.fep-page .fep-checkin-result .fep-result-kicker {
+  margin:0 0 var(--space-2);
+  color:var(--green);
+  font:700 .8125rem/1.45 var(--body);
+}
+.fep-page.fep-home .fep-checkin-result h3 {
+  margin:0 0 var(--space-3);
+  color:var(--ink);
+  font:500 clamp(1.75rem,4vw,2.4rem)/1.14 var(--heading);
+  text-wrap:balance;
+}
+.fep-page .fep-checkin-result h3:focus {outline:none}
+.fep-page .fep-checkin-result #resultText {
+  margin:0;
+  color:var(--ink);
+  font:400 1rem/1.65 var(--body);
+}
+.fep-page.fep-home .fep-checkin-result .result-question {
+  margin:var(--space-5) 0;
+  padding:var(--space-3) 0 var(--space-3) var(--space-4);
+  border-inline-start:2px solid var(--form-line,#748079);
+  color:var(--green);
+  font:500 clamp(1.25rem,3vw,1.58rem)/1.35 var(--heading);
+  text-wrap:pretty;
+}
+.fep-page .fep-checkin-result #quizAgain {
+  min-block-size:44px;
+  max-inline-size:100%;
+  background:transparent;
+  color:var(--green);
+  border:1px solid var(--green);
+  text-align:center;
+}
+.fep-page .fep-checkin-result #quizAgain:hover {background:var(--canvas)}
+.fep-page .fep-checkin-result .fep-result-pattern {
+  margin:var(--space-3) 0 0;
+  color:var(--muted);
+  font:500 .94rem/1.6 var(--body);
+}
+.fep-result-next {margin-block:var(--space-5)}
+.fep-result-next h4 {margin:0 0 var(--space-2);font:600 .94rem/1.4 var(--body);color:var(--green)}
+.fep-result-next p {margin:0;line-height:1.55}
+.fep-result-depth {margin-block:0 var(--space-4);border-block:1px solid var(--form-line,#748079)}
+.fep-result-depth summary {min-block-size:44px;padding:12px 0;cursor:pointer;color:var(--green);font-weight:600}
+.fep-result-depth ol {margin:0;padding:0 0 var(--space-3) 1.5rem}
+.fep-result-depth li {padding:var(--space-3) 0;border-block-start:1px solid var(--line);overflow-wrap:anywhere}
+.fep-result-depth li p {margin:var(--space-2) 0 0;color:var(--muted);font:400 .94rem/1.55 var(--body)}
+.fep-result-depth li .fep-result-answer {color:var(--ink);font-weight:600}

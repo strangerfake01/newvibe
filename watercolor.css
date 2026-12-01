@@ -1,0 +1,154 @@
+/* One themed painting per route, beneath a soft reading wash. */
+[data-watercolor] {
+  --painting:url("/assets/walnut-path-watercolor-680.webp");
+  --painting-position:61% 58%;
+  --painting-strength:.43;
+  --muted:#35443e;
+  isolation:isolate;
+}
+[data-watercolor]::before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#f5f0e71c 0%,#f5f0e717 18%,#f5f0e7aa 50%,#f5f0e724 84%,#f5f0e717 100%),var(--painting) var(--painting-position) / cover no-repeat;
+  opacity:var(--painting-strength);
+}
+[data-watercolor="home"] {--painting-position:center 55%;--painting-strength:.39}
+[data-watercolor="catalog"] {--painting:url("/assets/watercolor/catalog.webp")}
+[data-watercolor="about"] {--painting:url("/assets/watercolor/about.webp")}
+[data-watercolor="order"] {--painting:url("/assets/watercolor/order.webp");--painting-strength:.35}
+[data-watercolor="belonging"] {--painting:url("/assets/watercolor/belonging.webp")}
+[data-watercolor="room"] {--painting:url("/assets/watercolor/room.webp")}
+[data-watercolor="steps"] {--painting:url("/assets/watercolor/steps.webp")}
+[data-watercolor="teacher-colour"] {--painting:url("/assets/watercolor/teacher-colour.webp")}
+[data-watercolor="teacher-classic"] {--painting:url("/assets/watercolor/teacher-classic.webp")}
+[data-watercolor="diary"] {--painting:url("/assets/watercolor/diary.webp")}
+[data-watercolor="world-tales"] {--painting:url("/assets/watercolor/world-tales.webp")}
+[data-watercolor="colouring"] {--painting:url("/assets/watercolor/colouring.webp")}
+[data-watercolor="childhood"] {--painting:url("/assets/watercolor/childhood.webp")}
+[data-watercolor="christmas"] {--painting:url("/assets/watercolor/christmas.webp")}
+@media(max-width:680px) {
+  [data-watercolor] {--painting-position:70% 58%}
+  [data-watercolor]::before {
+    background-image:linear-gradient(180deg,#f5f0e726 0%,#f5f0e765 45%,#f5f0e738 75%,#f5f0e71a 100%),var(--painting);
+  }
+  [data-watercolor="home"] {--painting-position:58% 58%}
+}
+[data-watercolor] :is(main figcaption,.fep-category-lede,.fep-story-copy p) {color:var(--muted)}
+[data-watercolor] .site-menu {
+  isolation:isolate;
+  background:rgba(245,240,231,.93);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+[data-watercolor] .site-menu::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,#f5f0e78c,#f5f0e715),var(--painting) var(--painting-position) / cover no-repeat;
+  opacity:.46;
+}
+[data-watercolor] .site-menu-inner {background:transparent}
+[data-watercolor] .site-menu #menuClose {
+  border:0;
+  background:transparent;
+  color:var(--green);
+  box-shadow:none;
+}
+[data-watercolor] .site-menu #menuClose:focus-visible {
+  outline:none;
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:5px;
+}
+@media(max-width:680px){
+  [data-watercolor] .site-menu::before {
+    background-image:linear-gradient(180deg,#f5f0e736,#f5f0e784),var(--painting);
+  }
+}
+[data-watercolor="order"] .fep-cart-layout {padding-inline:clamp(0px,1vw,12px)}
+[data-watercolor] :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
+[data-watercolor] .fep-preorder-final>.fep-order-form::after {content:none}
+@media(min-width:601px){
+  [data-watercolor] .fep-preorder-final>.fep-order-form {grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+  [data-watercolor]::before,[data-watercolor] .site-menu::before {content:none}
+  [data-watercolor] .site-menu {
+    background:var(--paper,#f5f0e7);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+
+@media(forced-colors:active){
+  [data-watercolor] .site-menu #menuClose:focus-visible {text-decoration-color:Highlight}
+}
+
+/* One corner system for the paper surfaces and controls. */
+[data-watercolor] {--radius:10px}
+[data-watercolor] :is(main img:not([aria-hidden=true]),main iframe,.fep-showcase-art) {border-radius:var(--radius)}
+[data-watercolor] .fep-showcase-art {overflow:hidden}
+body[data-watercolor] :is(
+  .fep-card,.fep-card .fep-visual,.fep-restored-notecard,
+  .fep-story-facts,.fep-story-path article,.fep-preorder-final,.fep-diofa-pair,.fep-language-note,
+  .fep-menu-moment,.fep-consent-panel,.fep-consent-settings
+) {border-radius:var(--radius)}
+body[data-watercolor] :is(.button,.quiz-option,.fep-sentences-refresh,.fep-moment-again,.fep-consent-panel button) {border-radius:var(--radius)}
+body[data-watercolor="order"] :is(#order-cart,.fep-cart-item,input:not([type=checkbox]),select,textarea) {border-radius:var(--radius)}
+
+/* Two matching controls when the actual card has room. */
+[data-watercolor="catalog"] .fep-card-body {
+  container:catalog-card / inline-size;
+}
+[data-watercolor="catalog"] .fep-catalog-actions {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin-block-start:auto;
+  padding-block-start:var(--space-3);
+}
+.fep-page[data-watercolor="catalog"] .fep-catalog-actions :is(.fep-card-action,.fep-preorder-compact) {
+  inline-size:100%;
+  min-inline-size:0;
+  min-block-size:44px;
+  align-self:stretch;
+  margin:0;
+  padding-inline:8px;
+  text-align:center;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+@container catalog-card (min-width:260px) {
+  [data-watercolor="catalog"] .fep-catalog-actions {
+    grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);
+    gap:12px;
+  }
+  [data-watercolor="catalog"] .fep-catalog-actions::before {
+    content:"";
+    grid-area:1 / 2;
+    margin-block:7px;
+    background:var(--form-line,#748079);
+  }
+  [data-watercolor="catalog"] .fep-card-action {grid-area:1 / 1}
+  [data-watercolor="catalog"] .fep-preorder-compact {grid-area:1 / 3}
+}
+@media(forced-colors:active) {
+  [data-watercolor="catalog"] .fep-catalog-actions::before {background:CanvasText;forced-color-adjust:none}
+}
+
+/* The cover art itself, not a tinted mat, occupies each catalogue image area. */
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual {
+  padding:0;
+  background:transparent;
+}
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual--square {aspect-ratio:1/1}
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual--tall {aspect-ratio:953/1348}
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual img {
+  object-fit:cover;
+  transform:none;
+}
