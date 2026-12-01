@@ -862,9 +862,10 @@ html,body.fep-page{}
 }
 
 /* Original Kóka workshop emblem, without its print-paper background. */
-.fep-page .fep-footer-identity{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:center}
+.fep-page .fep-footer-identity{display:grid;grid-template-columns:30px minmax(max-content,1fr);column-gap:10px;row-gap:4px;align-items:center}
 .fep-page .fep-footer-identity>img{grid-area:1/1/span 2;display:block;width:30px;height:auto;object-fit:contain}
 .fep-page .fep-footer-identity>strong,.fep-page .fep-footer-identity>span{grid-column:2}
+.fep-page .fep-footer-identity>strong{white-space:nowrap}
 
 .fep-page .fep-koka-related{padding-block:24px 48px}.fep-page .fep-koka-related ul{display:grid;gap:12px;padding-inline-start:20px}
 

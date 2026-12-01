@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    if: github.head_ref == 'design/editorial-paper' || github.head_ref == 'design/fep-collection-hero' || github.head_ref == 'design/fep-tabletop-hero' || github.head_ref == 'design/fep-storybook' || (github.head_ref == 'design/fep-watercolor-canvas' || github.head_ref == 'design/fep-watercolor-wave') || github.head_ref == 'design/fep-checkin-ending' || github.head_ref == 'feature/fep-answer-reflection' || github.head_ref == 'design/fep-catalog-cover-notes' || github.head_ref == 'design/fep-mobile-header' || github.head_ref == 'feature/fep-contact-disclosure' || github.head_ref == 'fix/fep-footer-privacy' || github.head_ref == 'feature/fep-publication-discovery' || (github.head_ref == 'feature/diofa-koka-printables' || github.head_ref == 'feature/diofa-koka-printables-2' || github.head_ref == 'feature/diofa-koka-printables-3')
+    if: github.head_ref == 'design/editorial-paper' || github.head_ref == 'design/fep-collection-hero' || github.head_ref == 'design/fep-tabletop-hero' || github.head_ref == 'design/fep-storybook' || (github.head_ref == 'design/fep-watercolor-canvas' || github.head_ref == 'design/fep-watercolor-wave') || github.head_ref == 'design/fep-checkin-ending' || github.head_ref == 'feature/fep-answer-reflection' || github.head_ref == 'design/fep-catalog-cover-notes' || github.head_ref == 'design/fep-mobile-header' || github.head_ref == 'feature/fep-contact-disclosure' || github.head_ref == 'fix/fep-footer-privacy' || github.head_ref == 'feature/fep-publication-discovery' || github.head_ref == 'fix/fep-brand-wrap' || (github.head_ref == 'feature/diofa-koka-printables' || github.head_ref == 'feature/diofa-koka-printables-2' || github.head_ref == 'feature/diofa-koka-printables-3')
     strategy:
       fail-fast: false
       matrix:
@@ -44,6 +44,7 @@ jobs:
       - name: Run viewport, accessibility and interaction checks
         env:
           QA_BASELINE_DIR: /tmp/fep-base
+          QA_CHECK_BRAND_WRAP: ${{ github.head_ref == 'fix/fep-brand-wrap' && '1' || '0' }}
           QA_AXE_PATH: ${{ github.workspace }}/node_modules/axe-core/axe.min.js
         run: node scripts/editorial-design-qa.cjs
       - name: Verify collection hero and responsive assets
