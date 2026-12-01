@@ -36,3 +36,7 @@ These are representative single runs, not live traffic or an unconditional 100/1
 | HU order | 83 → 97 | 91 → 100 | 1.99 → 2.11 s | .279 → .000 |
 
 The article demo contrast issues in this sample were subsequently corrected and are covered by the expanded automated accessibility checks on all 56 routes. The home now renders a genuine photograph rather than the simulated sketch. Its measured mobile LCP warrants another pass before release. The order page is intentionally noindex; SEO scoring there is not a release target.
+
+### Final tuning and cross-engine findings
+- Local font ranges were reduced to the actually used weights, with Fraunces optical size 42. Four font resources total 91,936 bytes instead of 181,852. Mobile serving also uses smaller derivatives for the two large entry images. The final mobile spot results were: EN home 98/100/100/100 (LCP 2.26 s, CLS 0); HU catalogue 96/100/100/100 (2.64 s, 0); FR card product 98/100/100/100 (2.18 s, .003); HU order 99/100/100/66 (1.66 s, 0; nonindexable by design). No field INP or universal 100 claim.
+- The first real WebKit pass exposed a 320 px intrinsic-select overflow limited to the seven quote-only editions and the HU and DE locales. The form now uses zero-minimum grid tracks; unknown price continues to appear in the separately rendered total rather than in the native option label. Known option prices, submission, request-price logic and the full form content are unchanged.

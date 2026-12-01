@@ -19,7 +19,7 @@ const heading=document.createElement("h2");heading.textContent=T[0];
 const intro=document.createElement("p");intro.textContent=D[20];
 const label=(txt,field)=>{const a=document.createElement("label");a.textContent=txt;a.append(field);return a;};
 const format=document.createElement("select"),qty=document.createElement("input");qty.type="number";qty.min="1";qty.max="99";qty.value="1";qty.required=true;
-for(const v of p.purchase_formats){const o=document.createElement("option");o.value=v.id;o.textContent=(v.id==="pdf"?D[2]:slug==="helyed-van-koztunk"?T[6]:D[3])+" — "+(Number.isInteger(v.price)?fmt(v.price):D[1]);format.append(o);}
+for(const v of p.purchase_formats){const o=document.createElement("option");o.value=v.id;o.textContent=(v.id==="pdf"?D[2]:slug==="helyed-van-koztunk"?T[6]:D[3])+(Number.isInteger(v.price)?" — "+fmt(v.price):"");format.append(o);}
 const total=document.createElement("p");total.setAttribute("aria-live","polite");const feedback=document.createElement("p");feedback.setAttribute("role","status");
 const add=document.createElement("button");add.type="submit";add.className="button button-coral";add.textContent=T[1];
 const next=document.createElement("a");next.className="button button-secondary";next.textContent=T[2];

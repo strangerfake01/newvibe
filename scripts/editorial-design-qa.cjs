@@ -56,9 +56,11 @@ async function screenshots(page,base,tag,paths){
    for(const width of widths){
     await p.setViewportSize({width,height:900});
     const v=await p.evaluate(()=>{
+     const overflow=document.documentElement.scrollWidth-innerWidth;
+     const suspects=overflow>1?[...document.querySelectorAll('main *,footer *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+.75).slice(0,12).map(e=>[e.className||e.tagName,e.getBoundingClientRect().right.toFixed(1)]):[];
      const header=document.querySelector('.site-header');
      const nodes=[...document.querySelectorAll('.site-header :is(.brand,.lang,.menu-toggle,.fep-cart-link),main :is(h1,h2,.button,input,select,iframe),footer a')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0);
-     return {lang:document.documentElement.lang,n:document.querySelectorAll('h1').length,header:header?.getBoundingClientRect().height,overflow:document.documentElement.scrollWidth-innerWidth,cart:!!header?.querySelector('.fep-cart-link'),menu:!!header?.querySelector('.menu-toggle svg'),outside:nodes.filter(e=>{let r=e.getBoundingClientRect();return r.left<-.75||r.right>innerWidth+.75||e.matches('h1,h2,.button')&&e.scrollWidth>e.clientWidth+3&&!e.matches('a,button')}).map(e=>e.className||e.tagName)};
+     return {lang:document.documentElement.lang,n:document.querySelectorAll('h1').length,header:header?.getBoundingClientRect().height,overflow,suspects,cart:!!header?.querySelector('.fep-cart-link'),menu:!!header?.querySelector('.menu-toggle svg'),outside:nodes.filter(e=>{let r=e.getBoundingClientRect();return r.left<-.75||r.right>innerWidth+.75||e.matches('h1,h2,.button')&&e.scrollWidth>e.clientWidth+3&&!e.matches('a,button')}).map(e=>e.className||e.tagName)};
     });count++;
     const key=engine+' '+prefix+route+' '+width;
     check(v.lang===lang&&v.n===1,key+' language/H1');
