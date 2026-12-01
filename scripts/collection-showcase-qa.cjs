@@ -19,7 +19,7 @@ const widths=[320,390,650,651,768,1440,1920,3840];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
    const urls=[];
-   p.on('request',req=>{if(/fep-tabletop-(?:520|900)\.webp|fep-collection-concept\.webp/.test(req.url()))urls.push(req.url())});
+   p.on('request',req=>{if(/fep-tabletop-(?:520|760|900)\.webp|fep-collection-concept\.webp/.test(req.url()))urls.push(req.url())});
    await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
    await p.goto('http://127.0.0.1:'+server.address().port+(lang==='en'?'/':'/'+lang+'/'));
    await p.locator('.fep-showcase-art img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
@@ -30,7 +30,7 @@ const widths=[320,390,650,651,768,1440,1920,3840];
       quizCta:!!document.querySelector('.fep-home-actions a[href="#quiz"]'),quiz:!!document.querySelector('#startQuiz')};
    });
    const id=lang+' '+width;
-   assert.ok(/fep-tabletop-(?:520|900)\.webp$|fep-collection-concept\.webp$/.test(state.image),id+' approved photo');
+   assert.ok(/fep-tabletop-(?:520|760|900)\.webp$|fep-collection-concept\.webp$/.test(state.image),id+' approved photo');
    assert.ok(Math.abs(state.mainWidth/state.mainHeight-4/3)<0.02,id+' uncropped original photo');
    assert.equal(state.covers.length,5,id+' five additional covers');
    assert.ok(state.covers.every(([alt,loaded])=>alt&&loaded>0),id+' cover assets and localised alternatives');

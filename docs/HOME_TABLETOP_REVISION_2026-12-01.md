@@ -6,3 +6,4 @@
 - The three interactive quotation cards use the original coral, blue and yellow backgrounds, retaining the current layout, keyboard focus and single-face visibility controls.
 - No title, canonical, hreflang, schema, catalogue, order, checkout, consent or analytics changes.
 - Verification: the release checks run the original 56-page metadata, order and consent contract validation and browser regressions. Focused hero QA checks 32 locale/viewport combinations and card interactions.
+- Mobile Lighthouse (local throttled test): 97 Performance, 100 Accessibility, 100 Best Practices, 100 SEO; LCP 2.41 s, CLS 0. This is a lab observation, not field data.
