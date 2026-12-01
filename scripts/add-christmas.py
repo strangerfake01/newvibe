@@ -153,7 +153,6 @@ for lang,d in data.items():
     card=re.sub(r'(<img[^>]* alt=")[^"]*"',lambda m:m[1]+html.escape(d['title']+' – '+d['note'],quote=True)+'"',card,count=1)
     card=re.sub(r'(<h4>.*?</h4>)<p>.*?</p>',lambda m:m[1]+'<p>'+d['card']+'</p>',card,count=1,flags=re.S)
     card=re.sub(r'(<div class="fep-card-editorial"><p>).*?(</p><ul[^>]*>).*?(</ul>)',lambda m:m[1]+d['desc']+m[2]+''.join('<li>'+x+'</li>' for x in d['facts'])+m[3],card,count=1,flags=re.S)
-    card=sub(r'<p class="fep-concept-card-note">.*?</p>',f'<p class="fep-concept-card-note">{d["note"]}</p>',card)
     original=next(x for x in cards if '/products/'+old+'.html' in x)
     c=c.replace(original,original+card,1);write(cp,c)
     # reciprocal link from both series publications
