@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    if: github.head_ref == 'design/editorial-paper'
+    if: github.head_ref == 'design/editorial-paper' || github.head_ref == 'design/fep-collection-hero'
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +39,9 @@ jobs:
           QA_BASELINE_DIR: /tmp/fep-base
           QA_AXE_PATH: ${{ github.workspace }}/node_modules/axe-core/axe.min.js
         run: node scripts/editorial-design-qa.cjs
+      - name: Verify collection hero and responsive assets
+        if: github.head_ref == 'design/fep-collection-hero'
+        run: node scripts/collection-showcase-qa.cjs
       - name: Verify checkout separately without submitting
         if: matrix.engine != 'edge'
         env:

@@ -1,0 +1,52 @@
+/* The studio composition is art-directed, not cropped, at the mobile breakpoint. */
+.fep-page .fep-showcase {
+  display:block;
+  margin:0;
+  inline-size:100%;
+}
+.fep-showcase-art {
+  position:relative;
+  margin:0;
+  background:#d7c7af;
+}
+.fep-showcase-art picture {display:block}
+.fep-page .fep-showcase-art img {
+  display:block;
+  inline-size:100%;
+  block-size:auto;
+  aspect-ratio:1800 / 732;
+  border-radius:0;
+  object-fit:contain;
+}
+.fep-showcase-wave {
+  position:absolute;
+  inline-size:100%;
+  block-size:clamp(16px,2.7vw,44px);
+  inset:auto 0 -1px;
+  pointer-events:none;
+  fill:var(--paper);
+}
+.fep-page .fep-showcase .fep-showcase-caption {
+  margin:0 auto;
+  padding-block:var(--space-2) 0;
+  color:var(--muted);
+  font-size:12px;
+}
+.fep-page .fep-hero.fep-showcase-intro {
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  padding-block:var(--space-6) var(--section);
+}
+.fep-showcase-intro .fep-home-hero-copy,.fep-showcase-intro .fep-home-hero-side {min-width:0}
+.fep-page .fep-showcase-intro .fep-lede {margin:0 0 var(--space-3)}
+.fep-page .fep-showcase-intro .fep-home-hero-second {margin:0 0 var(--space-5)}
+@media(max-width:850px) {
+  .fep-page .fep-hero.fep-showcase-intro {grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+}
+@media(max-width:650px) {
+  .fep-page .fep-showcase-art img {aspect-ratio:810 / 980}
+}
+@media(min-width:2000px) {
+  .fep-showcase-art {background:linear-gradient(116deg,#dfd4c3,#d7c7af 55%,#c9b69b)}
+  .fep-page .fep-showcase-art img {max-block-size:840px}
+}
