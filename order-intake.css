@@ -1,4 +1,77 @@
-.fep-order-form{display:grid;gap:14px;max-width:740px;margin:32px 0;padding:24px;border:1px solid var(--line,#ddd);border-radius:8px}.fep-order-form label{display:grid;gap:5px}.fep-order-form input:not([type=checkbox]),.fep-order-form select,.fep-order-form textarea,.fep-cart-item input,.fep-cart-item select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid rgba(38,50,56,.48);border-radius:4px;font:inherit;background:transparent;color:inherit;box-shadow:none}.fep-order-form textarea{resize:vertical;min-height:96px}.fep-order-form select option,.fep-cart-item select option{background:#f8f2e8;color:var(--ink)}.fep-order-form input:focus-visible,.fep-order-form select:focus-visible,.fep-order-form textarea:focus-visible,.fep-cart-item input:focus-visible,.fep-cart-item select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.fep-order-form input[type=checkbox]{accent-color:var(--fep-cta-primary);flex:0 0 auto}.fep-order-form input:-webkit-autofill,.fep-cart-item input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #f8f2e8 inset;-webkit-text-fill-color:var(--ink)}.fep-order-form [data-physical]{display:grid;gap:14px}.fep-order-form [data-physical][hidden]{display:none}.fep-order-form label:has(input[type=checkbox]){display:flex;align-items:flex-start}.fep-order-form [data-total]{font-weight:600}.fep-order-form button{justify-self:start}@media(max-width:600px){.fep-order-form{padding:14px}.fep-order-form button{width:100%}}
-.fep-order-form>a.button{display:inline-flex;justify-content:center;text-decoration:none}.fep-order-form button,.fep-order-form a.button{min-height:44px}.fep-order-form [role=status]{min-height:1.5em;margin:0}
+/* Form controls shared by checkout and any order-intake embedding. */
+:where(.fep-order-form, .fep-cart-item) label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  gap: var(--space-1, 4px);
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 
-.fep-order-form,.fep-order-form>* ,.fep-order-form label,.fep-cart-layout>section,.fep-cart-item,.fep-cart-item label{min-width:0;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:manual}.fep-order-form label,.fep-cart-item label{grid-template-columns:minmax(0,1fr);line-height:1.45}.fep-order-form :is(button,a.button),.fep-cart-layout :is(button,a.button){max-width:100%;white-space:normal;word-break:normal;text-align:center;justify-content:center;line-height:1.35}.fep-order-form h2,.fep-order-intro h1,.fep-cart-layout h2{text-wrap:balance}.fep-order-form p,.fep-order-intro p{text-wrap:pretty}.fep-order-form :is(p,label),.fep-cart-item label,.fep-pickup-selector p{overflow-wrap:break-word}@media(max-width:600px){.fep-order-form{padding:clamp(12px,4vw,16px)}.fep-order-form :is(button,a.button){width:100%}.fep-order-form input,.fep-order-form select,.fep-order-form textarea,.fep-cart-item input,.fep-cart-item select{font-size:16px}}
+:where(.fep-order-form, .fep-cart-item) :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  margin: 0;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--form-line, #748079);
+  border-radius: var(--radius, 4px);
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+:where(.fep-order-form, .fep-cart-item) select {
+  padding-inline-end: var(--space-3, 12px);
+}
+:where(.fep-order-form, .fep-cart-item) select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+.fep-order-form textarea { min-block-size: var(--space-9, 96px); resize: vertical; }
+
+:where(.fep-order-form, .fep-cart-item) :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--green, #1f4a3d);
+  outline-offset: 2px;
+}
+:where(.fep-order-form, .fep-cart-item) input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--paper) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+.fep-order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4, 16px);
+  min-inline-size: 0;
+}
+.fep-order-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2, 8px);
+  min-block-size: 44px;
+  inline-size: fit-content;
+}
+.fep-order-form input[type="checkbox"] {
+  flex: none;
+  order: -1;
+  inline-size: 19px;
+  block-size: 19px;
+  margin: .125rem 0 0;
+  accent-color: var(--green, #1f4a3d);
+}
+.fep-order-form [role="status"] { min-block-size: 1.5em; margin: 0; }
+.fep-order-form [data-total] { font-weight: 600; }
+.fep-order-form > :is(button, a.button) { justify-self: start; }
+
+@media (max-width: 600px) {
+  .fep-order-form > :is(button, a.button) { inline-size: 100%; }
+}

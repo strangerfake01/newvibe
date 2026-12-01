@@ -1,17 +1,3 @@
-
-/* Session-only basket: no identity, prices, tracking or network requests. */
-(function(){
-"use strict";
-if(window.FEPBasket)return;
-const key="fep-basket-v1";let memory=[];
-function sanitize(value){const out=new Map();if(!Array.isArray(value))return [];for(const x of value.slice(0,40)){if(!x||!/^[-a-z0-9]{1,120}$/.test(x.product)||!["pdf","print"].includes(x.format)||!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>99)continue;const k=x.product+"|"+x.format;const old=out.get(k);out.set(k,{product:x.product,format:x.format,quantity:x.format==="pdf"?1:Math.min(99,(old?old.quantity:0)+x.quantity)});}return [...out.values()].slice(0,20);}
-function read(){try{const raw=sessionStorage.getItem(key);if(raw!==null)memory=sanitize(JSON.parse(raw));}catch(_){}return memory.map(x=>({...x}));}
-function write(items){memory=sanitize(items);let persisted=false;try{sessionStorage.setItem(key,JSON.stringify(memory));persisted=true;}catch(_){}window.dispatchEvent(new Event("fep-basket-change"));return persisted;}
-function add(item){const items=read();const k=items.findIndex(x=>x.product===item.product&&x.format===item.format);if(k<0&&items.length>=20)return false;if(k>=0){if(item.format==="print"&&items[k].quantity+item.quantity>99)return false;items[k].quantity=item.format==="pdf"?1:items[k].quantity+item.quantity;}else items.push(item);return write(items);}
-window.FEPBasket={read,write,add};
-const l=(document.documentElement.lang||"en").slice(0,2),prefix=l==="en"?"/":"/"+l+"/",name=({hu:"Kosár",en:"Cart",de:"Warenkorb",fr:"Panier"}[l]||"Cart");
-const host=document.querySelector(".header-actions");if(host&&!host.querySelector(".fep-cart-link")){const a=document.createElement("a");a.className="fep-cart-link";a.href=prefix+"order/";a.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.5 11h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span></span>';a.style.cssText="display:inline-flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;min-width:36px;min-height:44px;color:inherit;text-decoration:none";const count=a.querySelector("span");count.style.cssText="font-size:11px;font-weight:700";function refresh(){const n=read().reduce((s,x)=>s+x.quantity,0);count.textContent=String(n);a.setAttribute("aria-label",name+" ("+n+")");}refresh();window.addEventListener("fep-basket-change",refresh);window.addEventListener("pageshow",refresh);host.insertBefore(a,host.querySelector(".menu-toggle")||null);}
-})();
 (()=>{"use strict";
 const l=document.documentElement.lang.slice(0,2),D={
 hu:["Megrendelési igény","Árról érdeklődjön","Nyomtatható PDF","Nyomtatott kiadvány","Darabszám","Név","E-mail","Telefonszám (fizikai szállításhoz)","Számlázási név és cím","Céges adószám (ha szükséges)","Szállítási cím vagy csomagpont","Megjegyzés (opcionális)","Szállítási mód","Termékek ára","Szállítás","Becsült végösszeg","Egyedi egyeztetés","Megismertem az adatkezelési tájékoztatót.","Adatkezelési tájékoztató","Megrendelési igény küldése","24 órán belül válaszolunk. Az igény nem jár fizetési kötelezettséggel.","E-mailes igényküldés (PDF-visszaigazolás még nem aktív)","E-mailben, díjmentesen","MPL automata / PostaPont","MPL házhoz","GLS automata","GLS CsomagPont","GLS házhoz","Tájékoztató magyarországi szállítási díj; a csomag méretétől, súlyától és a szolgáltatói feltételektől függ. Végleges díj visszaigazoláskor."],
@@ -33,16 +19,16 @@ const heading=document.createElement("h2");heading.textContent=T[0];
 const intro=document.createElement("p");intro.textContent=D[20];
 const label=(txt,field)=>{const a=document.createElement("label");a.textContent=txt;a.append(field);return a;};
 const format=document.createElement("select"),qty=document.createElement("input");qty.type="number";qty.min="1";qty.max="99";qty.value="1";qty.required=true;
-for(const v of p.purchase_formats){const o=document.createElement("option");o.value=v.id;o.textContent=(v.id==="pdf"?D[2]:slug==="helyed-van-koztunk"?T[6]:D[3])+" — "+(Number.isInteger(v.price)?fmt(v.price):D[1]);format.append(o);}
+for(const v of p.purchase_formats){const o=document.createElement("option");o.value=v.id;o.textContent=(v.id==="pdf"?D[2]:slug==="helyed-van-koztunk"?T[6]:D[3])+(Number.isInteger(v.price)?" — "+fmt(v.price):"");format.append(o);}
 const total=document.createElement("p");total.setAttribute("aria-live","polite");const feedback=document.createElement("p");feedback.setAttribute("role","status");
 const add=document.createElement("button");add.type="submit";add.className="button button-coral";add.textContent=T[1];
-const next=document.createElement("a");next.className="button button-ink";next.textContent=T[2];
+const next=document.createElement("a");next.className="button button-secondary";next.textContent=T[2];
 function update(){const f=p.purchase_formats.find(x=>x.id===format.value);qty.max=f.delivery==="email"?"1":"99";if(f.delivery==="email")qty.value="1";const n=Number(qty.value);total.textContent=D[13]+": "+(Number.isInteger(f.price)&&Number.isInteger(n)&&n>=1&&n<=Number(qty.max)?fmt(f.price*n):D[1])+(f.delivery==="physical"?" + "+D[14]:"");next.href=orderURL+"?product="+encodeURIComponent(slug)+"&format="+encodeURIComponent(f.id)+"&quantity="+encodeURIComponent(qty.value);}
 format.addEventListener("change",update);qty.addEventListener("input",update);
 function item(){return {product:slug,format:format.value,quantity:Number(qty.value)};}
 form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;if(window.FEPBasket.add(item())){feedback.textContent=T[3];next.href=orderURL;}else feedback.textContent=T[4];});
 next.addEventListener("click",e=>{if(!form.reportValidity()){e.preventDefault();return;}const already=window.FEPBasket.read().find(x=>x.product===slug&&x.format===format.value);if(!already&&window.FEPBasket.add(item()))next.href=orderURL;else if(already)next.href=orderURL;});
-const browse=document.createElement("a");browse.className="button";browse.href=prefix+"catalog/";browse.textContent=({hu:"Tovább böngészek",en:"Continue browsing",de:"Weiter stöbern",fr:"Continuer à explorer"}[l]);
+const browse=document.createElement("a");browse.className="button button-tertiary";browse.href=prefix+"catalog/";browse.textContent=({hu:"Tovább böngészek",en:"Continue browsing",de:"Weiter stöbern",fr:"Continuer à explorer"}[l]);
 form.append(heading,intro,label(T[5],format),label(D[4],qty),total,add,next,browse,feedback);
 section.replaceChildren(form);update();
 }).catch(()=>{});

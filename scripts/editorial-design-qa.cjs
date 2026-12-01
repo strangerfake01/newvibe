@@ -1,0 +1,111 @@
+/* Run against a static replica or the exact live site. Never submits a real order. */
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium,firefox,webkit}=require('playwright');
+let origin=process.env.QA_ORIGIN;
+let before=process.env.QA_BASELINE;
+const servers=[];
+async function serve(root){
+ const http=require('node:http'), mimes={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+ const s=http.createServer((req,res)=>{try{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!f.startsWith(root+'/')&&f!==root){res.writeHead(403).end();return}if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.writeHead(200,{'Content-Type':mimes[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)}catch(_){res.writeHead(404).end()}});
+ await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));servers.push(s);return 'http://127.0.0.1:'+s.address().port;
+}
+const target=process.env.QA_OUTPUT||'/tmp/fep-design-qa';
+const widths=[320,360,390,430,768,1024,1280,1440,1920,2560,3840];
+const locales={en:'/',hu:'/hu/',de:'/de/',fr:'/fr/'};
+const catalog=require('../catalog.json');
+const product=catalog.products.map(p=>p.slug);
+const defs={chromium:[chromium,process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']}:{ }],firefox:[firefox,{}],webkit:[webkit,{}],edge:[chromium,{channel:'msedge'}]};
+const engine=process.env.QA_ENGINE||'chromium';
+const [type,opts]=defs[engine];const errors=[];const a11y=[];let count=0;
+function check(expect,msg){if(!expect)errors.push(msg)}
+async function screenshots(page,base,tag,paths){
+ for(const [name,url] of paths){
+  for(const w of [390,1440]){
+   await page.setViewportSize({width:w,height:960});
+   await page.goto(base+url,{waitUntil:'domcontentloaded'});
+   await page.evaluate(()=>document.fonts.ready.then(()=>true));
+   if(name==='checkout')await page.locator('#order-cart form').waitFor();
+   await page.screenshot({path:path.join(target,tag+'-'+name+'-'+w+'.png'),animations:'disabled'});
+  }
+ }
+}
+(async()=>{
+ fs.mkdirSync(target,{recursive:true});
+ if(!origin)origin=await serve(path.resolve(__dirname,'..'));
+ if(process.env.QA_BASELINE_DIR)before=await serve(path.resolve(process.env.QA_BASELINE_DIR));
+ const b=await type.launch(opts);
+ try{
+ const c=await b.newContext({reducedMotion:'reduce',locale:'en-GB'});
+ let tracking=0;
+ await c.route(/googletagmanager|google-analytics/,r=>{tracking++;return r.fulfill({status:200,body:'/* test stub */'})});
+ // Published routes remain crawlable. CI maps their absolute links back to the local preview.
+ if(origin.startsWith('http:'))await c.route('https://www.foreverypath.com/**',r=>r.fulfill({status:302,headers:{location:origin+new URL(r.request().url()).pathname}}));
+ await c.addInitScript(()=>sessionStorage.setItem('fep-lang-manual','1'));
+ const p=await c.newPage();
+ const shots=[['home','/'],['catalogue','/hu/catalog/'],['portrait','/de/about/'],['product','/fr/products/helyed-van-koztunk.html'],['checkout','/hu/order/?product=helyed-van-koztunk']];
+ if(before&&engine==='chromium')await screenshots(p,before,'before',shots);
+ if(engine==='chromium'&&!process.env.QA_SKIP_SHOTS)await screenshots(p,origin,'after',shots);
+ for(const [lang,prefix] of Object.entries(locales)){
+  const routes=['','catalog/','about/','order/',...product.map(x=>'products/'+x+'.html')];
+  for(const route of routes){
+   await p.setViewportSize({width:390,height:900});
+   await p.goto(origin+prefix+route+(route==='order/'?'?product=helyed-van-koztunk':''),{waitUntil:'domcontentloaded'});
+   await p.evaluate(()=>document.fonts.ready.then(()=>true));
+   if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();
+   if(route==='order/')await p.locator('#order-cart form').waitFor();
+   for(const width of widths){
+    await p.setViewportSize({width,height:900});
+    const v=await p.evaluate(()=>{
+     const overflow=document.documentElement.scrollWidth-innerWidth;
+     const suspects=overflow>1?[...document.querySelectorAll('main *,footer *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+.75).slice(0,12).map(e=>[e.className||e.tagName,e.getBoundingClientRect().right.toFixed(1)]):[];
+     const header=document.querySelector('.site-header');
+     const nodes=[...document.querySelectorAll('.site-header :is(.brand,.lang,.menu-toggle,.fep-cart-link),main :is(h1,h2,.button,input,select,iframe),footer a')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0);
+     return {lang:document.documentElement.lang,n:document.querySelectorAll('h1').length,header:header?.getBoundingClientRect().height,overflow,suspects,cart:!!header?.querySelector('.fep-cart-link'),menu:!!header?.querySelector('.menu-toggle svg'),outside:nodes.filter(e=>{let r=e.getBoundingClientRect();return r.left<-.75||r.right>innerWidth+.75||e.matches('h1,h2,.button')&&e.scrollWidth>e.clientWidth+3&&!e.matches('a,button')}).map(e=>e.className||e.tagName)};
+    });count++;
+    const key=engine+' '+prefix+route+' '+width;
+    check(v.lang===lang&&v.n===1,key+' language/H1');
+    check(v.cart&&v.menu&&v.header<134,key+' header');
+    check(v.overflow<2&&v.outside.length===0,key+' overflow '+JSON.stringify(v));
+   }
+   if(engine==='chromium'&&process.env.QA_AXE_PATH){
+    await p.setViewportSize({width:390,height:900});
+    await p.addScriptTag({path:process.env.QA_AXE_PATH});
+    const out=await p.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
+    a11y.push(...out.violations.map(v=>({route:prefix+route,id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})));
+   }
+  }
+  await p.setViewportSize({width:390,height:900});
+  await p.goto(origin+prefix,{waitUntil:'domcontentloaded'});
+  const consent=p.locator('.fep-consent-panel');
+  if(await consent.isVisible())await consent.locator('button').nth(1).click();
+  const menu=p.locator('.menu-toggle');
+  await menu.focus();await p.keyboard.press('Enter');
+  check(await p.locator('#siteMenu').isVisible(),lang+' keyboard menu');
+  await p.keyboard.press('Escape');
+  check(!(await p.locator('#siteMenu').isVisible()),lang+' menu Escape');
+  const focus=await p.evaluate(()=>document.activeElement?.id);
+  check(focus==='menuToggle',lang+' return menu focus');
+  const checkin=p.locator('#startQuiz');await checkin.click();
+  check(await p.locator('#quizCard').isVisible(),lang+' quiz start');
+  const note=p.locator('.fep-restored-notecard').first();
+  await note.click();check(await note.getAttribute('aria-pressed')==='true',lang+' flip card');
+  await p.evaluate(()=>sessionStorage.removeItem('fep-basket-v1'));
+  await p.goto(origin+prefix+'products/helyed-van-koztunk.html',{waitUntil:'domcontentloaded'});
+  const form=p.locator('#preorder form');await form.waitFor();await form.locator('button[type=submit]').click();
+  check((await p.locator('.fep-cart-link').innerText()).trim()==='1',lang+' add item');
+  const to=lang==='fr'?'hu':'fr';
+  const switcher=p.locator('.language-switcher a[hreflang="'+to+'"]');
+  check((await switcher.getAttribute('href')).includes('/products/helyed-van-koztunk.html'),lang+' localized product link');
+  await p.goto(origin+locales[to]+'products/helyed-van-koztunk.html');
+  check((await p.locator('.fep-cart-link').innerText()).trim()==='1',lang+' cart survives locale');
+  await p.locator('.fep-cart-link').click();
+  await p.locator('.fep-cart-item').waitFor();
+  check(await p.locator('.fep-cart-item select').first().inputValue()==='helyed-van-koztunk',lang+' selected item checkout');
+ }
+ check(tracking===0,'no analytics requests without consent');
+ fs.writeFileSync(path.join(target,engine+'.json'),JSON.stringify({engine,count,errors,a11y},null,2));
+ console.log(JSON.stringify({engine,count,errors:errors.slice(0,40),errorCount:errors.length,a11y:a11y.slice(0,40),a11yCount:a11y.length},null,2));
+ assert.equal(errors.length,0);
+ assert.equal(a11y.length,0);
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>servers.forEach(s=>s.close()));

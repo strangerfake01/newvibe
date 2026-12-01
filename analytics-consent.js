@@ -28,13 +28,13 @@ function set(v){
  }
 }
 const panel=document.createElement("section");panel.hidden=true;panel.setAttribute("aria-label",copy[0]);
-panel.style.cssText="position:fixed;bottom:52px;left:12px;right:12px;max-width:560px;margin:auto;padding:18px;background:#fff;color:#222;border:1px solid #999;border-radius:5px;z-index:2147483646;font:15px/1.5 system-ui;box-shadow:0 3px 18px #0002";
+panel.className="fep-consent-panel";
 const title=document.createElement("strong");title.textContent=copy[0];panel.append(title);
 const p=document.createElement("p");p.textContent=copy[1];panel.append(p);
-function button(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;b.style.cssText="padding:10px 12px;margin:4px;border:1px solid #555;background:#fff;color:#222;border-radius:4px;font:inherit;cursor:pointer";return b;}
+function button(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;b.className="fep-consent-action";return b;}
 panel.append(button(copy[2],()=>set("yes")),button(copy[3],()=>set("no")));
 const settings=button(copy[4],()=>{panel.hidden=!panel.hidden;});
-settings.style.cssText+=";position:fixed;bottom:5px;left:5px;z-index:2147483645;font-size:12px";
+settings.classList.add("fep-consent-settings");
 document.body.append(panel,settings);
 if(choice==="yes")start();else if(choice!=="no")panel.hidden=false;
 })();
