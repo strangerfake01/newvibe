@@ -1,16 +1,17 @@
 """Read-only, compare the proposed edition to the precise baseline."""
 from pathlib import Path
 from urllib.parse import urlparse
-import re,sys,xml.etree.ElementTree as ET
+import json,re,sys,xml.etree.ElementTree as ET
 base=Path(sys.argv[1])
 site=Path(__file__).resolve().parent.parent
 def tags(html):
     return re.findall(r'<(?:title(?: [^>]*)?>.*?</title>|meta\b[^>]+(?:name="(?:description|robots)"|property="og:[^"]+")[^>]*>|link\b[^>]+rel="(?:canonical|alternate)"[^>]*>|script type="application/ld\+json">.*?</script>)',html,flags=re.S)
-rebrand = (site/'assets/diofa-muhely-koka-mark.webp').exists() and len(__import__('json').loads((site/'catalog.json').read_text())['products'])==13
+read=lambda p,n: json.loads((p/n).read_text())
+oldcat,newcat=read(base,'catalog.json'),read(site,'catalog.json')
+n_new=len(newcat['products'])-len(oldcat['products'])
+rebrand = n_new!=0
 if rebrand:
-    import json
-    read=lambda p,n: json.loads((p/n).read_text())
-    oldcat,newcat=read(base,'catalog.json'),read(site,'catalog.json')
+    assert n_new==3 and (site/'assets/diofa-muhely-koka-mark.webp').exists()
     assert all(x==newcat[k] for k,x in oldcat.items() if k not in ('products','product_categories'))
     assert newcat['products'][:len(oldcat['products'])]==oldcat['products']
     assert newcat['publication_imprint']=='Diófa Műhely Kóka'
@@ -22,8 +23,8 @@ for rel in ['catalog.json','order-config.js','robots.txt','sitemap.xml','llms.tx
     if rebrand and rel in ('catalog.json','sitemap.xml','llms.txt','ai.txt'): continue
     assert (site/rel).read_bytes()==(base/rel).read_bytes(),rel
 urls=[urlparse(x.text).path for x in ET.parse(site/'sitemap.xml').getroot().findall('.//{*}loc')]
-assert len(urls)==len(set(urls))==(64 if rebrand else 52)
 base_urls=[urlparse(x.text).path for x in ET.parse(base/'sitemap.xml').getroot().findall('.//{*}loc')]
+assert len(urls)==len(set(urls))==len(base_urls)+4*n_new
 assert set(base_urls)<=set(urls)
 product_count=0
 for url in urls+['/order/','/hu/order/','/de/order/','/fr/order/']:
@@ -54,7 +55,7 @@ for url in urls+['/order/','/hu/order/','/de/order/','/fr/order/']:
             assert re.search(r'/order/\?product='+re.escape(Path(url).stem)+r'(?:$|&)',link),(rel,link)
     for img in re.findall(r'<img\b[^>]*>',new):
         assert re.search(r'\balt="[^"]*"',img),(rel,img)
-assert product_count==(52 if rebrand else 40),product_count
+assert product_count==4*len(newcat['products']),product_count
 def logic(text):
     # Dialog plumbing can change. Guard the full storage, GTM load, denial,
     # cookie cleanup and reload rules rather than comparing UI setup.

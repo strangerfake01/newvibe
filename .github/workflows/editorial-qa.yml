@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    if: github.head_ref == 'design/editorial-paper' || github.head_ref == 'design/fep-collection-hero' || github.head_ref == 'design/fep-tabletop-hero' || github.head_ref == 'design/fep-storybook' || (github.head_ref == 'design/fep-watercolor-canvas' || github.head_ref == 'design/fep-watercolor-wave') || github.head_ref == 'design/fep-checkin-ending' || github.head_ref == 'feature/fep-answer-reflection' || github.head_ref == 'design/fep-catalog-cover-notes' || github.head_ref == 'design/fep-mobile-header' || github.head_ref == 'feature/fep-contact-disclosure' || github.head_ref == 'fix/fep-footer-privacy' || github.head_ref == 'feature/diofa-koka-printables'
+    if: github.head_ref == 'design/editorial-paper' || github.head_ref == 'design/fep-collection-hero' || github.head_ref == 'design/fep-tabletop-hero' || github.head_ref == 'design/fep-storybook' || (github.head_ref == 'design/fep-watercolor-canvas' || github.head_ref == 'design/fep-watercolor-wave') || github.head_ref == 'design/fep-checkin-ending' || github.head_ref == 'feature/fep-answer-reflection' || github.head_ref == 'design/fep-catalog-cover-notes' || github.head_ref == 'design/fep-mobile-header' || github.head_ref == 'feature/fep-contact-disclosure' || github.head_ref == 'fix/fep-footer-privacy' || (github.head_ref == 'feature/diofa-koka-printables' || github.head_ref == 'feature/diofa-koka-printables-2')
     strategy:
       fail-fast: false
       matrix:
@@ -35,7 +35,7 @@ jobs:
           git worktree add --detach /tmp/fep-base "$BASE_SHA"
           python3 scripts/editorial-integrity-qa.py /tmp/fep-base
       - name: Verify the localized colouring-card order handoff
-        if: github.head_ref == 'feature/diofa-koka-printables'
+        if: (github.head_ref == 'feature/diofa-koka-printables' || github.head_ref == 'feature/diofa-koka-printables-2')
         run: node scripts/koka-colouring-qa.cjs
       - name: Run viewport, accessibility and interaction checks
         env:

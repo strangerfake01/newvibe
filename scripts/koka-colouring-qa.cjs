@@ -16,7 +16,7 @@ const own=http.createServer(async(req,res)=>{
  const options=engine==='edge'?{channel:'msedge'}:engine==='chromium'&&process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{};
  const browser=await pw[engine==='edge'?'chromium':engine].launch(options);
  const newItems=catalog.products.filter(x=>x.slug.endsWith('-karacsonyi-szinezokartyak'));
- assert.equal(newItems.length,3);
+ assert.equal(newItems.length,6);
  let cases=0;
  try{
  for(const lang of catalog.languages){
@@ -35,7 +35,7 @@ const own=http.createServer(async(req,res)=>{
   });
   const p=await ctx.newPage();
   await p.goto(origin+prefix+'/catalog/');
-  assert.equal(await p.locator('.fep-card').count(),13);
+  assert.equal(await p.locator('.fep-card').count(),catalog.products.length);
   for(const item of newItems){
    await p.evaluate(()=>sessionStorage.removeItem('fep-basket-v1'));
    assert.deepEqual(item.purchase_formats,[{id:'pdf',price:2999,delivery:'email'}]);
@@ -77,9 +77,9 @@ const own=http.createServer(async(req,res)=>{
    assert.equal('phone' in captured.at(-1),false);
    await p.goto(origin+prefix+'/catalog/');
   }
-  assert.equal(captured.length,3);
+  assert.equal(captured.length,newItems.length);
   await ctx.close();
  }
- console.log(engine+': '+cases+' responsive checks, 12 mocked digital order handoffs, no PDF or production requests');
+ console.log(engine+': '+cases+' responsive checks, 24 mocked digital order handoffs, no PDF or production requests');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>own.close());
