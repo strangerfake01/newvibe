@@ -31,7 +31,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.foreverypath.com/#creator","name":"Sajbán-Frőhner Alexandra"},{"@type":"Brand","@id":"https://www.foreverypath.com/#brand","name":"For Every Path"},{"@type":"WebSite","@id":"https://www.foreverypath.com/#website","name":"For Every Path","url":"https://www.foreverypath.com/","inLanguage":["en","hu","de","fr"],"creator":{"@id":"https://www.foreverypath.com/#creator"}},{"@type":"WebPage","@id":"https://www.foreverypath.com/hu/#webpage","url":"https://www.foreverypath.com/hu/","name":"Diófa Műhely | Beszélgetőkártyák, naplók és hétköznapi történetek | For Every Path","inLanguage":"hu","isPartOf":{"@id":"https://www.foreverypath.com/#website"},"about":{"@id":"https://www.foreverypath.com/#brand"}}]}</script>
 <script defer src="/analytics-consent.js?v=20261201"></script>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="stylesheet" href="/showcase.css?v=5">
+<link rel="stylesheet" href="/showcase.css?v=6">
 <link rel="stylesheet" href="/watercolor.css?v=2">
 </head>
 <body data-watercolor="home" id="top" class="fep-page fep-home">
@@ -74,11 +74,12 @@
 <h3 id="quizQuestion" tabindex="-1"></h3><div class="quiz-options" id="quizOptions"></div>
 <button class="quiz-back" id="quizBack" type="button">Vissza</button>
 </div>
-<div class="quiz-result fep-checkin-result" id="quizResult" hidden aria-live="polite">
-<p class="eyebrow">Egy gondolat, amit magaddal vihetsz</p><h3 id="resultTitle" tabindex="-1"></h3><p id="resultText"></p><p class="result-question" id="resultQuestion"></p>
-<p class="fep-quiz-boundary">Ez egy lehetséges gondolatindító, nem besorolás vagy diagnózis. Te választod meg a folytatást.</p><p class="fep-quiz-next-title">Ha van kedved tovább lapozni:</p>
-<div class="fep-home-result-links"><a id="quizProductLink" class="button button-ink" href="./products/egy-kis-ter.html"><span id="quizProductLabel">Ismerd meg az Egy kis tér füzetet</span></a><a class="button button-ink" href="./catalog/">A kiadványok</a></div>
-<button class="button button-ink" id="quizAgain" type="button">Másik hat kérdés</button>
+<div class="quiz-result fep-checkin-result" id="quizResult" hidden>
+<p class="fep-result-kicker">Egy gondolat útravalónak</p>
+<h3 id="resultTitle" tabindex="-1"></h3>
+<p id="resultText"></p>
+<p class="result-question" id="resultQuestion"></p>
+<button class="button" id="quizAgain" type="button">Másik hat kérdés</button>
 </div>
 </section>
 <section class="recognition fep-restored-recognition section-shell" aria-labelledby="recognition-title"><div class="section-heading"><p class="eyebrow">ISMERŐS?</p><h2 id="recognition-title">Van olyan nap, amikor ez a három mondat is elég.</h2><img class="fep-recognition-inkline" src="../assets/svg-motion/editorial-handline.svg?v=2" alt="" aria-hidden="true" width="240" height="110" loading="lazy" decoding="async"></div><div class="card-grid"><button type="button" class="note-card fep-restored-notecard coral" aria-pressed="false"><span class="card-face card-front"><span class="card-pin" aria-hidden="true">●</span><span class="fep-note-text">Egy helyzetet válassz.</span><span class="fep-sentence-source">Egy kis tér · 3. o.</span></span><span class="card-face card-back"><span class="fep-note-text">Néhány szó is elég a lapra; a szép fogalmazást hagyhatod máskorra.</span></span><svg class="fep-note-doodle" aria-hidden="true" focusable="false" viewBox="0 0 120 80"><path class="fep-note-doodle-line" d="M8 55C24 22 47 20 66 48S99 68 112 26"/><circle class="fep-note-doodle-dot" cx="92" cy="17" r="5"/></svg></button><button type="button" class="note-card fep-restored-notecard blue tilt-left" aria-pressed="false"><span class="card-face card-front"><span class="card-pin" aria-hidden="true">✦</span><span class="fep-note-text">A többi várhat.</span><span class="fep-sentence-source">Veled a mindennapokban · 6. o.</span></span><span class="card-face card-back"><span class="fep-note-text">Egy kihagyott nap miatt sem maradsz le semmiről.</span></span><svg class="fep-note-doodle" aria-hidden="true" focusable="false" viewBox="0 0 120 80"><path class="fep-note-doodle-line" d="M9 26C35 59 47 9 76 33S99 68 112 51"/><circle class="fep-note-doodle-dot" cx="19" cy="64" r="5"/></svg></button><button type="button" class="note-card fep-restored-notecard yellow tilt-right" aria-pressed="false"><span class="card-face card-front"><span class="card-pin" aria-hidden="true">—</span><span class="fep-note-text">Mesélj, fess, rajzolj vagy írj – ahogy jólesik!</span><span class="fep-sentence-source">Na, most mit csináljak? · 2. o.</span></span><span class="card-face card-back"><span class="fep-note-text">Olvashatsz sorban, vagy választhatsz egy történetet.</span></span><svg class="fep-note-doodle" aria-hidden="true" focusable="false" viewBox="0 0 120 80"><path class="fep-note-doodle-line" d="M10 56Q33 12 56 53T110 39"/><circle class="fep-note-doodle-dot" cx="100" cy="16" r="5"/></svg></button></div><div class="fep-sentences-controls"><p class="fep-sentences-caption">Részletek a Diófa Műhely kiadványaiból. Fordítsd meg a kártyát a folytatáshoz.</p><button class="fep-sentences-refresh" id="threeSentencesAgain" type="button">Másik három mondat</button></div><span id="threeSentencesStatus" class="fep-sentences-status" aria-live="polite" aria-atomic="true"></span></section>
@@ -89,7 +90,7 @@
 <section class="fep-home-author section-shell" aria-labelledby="author-heading"><div><figure class="fep-home-portrait"><img src="../assets/portraits/alexandra-sajban-frohner.webp" alt="Sajbán-Frőhner Alexandra portréja" loading="lazy" decoding="async"></figure><p class="eyebrow">Sajbán-Frőhner Alexandra</p><h2 id="author-heading">A lapok mögött</h2><p>Hétköznapi pillanatokból indulok: egy nehezen kimondott mondatból, egy túl gyors igenből, egy elhalasztott tervből. Ezekből készítek kérdéseket, lapokat és történeteket, hogy másnak is legyen helye megtalálni a saját szavait.</p></div><a class="button button-ink" href="./about/">Ismerd meg Alexandrát</a></section>
 </main>
 <footer class="fep-footer section-shell"><div class="fep-footer-identity"><strong>For Every Path · Diófa Műhely</strong><span>Sajbán-Frőhner Alexandra</span></div><nav class="fep-footer-nav" aria-label="Lábléc navigáció"><a href="/hu/about/#privacy">Adatvédelem és analitika</a><a href="about/#impressum">Impresszum</a><a href="about/#how-made">Hogyan készült?</a><a href="mailto:diofamuhelykozosseg@gmail.com">Kapcsolat</a></nav><a class="fep-top-link" href="#top" aria-label="Vissza az oldal tetejére"><span>Vissza az oldal tetejére</span><svg class="fep-up-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
-<script defer src="../checkin-bank.js?v=1"></script><script defer src="../app.js?v=16"></script>
+<script defer src="../checkin-bank.js?v=1"></script><script defer src="../app.js?v=17"></script>
 <script defer src="../three-sentences.js?v=2"></script><script src="../site-menu.js?v=10" defer></script>
 </body>
 </html>

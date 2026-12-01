@@ -7,43 +7,115 @@
 const lang = document.documentElement.lang.slice(0,2);
 const locales=["en","hu","de","fr"];
 if (!locales.includes(lang) || !globalThis.fepCheckinBank) return;
-const quizData={
-hu:{questions:globalThis.fepCheckinBank.questions.hu,
-results:[
-["Ma sok minden rajtad van","Sok minden rajtad múlik, ezért könnyű elfelejteni, hogy neked is lehet szükséged megtartásra. Talán most nem újabb feladatra, hanem egy kis tehermentesítésre vágysz.","Mi az, amit ma nem kellene egyedül továbbvinned?"],
-["Egy következő, kicsi lépés","Benned már mozog valami, csak még nem kapott nevet. Nem kell most azonnal döntened. Elég lehet észrevenni, merre húz a figyelmed.","Mi az a következő apró lépés, amely nem sürget, csak hív?"],
-["Egy kis szabad tér","Nem biztos, hogy több struktúrára van szükséged. Lehet, hogy először olyan helyre, ahol nem kell hasznosnak, erősnek vagy késznek lenned.","Milyen lenne ma tíz perc, amelynek semmi más célja nincs?"],
-["Egy mondat, amelynek hely kell","Van benned valami, ami figyelmet kér. Nem kell rögtön megoldani vagy szépen elmagyarázni. Talán az első lépés csak annyi, hogy elismered: ott van.","Mi az az egy mondat, amelyet magadnak már el tudnál mondani?"]]},
-en:{questions:globalThis.fepCheckinBank.questions.en,
-results:[
-["A day with many responsibilities","A lot depends on you, so it is easy to forget that you also deserve support. Maybe you are not looking for another task, but for some relief.","What is one thing you do not have to carry alone today?"],
-["A possible next step","Something is already moving in you, it just has not found its name yet. You do not have to decide immediately.","What small next step could gently call you forward?"],
-["A moment with some room","You may not need more structure first. You may need a place where you do not have to be useful, strong, or ready.","What would ten minutes with no purpose feel like today?"],
-["A sentence waiting for space","Something in you is asking for attention. It does not need to be solved or explained beautifully yet.","What is one sentence you could say to yourself today?"]]},
-de:{questions:globalThis.fepCheckinBank.questions.de,
-results:[
-["Heute ist vieles auf deinen Schultern","Du kümmerst dich um vieles. Vielleicht brauchst du gerade Entlastung statt einer weiteren Aufgabe.","Was könntest du heute abgeben?"],
-["Ein möglicher nächster Schritt","Ein neuer Schritt muss nicht groß sein. Du musst heute nicht alles entscheiden.","Was wäre ein machbarer nächster Schritt?"],
-["Ein Moment nur für dich","Vielleicht brauchst du zuerst einen Moment ohne Erwartungen.","Wie fühlen sich zehn Minuten ohne Ziel an?"],
-["Ein Satz, der noch Zeit braucht","Nicht alles muss sofort erklärt werden. Du darfst erst einmal bemerken, was da ist.","Welchen Satz kannst du dir selbst schon sagen?"]]},
-fr:{questions:globalThis.fepCheckinBank.questions.fr,
-results:[
-["Une journée bien chargée","Tu portes de nombreuses responsabilités. Peut-être qu'un peu de soutien t'aiderait plus qu'une tâche de plus.","Que pourrais-tu partager aujourd'hui ?"],
-["Un prochain petit pas","Tu n'as pas besoin de tout décider tout de suite. Un petit pas peut suffire.","Quel serait ton prochain pas possible ?"],
-["Un moment pour toi","Peut-être as-tu d'abord besoin d'un moment sans objectif.","À quoi ressembleraient dix minutes sans rien produire ?"],
-["Une phrase qui attend","Tout ne doit pas être expliqué immédiatement. Tu peux commencer par reconnaître ce qui est là.","Quelle phrase peux-tu déjà te dire ?"]]}};
-const checkinMixed={
- hu:["Több minden is fontos ma","Lehet, hogy egyszerre többféle dolog foglalkoztat. Nem szükséges egyetlen kategóriát választanod.","Melyik kérdés volt az, amelyiknél megálltál egy pillanatra?"],
- en:["More than one thing matters","Several themes may be present at once. You do not need to fit into one category.","Which question made you pause for a moment?"],
- de:["Mehreres ist heute wichtig","Vielleicht beschäftigen dich mehrere Themen gleichzeitig. Du musst dich nicht auf eine Kategorie festlegen.","Bei welcher Frage hast du kurz innegehalten?"],
- fr:["Plusieurs choses comptent","Plusieurs sujets peuvent te toucher à la fois. Il n'est pas nécessaire de choisir une catégorie.","Quelle question t'a fait réfléchir un instant ?"]
-};
-
-const labels={
- hu:{workbook:"Ismerd meg az Egy kis tér füzetet",catalog:"Nézd meg a kiadványokat"},
- en:{workbook:"Explore the Egy kis tér workbook",catalog:"Browse the publications"},
- de:{workbook:"Das Heft Egy kis tér kennenlernen",catalog:"Die Publikationen ansehen"},
- fr:{workbook:"Découvrir le carnet Egy kis tér",catalog:"Parcourir les publications"}
+const reflections={
+ "hu": [
+  [
+   "Nem kell mindent egyedül",
+   "Ha sok minden van rajtad, nem kell még egy feladatot keresned. Néha az is elég, ha szólsz valakinek.",
+   "Mi az, amiben ma jól jönne egy kis segítség?"
+  ],
+  [
+   "Elég egy apró lépés",
+   "Nem kell most látnod az egész utat. Kezdheted azzal, ami ma belefér.",
+   "Mi lenne az a kis lépés, ami most jólesne?"
+  ],
+  [
+   "Egy kis idő magadnak",
+   "Nem kell mindennek hasznosnak lennie. Egy kis szünetnek önmagában is lehet helye.",
+   "Mi esne jól, ha lenne tíz perced csak magadra?"
+  ],
+  [
+   "Egy mondat magadnak",
+   "Nem baj, ha még nem találod a pontos szavakat. Elég, ha azzal kezded, amit most ki tudsz mondani.",
+   "Mi az az egy mondat, amit jólesne leírni?"
+  ],
+  [
+   "Ami veled maradt",
+   "Nem kell egyetlen válaszba sűrítened, hogyan vagy. Elég, ha észreveszed, mi maradt meg benned.",
+   "Melyik kérdésnél maradtál volna még egy kicsit?"
+  ]
+ ],
+ "en": [
+  [
+   "You don’t have to do it all alone",
+   "When there’s a lot on your plate, you don’t need one more thing to do. Sometimes it’s enough to ask for a hand.",
+   "What could you use a little help with today?"
+  ],
+  [
+   "A small step is enough",
+   "You don’t have to see the whole way forward. You can start with what feels manageable today.",
+   "What small step would feel right just now?"
+  ],
+  [
+   "A little time for yourself",
+   "Not every moment has to be useful. A short break can be worthwhile just as it is.",
+   "What would feel good if you had ten minutes to yourself?"
+  ],
+  [
+   "One sentence for yourself",
+   "It’s okay if the words aren’t quite there yet. Start with whatever you can say now.",
+   "What’s one sentence you’d like to write down?"
+  ],
+  [
+   "What stayed with you",
+   "You don’t need to sum up how you feel in one answer. Just notice what stayed with you.",
+   "Which question would you have liked to sit with a little longer?"
+  ]
+ ],
+ "de": [
+  [
+   "Du musst nicht alles allein tragen",
+   "Wenn gerade viel zusammenkommt, brauchst du nicht noch eine Aufgabe. Manchmal reicht es, jemanden um Hilfe zu bitten.",
+   "Wobei würde dir heute ein bisschen Hilfe guttun?"
+  ],
+  [
+   "Ein kleiner Schritt reicht",
+   "Du musst noch nicht den ganzen Weg vor dir sehen. Fang ruhig mit dem an, was heute machbar ist.",
+   "Welcher kleine Schritt würde sich jetzt gut anfühlen?"
+  ],
+  [
+   "Ein bisschen Zeit für dich",
+   "Nicht jeder Moment muss nützlich sein. Eine kleine Pause darf einfach eine Pause sein.",
+   "Was täte dir gut, wenn du zehn Minuten nur für dich hättest?"
+  ],
+  [
+   "Ein Satz für dich",
+   "Es ist in Ordnung, wenn dir die richtigen Worte noch fehlen. Du kannst mit dem anfangen, was du jetzt sagen kannst.",
+   "Welchen Satz würdest du gern aufschreiben?"
+  ],
+  [
+   "Was bei dir geblieben ist",
+   "Du musst nicht in einer einzigen Antwort erklären, wie es dir geht. Nimm einfach wahr, was hängen geblieben ist.",
+   "Bei welcher Frage wärst du gern noch ein bisschen geblieben?"
+  ]
+ ],
+ "fr": [
+  [
+   "Tu n’as pas à tout porter",
+   "Quand tu as déjà beaucoup à faire, inutile d’ajouter une tâche. Parfois, il suffit de demander un coup de main.",
+   "Dans quelle situation un coup de main te ferait-il du bien aujourd’hui ?"
+  ],
+  [
+   "Un petit pas suffit",
+   "Tu n’as pas besoin de voir tout le chemin. Tu peux commencer par ce qui est à ta portée aujourd’hui.",
+   "Quel petit pas te ferait du bien maintenant ?"
+  ],
+  [
+   "Un peu de temps pour toi",
+   "Chaque moment n’a pas besoin d’être utile. Une petite pause peut simplement être une pause.",
+   "Qu’est-ce qui te ferait du bien si tu avais dix minutes rien qu’à toi ?"
+  ],
+  [
+   "Une phrase pour toi",
+   "Ce n’est pas grave si les mots ne viennent pas tout de suite. Tu peux commencer par ce que tu arrives à dire maintenant.",
+   "Quelle phrase aimerais-tu écrire ?"
+  ],
+  [
+   "Ce qui reste avec toi",
+   "Tu n’as pas à résumer ce que tu ressens en une seule réponse. Remarque simplement ce qui t’est resté.",
+   "Sur quelle question aurais-tu aimé t’attarder un peu ?"
+  ]
+ ]
 };
 const get=id=>document.getElementById(id);
 const card=get("quizCard"),session=get("quizSession"),result=get("quizResult");
@@ -66,16 +138,12 @@ function choose(choice){
  if(step<selected.length-1){step++;render();get("quizQuestion").focus({preventScroll:true});return;}
  const maximum=Math.max(...scores),tied=scores.filter(score=>score===maximum).length>1;
  const winner=scores.indexOf(maximum);
- const message=tied?checkinMixed[lang]:quizData[lang].results[winner];
+ const message=reflections[lang][tied?4:winner];
  get("resultTitle").textContent=message[0];get("resultText").textContent=message[1];get("resultQuestion").textContent=message[2];
- const product=get("quizProductLink"),productLabel=get("quizProductLabel");
- const useCatalog=tied || winner===1;
- product.href=useCatalog?"catalog/":"products/egy-kis-ter.html";
- productLabel.textContent=useCatalog?labels[lang].catalog:labels[lang].workbook;
- card.hidden=true;result.hidden=false;get("resultTitle").focus({preventScroll:true});
+ card.hidden=true;result.hidden=false;showCheckin(result,"resultTitle");
 }
 function showCheckin(target,heading){
- target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"center"});
+ target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:target===result?"start":"center"});
  get(heading).focus({preventScroll:true});
 }
 function start(){

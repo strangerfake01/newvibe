@@ -87,6 +87,17 @@ async function screenshots(page,base,tag,paths){
   check(focus==='menuToggle',lang+' return menu focus');
   const checkin=p.locator('#startQuiz');await checkin.click();
   check(await p.locator('#quizCard').isVisible(),lang+' quiz start');
+  for(let n=0;n<6;n++)await p.locator('.quiz-option').nth(1).click();
+  const result=p.locator('#quizResult');
+  check(await result.isVisible()&&!(await p.locator('#quizCard').isVisible()),lang+' result replaces questions');
+  check(await p.evaluate(()=>document.activeElement?.id)==='resultTitle',lang+' result receives focus');
+  if(await p.locator('.fep-result-kicker').count()){
+   check(await result.locator('a').count()===0,lang+' no sales links in the reflection');
+   const r=await result.boundingBox();
+   check(r&&Math.abs(r.x+r.width/2-195)<2,lang+' result aligned to the center of the grid');
+  }
+  await p.locator('#quizAgain').click();
+  check(await p.locator('#quizCount').textContent()==='1 / 6'&&!(await result.isVisible()),lang+' restart resets the questions');
   const note=p.locator('.fep-restored-notecard').first();
   await note.click();check(await note.getAttribute('aria-pressed')==='true',lang+' flip card');
   await p.evaluate(()=>sessionStorage.removeItem('fep-basket-v1'));
