@@ -346,6 +346,102 @@
           "delivery": "physical"
         }
       ]
+    },
+    {
+      "id": "hercegnos-karacsonyi-szinezokartyak",
+      "slug": "hercegnos-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Princess Christmas colouring cards",
+        "hu": "Hercegnős karácsonyi színezőkártyák",
+        "de": "Weihnachtliche Ausmalkarten mit Prinzessinnen",
+        "fr": "Cartes de Noël à colorier : les princesses"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 11,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "Princesses, a Christmas tree and fairy-tale animals fill these festive cards. Print a sheet when you want a quiet moment together, then cut out and colour the cards.",
+      "image_path": "assets/hercegnos-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "reformatus-karacsonyi-szinezokartyak",
+      "slug": "reformatus-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Reformed Christmas colouring cards",
+        "hu": "Református karácsonyi színezőkártyák",
+        "de": "Reformierte Weihnachts-Ausmalkarten",
+        "fr": "Cartes de Noël à colorier : tradition réformée"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 11,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "An open Bible, an Advent gathering and a family around the Christmas tree are among the images inspired by Reformed Christmas traditions. Colour the cards together and talk about the scenes.",
+      "image_path": "assets/reformatus-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "evangelikus-karacsonyi-szinezokartyak",
+      "slug": "evangelikus-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Lutheran Christmas colouring cards",
+        "hu": "Evangélikus karácsonyi színezőkártyák",
+        "de": "Evangelisch-lutherische Weihnachts-Ausmalkarten",
+        "fr": "Cartes de Noël à colorier : tradition luthérienne"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 11,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "From the nativity scene to families gathering at church, these cards are inspired by Lutheran Christmas traditions. Pick a scene to colour while you share your own Christmas stories.",
+      "image_path": "assets/evangelikus-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
     }
   ],
   "collection_image": "assets/fep-collection-concept.webp",
@@ -406,8 +502,12 @@
         "mesek-a-vilag-korul",
         "mesek-a-vilag-korul-szinezo",
         "na-most-mit-csinaljak",
-        "karacsonyi-tortenetek"
+        "karacsonyi-tortenetek",
+        "hercegnos-karacsonyi-szinezokartyak",
+        "reformatus-karacsonyi-szinezokartyak",
+        "evangelikus-karacsonyi-szinezokartyak"
       ]
     }
-  ]
+  ],
+  "publication_imprint": "Diófa Műhely Kóka"
 }
