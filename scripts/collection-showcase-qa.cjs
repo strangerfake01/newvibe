@@ -9,7 +9,7 @@ const server=http.createServer(async(req,res)=>{try{
  if(u.pathname.endsWith('/'))p=path.join(p,'index.html');
  const bytes=await fs.readFile(p);res.setHeader('content-type',type[path.extname(p)]||'application/octet-stream');res.end(bytes);
  }catch(_){res.writeHead(404).end()}});
-const widths=[320,390,650,651,768,1440,1920,3840];
+const widths=[320,390,680,681,768,1440,1920,3840];
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const e=process.env.CHROMIUM_EXECUTABLE_PATH;
@@ -19,21 +19,21 @@ const widths=[320,390,650,651,768,1440,1920,3840];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
    const urls=[];
-   p.on('request',req=>{if(/fep-tabletop-(?:520|760|900)\.webp|fep-collection-concept\.webp/.test(req.url()))urls.push(req.url())});
+   p.on('request',req=>{if(/fep-studio-(?:mobile|desktop)-\d+\.webp/.test(req.url()))urls.push(req.url())});
    await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
    await p.goto('http://127.0.0.1:'+server.address().port+(lang==='en'?'/':'/'+lang+'/'));
    await p.locator('.fep-showcase-art img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
    const state=await p.locator('.fep-showcase-art').evaluate(el=>{
-    const img=el.querySelector('.fep-tabletop-scene'),rect=el.getBoundingClientRect(),wave=el.querySelector('svg').getBoundingClientRect(),h=el.closest('main').querySelector('h1');
-    return {image:img.currentSrc,ratio:img.naturalWidth/img.naturalHeight,alt:img.alt,caption:el.parentNode.querySelector('figcaption').textContent,w:rect.width,x:rect.left,overflow:document.documentElement.scrollWidth-innerWidth,h:!!h?.offsetWidth,wave:wave.width,covers:[...el.querySelectorAll('.fep-cover img')].map(img=>[img.alt,img.naturalWidth]),mainHeight:img.offsetHeight,mainWidth:img.offsetWidth,
+    const img=el.querySelector('.fep-studio-picture img'),rect=el.getBoundingClientRect(),wave=el.querySelector('svg').getBoundingClientRect(),h=el.closest('main').querySelector('h1');
+    return {image:img.currentSrc,ratio:img.naturalWidth/img.naturalHeight,alt:img.alt,caption:el.parentNode.querySelector('figcaption').textContent,w:rect.width,x:rect.left,overflow:document.documentElement.scrollWidth-innerWidth,h:!!h?.offsetWidth,wave:wave.width,mainHeight:img.offsetHeight,mainWidth:img.offsetWidth,
       cards:[...document.querySelectorAll('.fep-restored-notecard')].map(c=>getComputedStyle(c).backgroundColor),
       quizCta:!!document.querySelector('.fep-home-actions a[href="#quiz"]'),quiz:!!document.querySelector('#startQuiz')};
    });
    const id=lang+' '+width;
-   assert.ok(/fep-tabletop-(?:520|760|900)\.webp$|fep-collection-concept\.webp$/.test(state.image),id+' approved photo');
-   assert.ok(Math.abs(state.mainWidth/state.mainHeight-4/3)<0.02,id+' uncropped original photo');
-   assert.equal(state.covers.length,5,id+' five additional covers');
-   assert.ok(state.covers.every(([alt,loaded])=>alt&&loaded>0),id+' cover assets and localised alternatives');
+   assert.ok(state.image.includes('fep-studio-'+(width<=680?'mobile':'desktop')+'-'),id+' correct composed orientation');
+   assert.ok(Math.abs(state.mainWidth/state.mainHeight-(width<=680?1122/1402:1961/802))<0.018,id+' no cropping or deformation');
+   assert.ok(state.alt.length>140,id+' all publications named in a localised description');
+   assert.ok(/AI-assisted|mesterséges intelligenciával|Mit KI|l’IA/.test(state.caption),id+' AI-assisted product illustration disclosure');
    assert.deepEqual(state.cards,['rgb(247, 194, 179)','rgb(197, 213, 224)','rgb(246, 216, 121)'],id+' original card palettes');
    assert.ok(!state.quizCta&&state.quiz,id+' keep quiz, remove hero shortcut');
    assert.equal(urls.length,1,id+' duplicate hero file request');

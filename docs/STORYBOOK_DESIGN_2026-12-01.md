@@ -6,6 +6,6 @@ The former SVG motifs are again visible on the homepage, in the catalogue, on pr
 
 The generated walnut-tree vignette is a decorative, non-product watercolor. It uses responsive, self-hosted WebP files and is rendered in a separate layout cell alongside or below action buttons: never under a heading, body copy, form label or control. It appears on home, catalogue, about, product and order layouts. No external trackers or fonts were added.
 
-No prices, ordering, checkout, consent, analytics, URL, canonical, hreflang, schema or other metadata changes. The ordering test never submits a live order.
+No change to prices, order payloads, consent, analytics, URLs, canonical, hreflang, schema or other metadata. WebKit at 320 px reproduced an existing long native option overflow on quote-only orders; the format label now names only the format if the price is unknown, with quote terms still present in the visible price summary. The ordering test never submits a live order.
 
 Verification: 56 routes / 40 product pages passed integrity comparison; 616 responsive checks and WCAG-tagged axe scans were clean in local Chromium. Targeted coverage adds 100 scenarios for artwork, header and frames and 12 for navigation and motion (EN/HU/DE/FR).

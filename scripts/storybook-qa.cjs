@@ -22,6 +22,13 @@ const testRoutes=['','catalog/','about/','products/egy-kis-ter.html','order/?pro
    for(const route of testRoutes){
     await p.goto(origin+prefix+route);
     if(route.startsWith('products'))await p.locator('#preorder form').waitFor();
+    if(route.startsWith('order')){
+      await p.locator('#order-cart form').waitFor();
+      if(lang==='hu'){
+        assert.ok((await p.locator('.fep-cart-item select').nth(1).locator('option').allTextContents()).some(v=>v==='Nyomtatott kiadvány'),'quote-only format fits the native selector');
+        assert.match(await p.locator('.fep-cart-summary').innerText(),/Árról érdeklődjön|Egyedi egyeztetés/,'quote terms remain in the summary');
+      }
+    }
     for(const width of [320,390,768,1440,3840]){
      await p.setViewportSize({width,height:900});
      const m=await p.evaluate((route)=>{

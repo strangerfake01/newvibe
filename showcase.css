@@ -4,55 +4,22 @@
   margin:0;
   inline-size:100%;
 }
-/* Keep the original studio photo intact. Its five volumes are joined by five
-   original catalogue covers, arranged separately so mobile never crops them. */
-.fep-showcase-art {
-  position:relative;
-  margin:0;
-  background:#d3c3ae;
-}
-.fep-tabletop {
-  display:grid;
-  grid-template-columns:minmax(0,59fr) minmax(0,41fr);
-  align-items:stretch;
-  max-inline-size:2000px;
+/* One seamless photo treatment in two independently composed orientations. */
+.fep-showcase-art {position:relative;margin:0;background:#cdbca7}
+.fep-studio-picture {
+  display:block;
+  inline-size:100%;
+  max-inline-size:2160px;
   margin-inline:auto;
 }
-.fep-page .fep-tabletop-scene {
+.fep-page .fep-studio-picture img {
   display:block;
   inline-size:100%;
   block-size:auto;
   border-radius:0;
-  align-self:center;
 }
-.fep-tabletop-editions {
-  position:relative;
-  background:linear-gradient(146deg,#c8b7a3 0%,#dcd0bf 54%,#bca98f 100%);
-}
-.fep-cover {
-  position:absolute;
-  inline-size:37%;
-  filter:drop-shadow(3px 6px 5px #34281d60);
-  transform:rotate(var(--tilt,0deg));
-}
-.fep-page .fep-cover img {border-radius:0;display:block;inline-size:100%;block-size:auto}
-.fep-cover-christmas {inline-size:24%;inset:8% auto auto 7%;--tilt:-6deg;}
-.fep-cover-tales {inset:3% auto auto 30.5%;--tilt:3deg}
-.fep-cover-colour {inset:8% auto auto 57%;--tilt:7deg}
-.fep-cover-now {inset:47% auto auto 16.5%;--tilt:-5deg}
-.fep-cover-everyday {inset:46% auto auto 48%;inline-size:41%;--tilt:7deg}
-.fep-cover img {clip-path:var(--cover-outline,none)}
-.fep-cover:is(.fep-cover-tales,.fep-cover-colour,.fep-cover-now) {--cover-outline:inset(9.33% 19.29% 15.62% 18.45% round 1px)}
-.fep-cover-everyday {--cover-outline:polygon(22.8% 10.7%,79.5% 8.9%,83% 77.4%,24.9% 86.4%)}
-@media(max-width:700px) {
-  .fep-tabletop {grid-template-columns:minmax(0,1fr)}
-  .fep-tabletop-editions {aspect-ratio:1.55}
-  .fep-cover {inline-size:27%}
-  .fep-cover-christmas {inline-size:17%;inset:9% auto auto 10%}
-  .fep-cover-tales {inset:4% auto auto 33%}
-  .fep-cover-colour {inset:7% auto auto 63%}
-  .fep-cover-now {inset:43% auto auto 22%}
-  .fep-cover-everyday {inline-size:29%;inset:43% auto auto 52%}
+@media(min-width:2161px) {
+  .fep-showcase-art {background:linear-gradient(100deg,#c7b49f 0%,#d1bfad 30%,#c9b8a5 70%,#b4a38c 100%)}
 }
 .fep-showcase-wave {
   position:absolute;
