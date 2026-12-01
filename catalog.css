@@ -823,3 +823,58 @@ html,body.fep-page{}
   .fep-page .fep-restored-notecard .fep-note-doodle {animation:none!important;transform:none!important}
   .fep-page .site-menu .fep-menu-link {transition:none!important}
 }
+
+/* Motion identity: art and cards can move; reading order and control geometry do not. */
+.fep-page .fep-motion-toggle {
+  display:inline-flex;align-items:center;min-block-size:44px;gap:8px;
+  padding:0 12px;border:1px solid var(--storybook-line);border-radius:var(--radius);
+  background:var(--storybook-frame);color:var(--forest);
+  font:600 13px/1.2 var(--body);text-align:left;
+}
+.fep-page .fep-motion-toggle::before {content:"";inline-size:10px;block-size:12px;border-inline:2px solid currentColor}
+.fep-page .fep-motion-toggle[aria-pressed=true] {border-color:var(--green);background:var(--storybook-header)}
+.fep-page .fep-motion-toggle[aria-pressed=true]::before {inline-size:8px;block-size:8px;border:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.fep-page .fep-motion-toggle:enabled {cursor:pointer}
+.fep-page .fep-motion-toggle:disabled {opacity:.78}
+@media(min-width:1120px) and (min-height:620px){
+  .fep-page .site-menu .fep-motion-toggle {margin-block-end:-15px}
+}
+@keyframes fep-card-face-in {
+  from {opacity:0;transform:rotateY(-16deg) translateX(3px)}
+  to {opacity:1;transform:rotateY(0) translateX(0)}
+}
+@keyframes fep-watercolor-breathe {
+  0%,100% {opacity:.78;transform:translateY(0)}
+  50% {opacity:.93;transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.fep-pause-motion) .fep-page .site-menu:not([hidden]) {animation:menuIn .32s ease both}
+  html:not(.fep-pause-motion) .fep-page .fep-moment-star {animation:fep-moment-turn 18s linear infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-story-illustration {animation:fep-story-float 8s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-story-illustration svg path {animation:fep-story-draw 9s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-story-illustration svg circle {animation:fep-story-pulse 5s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard:not(:hover):not(:focus-visible):not(.is-flipped) {
+    animation:fep-note-floating 7.5s ease-in-out infinite;
+  }
+  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard.blue {animation-delay:-2.6s}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard.yellow {animation-delay:-4.8s}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard.is-flipped .card-back {animation:fep-card-face-in .42s ease-out both}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard .fep-note-doodle-line {animation:fep-note-line 6s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard .fep-note-doodle-dot {animation:fep-note-pulse 3.3s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
+  html:not(.fep-pause-motion) .fep-page .fep-preorder-final>.fep-order-form::after {animation:fep-watercolor-breathe 9s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-card .fep-visual img {transition:transform .28s ease}
+  html:not(.fep-pause-motion) .fep-page .fep-card:focus-within .fep-visual img {transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+  html:not(.fep-pause-motion) .fep-page .fep-card:hover .fep-visual img {transform:translateY(-3px)}
+}
+@media(max-width:600px){
+  .fep-page .fep-restored-notecard {--fep-note-angle:.6deg}
+  .fep-page .fep-restored-notecard.blue {--fep-note-angle:-.6deg}
+  .fep-page .fep-restored-notecard.yellow {--fep-note-angle:.6deg}
+}
+html.fep-pause-motion .fep-page,
+html.fep-pause-motion .fep-page *,
+html.fep-pause-motion .fep-page *::before,
+html.fep-pause-motion .fep-page *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}

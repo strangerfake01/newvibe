@@ -58,7 +58,25 @@ const testRoutes=['','catalog/','about/','products/egy-kis-ter.html','order/?pro
     assert.equal(await p.locator('#menuToggle').getAttribute('aria-expanded'),'false',lang+' Escape');
    }
    await p.emulateMedia({reducedMotion:'no-preference'});
+   const note=p.locator('.fep-restored-notecard').first();
+   assert.equal(await note.evaluate(el=>getComputedStyle(el).animationName),'fep-note-floating',lang+' original cards float');
    assert.notEqual(await p.locator('.fep-note-doodle').first().evaluate(el=>getComputedStyle(el).animationName),'none',lang+' old motion available');
+   await p.locator('#menuToggle').evaluate(btn=>btn.click());
+   assert.equal(await p.locator('#siteMenu').evaluate(el=>getComputedStyle(el).animationName),'menuIn',lang+' original menu entry');
+   const pause=p.locator('.fep-motion-toggle');
+   await pause.evaluate(btn=>btn.click());
+   assert.equal(await pause.getAttribute('aria-pressed'),'true',lang+' motion preference');
+   assert.equal(await note.evaluate(el=>getComputedStyle(el).animationName),'none',lang+' all cards paused');
+   assert.match(await p.locator('.fep-motion-quiz').getAttribute('src'),/svg-still/,lang+' external SVG paused');
+   await p.keyboard.press('Escape');
+   await p.goto(origin+prefix+'products/egy-kis-ter.html');
+   assert.match(await p.locator('.fep-product-title-motif').getAttribute('src'),/svg-still/,lang+' pause persists on navigation');
+   await p.setViewportSize({width:320,height:900});
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth<2),lang+' 320px in paused state');
+   await p.locator('#menuToggle').evaluate(btn=>btn.click());
+   await p.locator('.fep-motion-toggle').evaluate(btn=>btn.click());
+   assert.match(await p.locator('.fep-product-title-motif').getAttribute('src'),/svg-motion/,lang+' animation resumes');
+   assert.equal(await p.locator('.fep-story-illustration').evaluate(el=>getComputedStyle(el).animationName),'fep-story-float',lang+' illustration animates');
    await p.close();
   }
   console.log(engine+': 100 art/header/frame checks and 12 menu/motion checks passed.');
