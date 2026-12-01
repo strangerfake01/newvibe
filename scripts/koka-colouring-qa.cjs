@@ -16,7 +16,7 @@ const own=http.createServer(async(req,res)=>{
  const options=engine==='edge'?{channel:'msedge'}:engine==='chromium'&&process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{};
  const browser=await pw[engine==='edge'?'chromium':engine].launch(options);
  const newItems=catalog.products.filter(x=>x.slug.endsWith('-karacsonyi-szinezokartyak'));
- assert.equal(newItems.length,6);
+ assert.equal(newItems.length,11);
  let cases=0;
  try{
  for(const lang of catalog.languages){
@@ -80,6 +80,6 @@ const own=http.createServer(async(req,res)=>{
   assert.equal(captured.length,newItems.length);
   await ctx.close();
  }
- console.log(engine+': '+cases+' responsive checks, 24 mocked digital order handoffs, no PDF or production requests');
+ console.log(engine+': '+cases+' responsive checks, 44 mocked digital order handoffs, no PDF or production requests');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>own.close());

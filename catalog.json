@@ -538,6 +538,166 @@
           "delivery": "email"
         }
       ]
+    },
+    {
+      "id": "altalanos-karacsonyi-szinezokartyak",
+      "slug": "altalanos-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Classic Christmas colouring cards",
+        "hu": "Általános karácsonyi színezőkártyák",
+        "de": "Klassische Weihnachts-Ausmalkarten",
+        "fr": "Cartes à colorier de Noël classiques"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 30,
+      "printable_sheets": 30,
+      "card_count": 120,
+      "content_description": "Christmas trees, snowy characters and presents to colour and give away.",
+      "image_path": "assets/altalanos-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "fius-karacsonyi-szinezokartyak",
+      "slug": "fius-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Christmas colouring cards for boys",
+        "hu": "Fiús karácsonyi színezőkártyák",
+        "de": "Weihnachts-Ausmalkarten für Jungen",
+        "fr": "Cartes de Noël à colorier pour garçons"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 30,
+      "printable_sheets": 30,
+      "card_count": 120,
+      "content_description": "Playful winter scenes and Christmas adventures to colour.",
+      "image_path": "assets/fius-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "lanyos-karacsonyi-szinezokartyak",
+      "slug": "lanyos-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Christmas colouring cards for girls",
+        "hu": "Lányos karácsonyi színezőkártyák",
+        "de": "Weihnachts-Ausmalkarten für Mädchen",
+        "fr": "Cartes de Noël à colorier pour filles"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 31,
+      "printable_sheets": 30,
+      "card_count": 120,
+      "content_description": "Christmas preparations, winter moments and illustrated festive scenes.",
+      "image_path": "assets/lanyos-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "hosos-karacsonyi-szinezokartyak",
+      "slug": "hosos-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Hero Christmas colouring cards",
+        "hu": "Hősös karácsonyi színezőkártyák",
+        "de": "Weihnachts-Ausmalkarten mit kleinen Helden",
+        "fr": "Cartes de Noël à colorier avec de petits héros"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 10,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "Little heroes in capes lend a hand and get ready for Christmas.",
+      "image_path": "assets/hosos-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "katolikus-karacsonyi-szinezokartyak",
+      "slug": "katolikus-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Catholic Christmas colouring cards",
+        "hu": "Katolikus karácsonyi színezőkártyák",
+        "de": "Katholische Weihnachts-Ausmalkarten",
+        "fr": "Cartes de Noël à colorier : tradition catholique"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 11,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "Nativity scenes and motifs from Catholic Christmas traditions.",
+      "image_path": "assets/katolikus-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
     }
   ],
   "collection_image": "assets/fep-collection-concept.webp",
@@ -604,7 +764,12 @@
         "evangelikus-karacsonyi-szinezokartyak",
         "baratos-karacsonyi-szinezokartyak",
         "csalados-karacsonyi-szinezokartyak",
-        "unnepi-karacsonyi-szinezokartyak"
+        "unnepi-karacsonyi-szinezokartyak",
+        "altalanos-karacsonyi-szinezokartyak",
+        "fius-karacsonyi-szinezokartyak",
+        "lanyos-karacsonyi-szinezokartyak",
+        "hosos-karacsonyi-szinezokartyak",
+        "katolikus-karacsonyi-szinezokartyak"
       ]
     }
   ],

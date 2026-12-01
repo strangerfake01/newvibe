@@ -9,3 +9,7 @@
 ## Second group
 
 Added the Friends, Family and Festive editions on the same terms and in the same four site languages. The fourth supplied file was identical to the already-listed Lutheran edition and is not a separate product. The catalogue now lists six separate Christmas colouring-card PDFs.
+
+## Complete Christmas set
+
+Added the Classic, Boys, Girls, Heroes and Catholic editions with 20 localized pages at HUF 2,999 each. The first three have 120 cards on 30 A4 sheets; the last two have 40 cards on 10 A4 sheets. Source PDF page counts account for covers only where they are included. No source PDF, page or direct file link is published. The 11-cover reference and the existing prayer journal are not new products.
