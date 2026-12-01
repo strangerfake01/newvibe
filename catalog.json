@@ -442,6 +442,102 @@
           "delivery": "email"
         }
       ]
+    },
+    {
+      "id": "baratos-karacsonyi-szinezokartyak",
+      "slug": "baratos-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Christmas colouring cards with friends",
+        "hu": "Barátos karácsonyi színezőkártyák",
+        "de": "Weihnachts-Ausmalkarten mit Freunden",
+        "fr": "Cartes de Noël à colorier entre amis"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 11,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "Friends building a snowman, making paper decorations and trimming the Christmas tree. Pick a card to colour together or give one to a friend.",
+      "image_path": "assets/baratos-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "csalados-karacsonyi-szinezokartyak",
+      "slug": "csalados-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Family Christmas colouring cards",
+        "hu": "Családos karácsonyi színezőkártyák",
+        "de": "Weihnachts-Ausmalkarten für die Familie",
+        "fr": "Cartes de Noël à colorier en famille"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 11,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "Baking together, choosing a tree, hanging a wreath and sitting down for Christmas dinner. The cards turn familiar family moments into quiet time with crayons.",
+      "image_path": "assets/csalados-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
+    },
+    {
+      "id": "unnepi-karacsonyi-szinezokartyak",
+      "slug": "unnepi-karacsonyi-szinezokartyak",
+      "titles": {
+        "en": "Festive Christmas colouring cards",
+        "hu": "Ünnepi karácsonyi színezőkártyák",
+        "de": "Festliche Weihnachts-Ausmalkarten",
+        "fr": "Cartes à colorier : les motifs de Noël"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A4",
+      "number_of_pages": 11,
+      "printable_sheets": 10,
+      "card_count": 40,
+      "content_description": "A decorated tree, skates, candy canes and bells: classic Christmas and winter motifs, ready for your own colours.",
+      "image_path": "assets/unnepi-karacsonyi-szinezokartyak.svg",
+      "image_type": "decorative_illustration_not_product_preview",
+      "image_provenance": "Original decorative vector created for the website; no source PDF pages reproduced",
+      "shop_url": null,
+      "price": 2999,
+      "category_id": "mesek-foglalkoztatok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ]
     }
   ],
   "collection_image": "assets/fep-collection-concept.webp",
@@ -505,7 +601,10 @@
         "karacsonyi-tortenetek",
         "hercegnos-karacsonyi-szinezokartyak",
         "reformatus-karacsonyi-szinezokartyak",
-        "evangelikus-karacsonyi-szinezokartyak"
+        "evangelikus-karacsonyi-szinezokartyak",
+        "baratos-karacsonyi-szinezokartyak",
+        "csalados-karacsonyi-szinezokartyak",
+        "unnepi-karacsonyi-szinezokartyak"
       ]
     }
   ],
