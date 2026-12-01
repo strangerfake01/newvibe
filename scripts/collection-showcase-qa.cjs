@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs/promises');
 const pw=require('playwright'),root=path.join(__dirname,'..');
 const engine=process.env.QA_ENGINE||'chromium',browser=engine==='edge'?pw.chromium:pw[engine];
-const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');let p=path.resolve(root,'.'+u.pathname);
  if(!p.startsWith(path.resolve(root)+'/')&&p!==path.resolve(root))throw Error();
@@ -19,7 +19,7 @@ const widths=[320,390,680,681,768,1440,1920,3840];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
    const urls=[];
-   p.on('request',req=>{if(/fep-studio-(?:mobile|desktop)-\d+\.webp/.test(req.url()))urls.push(req.url())});
+   p.on('request',req=>{if(/fep-studio-(?:mobile|desktop)-\d+\.(?:webp|avif)/.test(req.url()))urls.push(req.url())});
    await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
    await p.goto('http://127.0.0.1:'+server.address().port+(lang==='en'?'/':'/'+lang+'/'));
    await p.locator('.fep-showcase-art img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
