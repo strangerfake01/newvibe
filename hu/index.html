@@ -31,7 +31,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.foreverypath.com/#creator","name":"Sajbán-Frőhner Alexandra"},{"@type":"Brand","@id":"https://www.foreverypath.com/#brand","name":"For Every Path"},{"@type":"WebSite","@id":"https://www.foreverypath.com/#website","name":"For Every Path","url":"https://www.foreverypath.com/","inLanguage":["en","hu","de","fr"],"creator":{"@id":"https://www.foreverypath.com/#creator"}},{"@type":"WebPage","@id":"https://www.foreverypath.com/hu/#webpage","url":"https://www.foreverypath.com/hu/","name":"Diófa Műhely | Beszélgetőkártyák, naplók és hétköznapi történetek | For Every Path","inLanguage":"hu","isPartOf":{"@id":"https://www.foreverypath.com/#website"},"about":{"@id":"https://www.foreverypath.com/#brand"}}]}</script>
 <script defer src="/analytics-consent.js?v=20261201"></script>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="stylesheet" href="/showcase.css?v=4">
+<link rel="stylesheet" href="/showcase.css?v=5">
 <link rel="stylesheet" href="/watercolor.css?v=2">
 </head>
 <body data-watercolor="home" id="top" class="fep-page fep-home">
@@ -59,15 +59,15 @@
 <div class="fep-home-hero-side">
 <p class="fep-lede">Beszélgetőkártyákat, naplókat, tervezőket és történeteket készítek gyerekeknek és felnőtteknek. Olyan hétköznapi helyzetekre, amikor nehéz kimondani, mi bánt, elindulni egy feladattal, vagy egyszerűen egy kis időt találni magunkra.</p>
 <p class="fep-home-hero-second">Nem szeretném megmondani, mit csinálj. Inkább adok egy kérdést, egy üres lapot vagy egy történetet, amivel könnyebb elkezdeni.</p>
-<div class="fep-home-actions"><a class="button button-ink" href="./catalog/">A kiadványok</a></div>
+<div class="fep-home-checkin" id="quiz">
+<img class="fep-motion-quiz" src="../assets/svg-motion/speech-thread.svg?v=2" alt="" aria-hidden="true" decoding="async">
+<h2 id="quiz-title">Hogy vagy most?</h2>
+<div class="fep-home-actions"><button class="button button-ink fep-quiz-start" id="startQuiz" aria-controls="quizSession" aria-describedby="checkin-privacy" type="button">Kezdjük hat kérdéssel</button></div>
+<p id="checkin-privacy" class="fep-quiz-boundary">Rövid önreflexió felnőtteknek, nem diagnózis. A válaszaidat nem mentjük és nem küldjük el.</p>
+</div>
 </div>
 </section>
-<section class="fep-home-quiz section-shell" id="quiz" aria-labelledby="quiz-title">
-<div class="fep-home-quiz-intro quiz-intro">
-<p class="eyebrow">For Every Path · Hogy vagy?</p><h2 id="quiz-title">Hogy vagy most?</h2><img class="fep-motion-quiz" src="../assets/svg-motion/speech-thread.svg?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async">
-<p class="fep-home-quiz-introtext">Harminc kérdésből hatot sorsolunk. Nincs jó vagy rossz válasz: ez a pár perc rólad szól.</p><p class="fep-quiz-boundary">Felnőtteknek szóló önreflexió, nem pszichológiai teszt vagy diagnózis. A válaszaidat nem tároljuk és nem küldjük el.</p>
-<button class="button button-ink fep-quiz-start" id="startQuiz" type="button">Kezdjük hat kérdéssel</button>
-</div>
+<section class="fep-home-quiz section-shell" id="quizSession" aria-labelledby="quiz-title" hidden>
 <div class="quiz-card fep-checkin-card" id="quizCard" hidden>
 <div class="quiz-meta"><span id="quizCount">1 / 6</span><span>egy pillanat csak</span></div>
 <div class="progress"><span id="quizProgress" role="progressbar" aria-label="egy pillanat csak" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1"></span></div>
@@ -89,7 +89,7 @@
 <section class="fep-home-author section-shell" aria-labelledby="author-heading"><div><figure class="fep-home-portrait"><img src="../assets/portraits/alexandra-sajban-frohner.webp" alt="Sajbán-Frőhner Alexandra portréja" loading="lazy" decoding="async"></figure><p class="eyebrow">Sajbán-Frőhner Alexandra</p><h2 id="author-heading">A lapok mögött</h2><p>Hétköznapi pillanatokból indulok: egy nehezen kimondott mondatból, egy túl gyors igenből, egy elhalasztott tervből. Ezekből készítek kérdéseket, lapokat és történeteket, hogy másnak is legyen helye megtalálni a saját szavait.</p></div><a class="button button-ink" href="./about/">Ismerd meg Alexandrát</a></section>
 </main>
 <footer class="fep-footer section-shell"><div class="fep-footer-identity"><strong>For Every Path · Diófa Műhely</strong><span>Sajbán-Frőhner Alexandra</span></div><nav class="fep-footer-nav" aria-label="Lábléc navigáció"><a href="/hu/about/#privacy">Adatvédelem és analitika</a><a href="about/#impressum">Impresszum</a><a href="about/#how-made">Hogyan készült?</a><a href="mailto:diofamuhelykozosseg@gmail.com">Kapcsolat</a></nav><a class="fep-top-link" href="#top" aria-label="Vissza az oldal tetejére"><span>Vissza az oldal tetejére</span><svg class="fep-up-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
-<script defer src="../checkin-bank.js?v=1"></script><script defer src="../app.js?v=15"></script>
+<script defer src="../checkin-bank.js?v=1"></script><script defer src="../app.js?v=16"></script>
 <script defer src="../three-sentences.js?v=2"></script><script src="../site-menu.js?v=10" defer></script>
 </body>
 </html>

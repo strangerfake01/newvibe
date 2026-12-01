@@ -39,19 +39,17 @@ for(const lang of langs){
  if(lang!=="en") assert.ok(!html.includes('href="../catalog/"')&&!html.includes('href="../about/"')&&!html.includes('href="../products/'),lang+" no English-site fallback on local home links");
  const scriptsBase=lang==="en"?"":"../";
  assert.ok(html.includes('src="'+scriptsBase+'checkin-bank.js?v=1"'),lang+" bank script exists");
- assert.ok(html.includes('src="'+scriptsBase+'app.js?v=15"'),lang+" app script exists");
- assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=15"'),lang+" bank loaded first");
- const ids=["quizCard","quizResult","startQuiz","quizAgain","quizBack","quizCount","quizProgress","quizQuestion","quizOptions","resultTitle","resultText","resultQuestion","quizProductLink","quizProductLabel"];
+ assert.ok(html.includes('src="'+scriptsBase+'app.js?v=16"'),lang+" app script exists");
+ assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=16"'),lang+" bank loaded first");
+ const ids=["quizSession","quizCard","quizResult","startQuiz","quizAgain","quizBack","quizCount","quizProgress","quizQuestion","quizOptions","resultTitle","resultText","resultQuestion","quizProductLink","quizProductLabel"];
  for(const id of ids) assert.ok(html.includes('id="'+id+'"'),lang+" required control "+id);
  const dom=Object.fromEntries(ids.map(id=>[id,element(id)]));
- dom.quizCard.hidden=true;dom.quizResult.hidden=true;
- const intro=element("intro");intro.hidden=false;
+ dom.quizSession.hidden=true;dom.quizCard.hidden=true;dom.quizResult.hidden=true;
  const settings=new Map();
  const context={
   document:{
    documentElement:{lang},
    getElementById(id){return dom[id]||null},
-   querySelector(selector){assert.equal(selector,".quiz-intro");return intro},
    querySelectorAll(selector){assert.equal(selector,"a[hreflang]");return []},
    createElement(type){assert.equal(type,"button");return element("option")}
   },
@@ -62,7 +60,7 @@ for(const lang of langs){
  };
  vm.runInNewContext(source,context,{filename:"app.js"});
  dom.startQuiz.click();
- assert.equal(intro.hidden,true,lang+" intro hidden on start");
+ assert.equal(dom.quizSession.hidden,false,lang+" quiz session opens on start");
  assert.equal(dom.quizCard.hidden,false,lang+" question visible on start");
  assert.equal(dom.quizCount.textContent,"1 / 6");
  assert.equal(dom.quizOptions.children.length,4);
@@ -72,6 +70,8 @@ for(const lang of langs){
   assert.equal(dom.quizCount.textContent,(i+1)+" / 6",lang+" progress");
   assert.ok(dom.quizOptions.children.every(x=>typeof x.textContent==="string"&&x.textContent.trim().length>2));
   if(i===2){
+    dom.startQuiz.click();
+    assert.equal(dom.quizCount.textContent,"3 / 6",lang+" hero action resumes without losing progress");
     dom.quizBack.click();
     assert.equal(dom.quizCount.textContent,"2 / 6",lang+" backtracks");
     dom.quizOptions.children[1].click();

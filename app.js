@@ -46,8 +46,8 @@ const labels={
  fr:{workbook:"Découvrir le carnet Egy kis tér",catalog:"Parcourir les publications"}
 };
 const get=id=>document.getElementById(id);
-const card=get("quizCard"),intro=document.querySelector(".quiz-intro"),result=get("quizResult");
-if(!card || !intro || !result)return;
+const card=get("quizCard"),session=get("quizSession"),result=get("quizResult");
+if(!card || !session || !result)return;
 let step=0,answers=[],scores=[0,0,0,0],selected=[];
 function render(){
  const q=selected[step];if(!q)return;
@@ -74,13 +74,20 @@ function choose(choice){
  productLabel.textContent=useCatalog?labels[lang].catalog:labels[lang].workbook;
  card.hidden=true;result.hidden=false;get("resultTitle").focus({preventScroll:true});
 }
+function showCheckin(target,heading){
+ target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"center"});
+ get(heading).focus({preventScroll:true});
+}
 function start(){
  step=0;answers=[];scores=[0,0,0,0];selected=globalThis.fepCheckinBank.drawSix(lang);
- intro.hidden=true;card.hidden=false;result.hidden=true;render();
- card.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"center"});
- get("quizQuestion").focus({preventScroll:true});
+ session.hidden=false;card.hidden=false;result.hidden=true;render();
+ showCheckin(card,"quizQuestion");
 }
-get("startQuiz").addEventListener("click",start);
+get("startQuiz").addEventListener("click",()=>{
+ if(session.hidden){start();return;}
+ if(!card.hidden){showCheckin(card,"quizQuestion");return;}
+ showCheckin(result,"resultTitle");
+});
 get("quizAgain").addEventListener("click",start);
 get("quizBack").addEventListener("click",()=>{
  if(!step)return;

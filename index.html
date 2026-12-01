@@ -31,7 +31,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.foreverypath.com/#creator","name":"Sajbán-Frőhner Alexandra"},{"@type":"Brand","@id":"https://www.foreverypath.com/#brand","name":"For Every Path"},{"@type":"WebSite","@id":"https://www.foreverypath.com/#website","name":"For Every Path","url":"https://www.foreverypath.com/","inLanguage":["en","hu","de","fr"],"creator":{"@id":"https://www.foreverypath.com/#creator"}},{"@type":"WebPage","@id":"https://www.foreverypath.com/#webpage","url":"https://www.foreverypath.com/","name":"Diófa Műhely | Questions, notebooks and stories for real life | For Every Path","inLanguage":"en","isPartOf":{"@id":"https://www.foreverypath.com/#website"},"about":{"@id":"https://www.foreverypath.com/#brand"}}]}</script>
 <script defer src="/analytics-consent.js?v=20261201"></script>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="stylesheet" href="/showcase.css?v=4">
+<link rel="stylesheet" href="/showcase.css?v=5">
 <link rel="stylesheet" href="/watercolor.css?v=2">
 </head>
 <body data-watercolor="home" id="top" class="fep-page fep-home">
@@ -76,15 +76,15 @@
 <div class="fep-home-hero-side">
 <p class="fep-lede">I create conversation cards, journals, planners and stories for children and adults. For days when it is difficult to say what hurts, begin a task, or find a little time for yourself.</p>
 <p class="fep-home-hero-second">I'm not here to tell you what to do. Sometimes a question, a blank page or a story is enough to help you begin.</p>
-<div class="fep-home-actions"><a class="button button-ink" href="catalog/">Explore the publications</a></div>
+<div class="fep-home-checkin" id="quiz">
+<img class="fep-motion-quiz" src="assets/svg-motion/speech-thread.svg?v=2" alt="" aria-hidden="true" decoding="async">
+<h2 id="quiz-title">How are you, today?</h2>
+<div class="fep-home-actions"><button class="button button-ink fep-quiz-start" id="startQuiz" aria-controls="quizSession" aria-describedby="checkin-privacy" type="button">Begin with six questions</button></div>
+<p id="checkin-privacy" class="fep-quiz-boundary">A short reflection for adults, not a diagnosis. Your answers are not saved or sent.</p>
+</div>
 </div>
 </section>
-<section class="fep-home-quiz section-shell" id="quiz" aria-labelledby="quiz-title">
-<div class="fep-home-quiz-intro quiz-intro">
-<p class="eyebrow">For Every Path · How are you?</p><h2 id="quiz-title">How are you, today?</h2><img class="fep-motion-quiz" src="assets/svg-motion/speech-thread.svg?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async">
-<p class="fep-home-quiz-introtext">Six randomly selected questions from thirty. No right or wrong answers — just a moment to notice what matters.</p><p class="fep-quiz-boundary">For adults. A personal reflection, not a psychological test or diagnosis. Your answers are not saved or sent.</p>
-<button class="button button-ink fep-quiz-start" id="startQuiz" type="button">Begin with six questions</button>
-</div>
+<section class="fep-home-quiz section-shell" id="quizSession" aria-labelledby="quiz-title" hidden>
 <div class="quiz-card fep-checkin-card" id="quizCard" hidden>
 <div class="quiz-meta"><span id="quizCount">1 / 6</span><span>one step at a time</span></div>
 <div class="progress"><span id="quizProgress" role="progressbar" aria-label="one step at a time" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1"></span></div>
@@ -106,7 +106,7 @@
 <section class="fep-home-author section-shell" aria-labelledby="author-heading"><div><figure class="fep-home-portrait"><img src="assets/portraits/alexandra-sajban-frohner.webp" alt="Portrait of Alexandra Sajbán-Frőhner" loading="lazy" decoding="async"></figure><p class="eyebrow">Sajbán-Frőhner Alexandra</p><h2 id="author-heading">The person behind the pages</h2><p>I start with ordinary moments: a sentence I cannot quite find, a yes I said too quickly, a plan I keep postponing. I turn them into questions, pages and stories so someone else may find room for their own words.</p></div><a class="button button-ink" href="about/">Meet Alexandra</a></section>
 </main>
 <footer class="fep-footer section-shell"><div class="fep-footer-identity"><strong>For Every Path · Diófa Műhely</strong><span>Sajbán-Frőhner Alexandra</span></div><nav class="fep-footer-nav" aria-label="Footer navigation"><a href="/about/#privacy">Privacy & analytics</a><a href="about/#impressum">Imprint</a><a href="about/#how-made">How it's made</a><a href="mailto:diofamuhelykozosseg@gmail.com">Contact</a></nav><a class="fep-top-link" href="#top" aria-label="Back to top"><span>Back to top</span><svg class="fep-up-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
-<script defer src="checkin-bank.js?v=1"></script><script defer src="app.js?v=15"></script>
+<script defer src="checkin-bank.js?v=1"></script><script defer src="app.js?v=16"></script>
 <script defer src="three-sentences.js?v=2"></script><script src="site-menu.js?v=10" defer></script>
 </body>
 </html>
