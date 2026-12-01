@@ -52,6 +52,14 @@ async function screenshots(page,base,tag,paths){
    await p.goto(origin+prefix+route+(route==='order/'?'?product=helyed-van-koztunk':''),{waitUntil:'domcontentloaded'});
    await p.evaluate(()=>document.fonts.ready.then(()=>true));
    if(route==='catalog/'&&await p.locator('.fep-catalog-actions').count()){
+    const cover=p.locator('.fep-visual').first();
+    if(await p.locator('.fep-visual--tall').count()){
+     const flush=await cover.evaluate(el=>{
+      const img=el.querySelector('img'), x=el.getBoundingClientRect(), y=img.getBoundingClientRect();
+      return getComputedStyle(el).paddingTop==='0px'&&getComputedStyle(img).objectFit==='cover'&&Math.abs(x.width-y.width)<1&&Math.abs(x.height-y.height)<1;
+     });
+     check(flush,lang+' photo fills the allotted frame');
+    }
     check(await p.locator('.fep-concept-card-note').count()===0,lang+' cover notices stay off cards');
     for(const width of [320,1440]){
      await p.setViewportSize({width,height:900});

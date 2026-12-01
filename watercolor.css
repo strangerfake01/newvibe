@@ -140,3 +140,15 @@ body[data-watercolor="order"] :is(#order-cart,.fep-cart-item,input:not([type=che
 @media(forced-colors:active) {
   [data-watercolor="catalog"] .fep-catalog-actions::before {background:CanvasText;forced-color-adjust:none}
 }
+
+/* The cover art itself, not a tinted mat, occupies each catalogue image area. */
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual {
+  padding:0;
+  background:transparent;
+}
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual--square {aspect-ratio:1/1}
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual--tall {aspect-ratio:953/1348}
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual img {
+  object-fit:cover;
+  transform:none;
+}
