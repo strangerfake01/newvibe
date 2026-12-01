@@ -714,3 +714,167 @@ html,body.fep-page{}
 }
 .fep-page .fep-product-grid > * {min-width:0}
 .fep-page .fep-product :is(h1,h2,.fep-lede) {overflow-wrap:anywhere}
+
+/* Quiet storybook details. Text and art occupy separate layout tracks. */
+.fep-page {
+  --storybook-header:#e8e8db;
+  --storybook-line:#cbc4b1;
+  --storybook-frame:#f8f3e8;
+  --storybook-art:url("/assets/walnut-path-watercolor-360.webp");
+}
+.fep-page .site-header {background:var(--storybook-header)}
+.fep-page .site-menu-inner {
+  min-block-size:100%;
+  padding-block:clamp(58px,9vh,108px);
+  justify-content:center;
+  justify-content:safe center;
+}
+.fep-page .site-menu .fep-menu-moment {
+  border:1px solid var(--storybook-line);
+  background:var(--storybook-frame);
+  border-radius:var(--radius);
+  padding:clamp(16px,2.5vw,25px);
+}
+@media(min-width:1120px) and (min-height:620px){
+  .fep-page .site-menu .fep-menu-moment {top:50%;transform:translateY(-50%)}
+}
+@media(max-width:1119px), (max-height:619px){
+  .fep-page .site-menu-inner {
+    justify-content:flex-start;
+    padding-block-start:max(64px,calc(50vh - 180px));
+    padding-block-start:max(64px,calc(50dvh - 180px));
+  }
+  .fep-page .site-menu-inner:has(.fep-category-disclosure[open]) {padding-block-start:64px}
+}
+.fep-page :is(.fep-motion-quiz,.fep-motion-collection,.fep-category-scene,.fep-product-title-motif,.fep-portrait-accent) {display:block}
+.fep-page .fep-recognition-inkline {
+  display:block;
+  inline-size:clamp(78px,11vw,120px);
+  block-size:auto;
+  margin-block-start:var(--space-2);
+}
+.fep-page .fep-how-made-mark {display:block;max-inline-size:min(40%,100px);block-size:auto}
+.fep-page .fep-restored-notecard .fep-note-doodle {display:block;inline-size:52px;block-size:34px;opacity:.62;animation:fep-scene-float 10s ease-in-out infinite}
+.fep-page .fep-restored-notecard:nth-child(2) .fep-note-doodle {animation-delay:-3s}
+.fep-page .fep-restored-notecard:nth-child(3) .fep-note-doodle {animation-delay:-6s}
+.fep-page .fep-story-heading {grid-template-columns:minmax(0,1fr) clamp(70px,12vw,128px);align-items:center}
+.fep-page .fep-story-illustration {display:grid;inline-size:100%;block-size:auto;aspect-ratio:1;margin:0}
+.fep-page .fep-story-smallcap {color:#624838}
+.fep-page :is(.fep-card,.fep-story-facts,.fep-story-path article,.fep-preorder-final,.fep-diofa-pair,.fep-language-note) {
+  border:1px solid var(--storybook-line);
+  border-radius:var(--radius);
+  background:var(--storybook-frame);
+}
+.fep-page .fep-card {padding:clamp(12px,2vw,22px)}
+.fep-page :is(.fep-story-facts,.fep-story-path article,.fep-preorder-final,.fep-diofa-pair,.fep-language-note) {padding:clamp(16px,3vw,32px)}
+.fep-page :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions) {
+  display:flex;
+  flex-flow:row wrap;
+  align-items:center;
+  gap:var(--space-3) var(--space-4);
+  min-inline-size:0;
+}
+.fep-page .fep-art-action {margin-block-start:var(--space-3)}
+.fep-page .fep-art-action :is(.fep-small-cta,.fep-about-shop-button) {margin:0}
+.fep-page .fep-art-action.fep-order-browse>a {display:inline-flex;align-items:center;min-block-size:44px;text-underline-offset:.2em}
+.fep-page :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
+.fep-page .fep-preorder-final>.fep-order-form::after {
+  content:"";
+  display:block;
+  flex:0 1 clamp(92px,26vw,254px);
+  min-inline-size:0;
+  block-size:clamp(52px,12vw,122px);
+  margin-inline-start:auto;
+  background:var(--storybook-art) no-repeat center / contain;
+  background-image:image-set(url("/assets/walnut-path-watercolor-360.webp") 1x,url("/assets/walnut-path-watercolor-680.webp") 2x);
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 46%,transparent 73%);
+  mask-image:radial-gradient(ellipse at 50% 55%,#000 46%,transparent 73%);
+  opacity:.82;
+  pointer-events:none;
+}
+/* The scripted order form and its server contract are unchanged. Only its
+   button-only rows gain a separate, non-interactive illustration cell. */
+@media(min-width:601px){
+  .fep-page .fep-preorder-final>.fep-order-form {
+    grid-template-columns:minmax(0,1fr) minmax(100px,32%);
+  }
+  .fep-page .fep-preorder-final>.fep-order-form>:is(h2,p,label) {grid-column:1/-1}
+  .fep-page .fep-preorder-final>.fep-order-form>:is(button,a) {grid-column:1}
+  .fep-page .fep-preorder-final>.fep-order-form::after {
+    grid-column:2;
+    grid-row:6/9;
+    align-self:center;
+    inline-size:100%;
+  }
+}
+@media(max-width:600px){
+  .fep-page .fep-preorder-final>.fep-order-form::after {
+    grid-column:1/-1;
+    justify-self:end;
+    inline-size:clamp(100px,34vw,174px);
+    block-size:clamp(58px,21vw,84px);
+  }
+  .fep-page .fep-story-heading {gap:var(--space-2);grid-template-columns:minmax(0,1fr) 64px}
+  .fep-page :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after {flex-basis:clamp(100px,34vw,174px);block-size:clamp(58px,21vw,84px)}
+  .fep-page .fep-preorder-final-actions::after {margin-inline:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .fep-page .fep-restored-notecard .fep-note-doodle {animation:none!important;transform:none!important}
+  .fep-page .site-menu .fep-menu-link {transition:none!important}
+}
+
+/* Motion identity: art and cards can move; reading order and control geometry do not. */
+.fep-page .fep-motion-toggle {
+  display:inline-flex;align-items:center;min-block-size:44px;gap:8px;
+  padding:0 12px;border:1px solid var(--storybook-line);border-radius:var(--radius);
+  background:var(--storybook-frame);color:var(--forest);
+  font:600 13px/1.2 var(--body);text-align:left;
+}
+.fep-page .fep-motion-toggle::before {content:"";inline-size:10px;block-size:12px;border-inline:2px solid currentColor}
+.fep-page .fep-motion-toggle[aria-pressed=true] {border-color:var(--green);background:var(--storybook-header)}
+.fep-page .fep-motion-toggle[aria-pressed=true]::before {inline-size:8px;block-size:8px;border:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.fep-page .fep-motion-toggle:enabled {cursor:pointer}
+.fep-page .fep-motion-toggle:disabled {opacity:.78}
+@media(min-width:1120px) and (min-height:620px){
+  .fep-page .site-menu .fep-motion-toggle {margin-block-end:-15px}
+}
+@keyframes fep-card-face-in {
+  from {opacity:0;transform:rotateY(-16deg) translateX(3px)}
+  to {opacity:1;transform:rotateY(0) translateX(0)}
+}
+@keyframes fep-watercolor-breathe {
+  0%,100% {opacity:.78;transform:translateY(0)}
+  50% {opacity:.93;transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.fep-pause-motion) .fep-page .site-menu:not([hidden]) {animation:menuIn .32s ease both}
+  html:not(.fep-pause-motion) .fep-page .fep-moment-star {animation:fep-moment-turn 18s linear infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-story-illustration {animation:fep-story-float 8s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-story-illustration svg path {animation:fep-story-draw 9s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-story-illustration svg circle {animation:fep-story-pulse 5s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard:not(:hover):not(:focus-visible):not(.is-flipped) {
+    animation:fep-note-floating 7.5s ease-in-out infinite;
+  }
+  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard.blue {animation-delay:-2.6s}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard.yellow {animation-delay:-4.8s}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard.is-flipped .card-back {animation:fep-card-face-in .42s ease-out both}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard .fep-note-doodle-line {animation:fep-note-line 6s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard .fep-note-doodle-dot {animation:fep-note-pulse 3.3s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
+  html:not(.fep-pause-motion) .fep-page .fep-preorder-final>.fep-order-form::after {animation:fep-watercolor-breathe 9s ease-in-out infinite}
+  html:not(.fep-pause-motion) .fep-page .fep-card .fep-visual img {transition:transform .28s ease}
+  html:not(.fep-pause-motion) .fep-page .fep-card:focus-within .fep-visual img {transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+  html:not(.fep-pause-motion) .fep-page .fep-card:hover .fep-visual img {transform:translateY(-3px)}
+}
+@media(max-width:600px){
+  .fep-page .fep-restored-notecard {--fep-note-angle:.6deg}
+  .fep-page .fep-restored-notecard.blue {--fep-note-angle:-.6deg}
+  .fep-page .fep-restored-notecard.yellow {--fep-note-angle:.6deg}
+}
+html.fep-pause-motion .fep-page,
+html.fep-pause-motion .fep-page *,
+html.fep-pause-motion .fep-page *::before,
+html.fep-pause-motion .fep-page *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
