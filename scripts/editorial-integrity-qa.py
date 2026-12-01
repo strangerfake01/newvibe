@@ -11,12 +11,16 @@ oldcat,newcat=read(base,'catalog.json'),read(site,'catalog.json')
 n_new=len(newcat['products'])-len(oldcat['products'])
 rebrand = n_new!=0
 if rebrand:
-    assert n_new==3 and (site/'assets/diofa-muhely-koka-mark.webp').exists()
+    assert n_new in (3,5) and (site/'assets/diofa-muhely-koka-mark.webp').exists()
     assert all(x==newcat[k] for k,x in oldcat.items() if k not in ('products','product_categories'))
     assert newcat['products'][:len(oldcat['products'])]==oldcat['products']
     assert newcat['publication_imprint']=='Diófa Műhely Kóka'
-    for p in newcat['products'][len(oldcat['products']):]:
-        assert p['original_language']=='hu' and p['number_of_pages']==11 and p['printable_sheets']==10 and p['card_count']==40
+    announced={'altalanos':(30,30,120),'fius':(30,30,120),'lanyos':(31,30,120),'hosos':(10,10,40),'katolikus':(11,10,40)}
+    added=newcat['products'][len(oldcat['products']):]
+    if n_new==5: assert {p['slug'].split('-')[0] for p in added}==set(announced)
+    for p in added:
+        expected=announced[p['slug'].split('-')[0]] if n_new==5 else (11,10,40)
+        assert p['original_language']=='hu' and (p['number_of_pages'],p['printable_sheets'],p['card_count'])==expected
         assert p['purchase_formats']==[{'id':'pdf','price':2999,'delivery':'email'}]
     assert not {p.relative_to(site) for p in site.rglob('*.pdf')}-{p.relative_to(base) for p in base.rglob('*.pdf')}
 for rel in ['catalog.json','order-config.js','robots.txt','sitemap.xml','llms.txt','ai.txt','pickup-map.html']:
