@@ -74,20 +74,9 @@ const testRoutes=['','catalog/','about/','products/egy-kis-ter.html','order/?pro
    assert.notEqual(await animated.locator('.fep-note-doodle').first().evaluate(el=>getComputedStyle(el).animationName),'none',lang+' old motion available');
    await animated.locator('#menuToggle').evaluate(btn=>btn.click());
    assert.equal(await animated.locator('#siteMenu').evaluate(el=>getComputedStyle(el).animationName),'menuIn',lang+' original menu entry');
-   const pause=animated.locator('.fep-motion-toggle');
-   await pause.evaluate(btn=>btn.click());
-   assert.equal(await pause.getAttribute('aria-pressed'),'true',lang+' motion preference');
-   assert.equal(await note.evaluate(el=>getComputedStyle(el).animationName),'none',lang+' all cards paused');
-   assert.match(await animated.locator('.fep-motion-quiz').getAttribute('src'),/svg-still/,lang+' external SVG paused');
-   await animated.keyboard.press('Escape');
-   await animated.goto(origin+prefix+'products/egy-kis-ter.html');
-   assert.match(await animated.locator('.fep-product-title-motif').getAttribute('src'),/svg-still/,lang+' pause persists on navigation');
-   await animated.setViewportSize({width:320,height:900});
-   assert.ok(await animated.evaluate(()=>document.documentElement.scrollWidth-innerWidth<2),lang+' 320px in paused state');
-   await animated.locator('#menuToggle').evaluate(btn=>btn.click());
-   await animated.locator('.fep-motion-toggle').evaluate(btn=>btn.click());
-   assert.match(await animated.locator('.fep-product-title-motif').getAttribute('src'),/svg-motion/,lang+' animation resumes');
-   assert.equal(await animated.locator('.fep-story-illustration').evaluate(el=>getComputedStyle(el).animationName),'fep-story-float',lang+' illustration animates');
+   assert.equal(await animated.locator('.fep-motion-toggle').count(),0,lang+' no manual motion control');
+   const timing=await animated.locator('.fep-note-doodle').first().evaluate(el=>{const s=getComputedStyle(el);return [parseFloat(s.animationDuration),s.animationIterationCount]});
+   assert.ok(timing[0]<=5&&timing[1]==='1',lang+' decorative motion settles without a manual button');
    await animated.close();
   }
   console.log(engine+': 100 art/header/frame checks and 12 menu/motion checks passed.');

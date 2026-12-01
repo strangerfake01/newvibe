@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 165" width="220" height="165" fill="none" stroke-linecap="round" stroke-linejoin="round"><style><![CDATA[
-.trace{stroke-dasharray:440;stroke-dashoffset:0;animation:ink 11s ease-in-out infinite}
-.float{transform-box:fill-box;transform-origin:50% 50%;animation:float 7s ease-in-out infinite}
-.sway{transform-box:fill-box;transform-origin:50% 50%;animation:sway 8.5s ease-in-out infinite}
-.spark{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite}
+.trace{stroke-dasharray:440;stroke-dashoffset:0;animation:ink 4.8s ease-in-out 1}
+.float{transform-box:fill-box;transform-origin:50% 50%;animation:float 4.8s ease-in-out 1}
+.sway{transform-box:fill-box;transform-origin:50% 50%;animation:sway 4.8s ease-in-out 1}
+.spark{transform-box:fill-box;transform-origin:center;animation:pulse 4.8s ease-in-out 1}
 @keyframes ink{0%,100%{stroke-dashoffset:0;opacity:1}50%{stroke-dashoffset:21;opacity:.8}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
