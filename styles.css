@@ -304,12 +304,15 @@ body {
 .menu-toggle svg,.fep-cart-link svg {width:20px;height:20px;flex:none}
 .fep-cart-link span {font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
 @media(max-width:480px) {
-  .site-header {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-1);padding:var(--space-2) var(--gutter)}
-  .brand {grid-template-columns:26px minmax(0,1fr);column-gap:var(--space-2)}
-  .brand small {font-size:11px}
-  .header-actions {justify-content:flex-end;gap:var(--space-1)}
-  .language-switcher {margin-inline-end:auto}
-  .lang {min-width:38px}
+  /* Keep the wordmark, languages, cart and menu on one mobile line. */
+  .site-header {gap:4px;padding-block:4px;padding-inline:clamp(8px,2.5vw,16px)}
+  .brand {grid-template-columns:clamp(16px,4.8vw,22px) max-content;column-gap:4px;min-height:44px}
+  .brand-mark {grid-area:1/1}
+  .brand>span:not(.brand-mark) {font-size:clamp(14px,4.15vw,19px);white-space:nowrap}
+  .brand small {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .header-actions {gap:2px}
+  .lang {min-width:clamp(26px,7.4vw,36px);font-size:clamp(11px,3vw,12px)}
+  .menu-toggle,.fep-cart-link {padding-inline:4px;gap:3px}
 }
 
 .button,.fep-page a.button,.fep-page button.button {
