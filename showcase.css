@@ -42,7 +42,7 @@
 
 /* One entry to the check-in, next to the opening message. */
 .fep-home-checkin {display:flow-root;max-inline-size:var(--reading)}
-.fep-home-checkin h2 {margin:0 0 var(--space-3);font:500 clamp(23px,3vw,34px)/1.18 var(--heading);text-wrap:balance}
+.fep-home-checkin h2 {margin:0 0 var(--space-3);font:500 var(--h2)/1.2 var(--heading);text-wrap:balance}
 .fep-page .fep-home-checkin .fep-motion-quiz {width:clamp(54px,8vw,95px);margin:0 0 var(--space-1) var(--space-2)}
 .fep-page .fep-home-checkin .fep-quiz-start {margin:0;max-inline-size:100%;min-block-size:44px}
 .fep-home-checkin #checkin-privacy {clear:both;margin:var(--space-3) 0 0}

@@ -174,8 +174,8 @@ html,body{max-width:100%;}
 .product-breadcrumb{display:flex;gap:9px;padding-top:35px;padding-bottom:12px;color:#697276;font-size:12px;letter-spacing:.03em}
 .product-breadcrumb a{color:inherit;text-underline-offset:3px}
 .product-hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(30px,5vw,75px);align-items:center;padding-top:35px;padding-bottom:100px}
-.product-hero h1,.product-intro h2,.product-topic-section h2,.product-use h2,.product-purchase h2{font:600 clamp(36px,4.5vw,57px)/1.07 Fraunces,serif;letter-spacing:-.05em;margin:0;overflow-wrap:normal;word-break:normal}
-.product-hero h1{max-width:670px}
+.product-hero h1,.product-intro h2,.product-topic-section h2,.product-use h2,.product-purchase h2{font:600 var(--h2)/1.17 Fraunces,serif;letter-spacing:-.05em;margin:0;overflow-wrap:normal;word-break:normal}
+.product-hero h1{max-width:670px;font-size:var(--h1)}
 .product-subtitle{font:600 clamp(21px,2.3vw,29px)/1.25 Fraunces,serif;color:#784454;margin:14px 0 0}
 .product-lede{font-size:clamp(17px,1.6vw,20px);line-height:1.65;color:#4b565a;max-width:550px;margin:27px 0 28px}
 .product-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -190,10 +190,10 @@ html,body{max-width:100%;}
 .product-gallery img{display:block;width:100%;height:auto;max-width:100%;border-radius:var(--radius);}
 .product-gallery figcaption{font-size:13px;line-height:1.5;color:#61716a;margin-top:13px}
 .product-intro{padding-top:18px;padding-bottom:90px;max-width:1030px}
-.product-intro h2{max-width:870px;font-size:clamp(31px,3.8vw,48px)}
+.product-intro h2{max-width:870px;font-size:var(--h2)}
 .product-intro>p:last-child{color:#4b565a;max-width:760px;font-size:18px;line-height:1.72;margin:24px 0 0}
 .product-topic-section{padding-top:76px;padding-bottom:110px;border-top:1px solid var(--line)}
-.product-topic-section h2{font-size:clamp(31px,3.7vw,47px);max-width:780px}
+.product-topic-section h2{font-size:var(--h2);max-width:780px}
 .product-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:45px}
 .product-topics article{background:#fff9ec;border:1px solid var(--line);border-radius:var(--radius);padding:29px 30px 32px;min-width:0}
 .product-topics article>span{font:700 12px "DM Sans",sans-serif;color:var(--coral)}
@@ -201,23 +201,22 @@ html,body{max-width:100%;}
 .product-topics p{color:#536067;line-height:1.65;margin:0;font-size:15px}
 .product-quote{padding-bottom:95px}
 .product-quote .question-panel{padding:clamp(32px,6vw,65px)}
-.product-quote .question-panel h2{font-size:clamp(28px,3.8vw,46px);line-height:1.18;max-width:950px}
+.product-quote .question-panel h2{font-size:var(--h2);line-height:1.18;max-width:950px}
 .product-quote .question-panel .eyebrow{color:#efb39d}
 .product-quote .question-panel>p:last-child{color:#d6ddd7;margin-top:24px;font-size:12px}
 .product-use{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;padding-bottom:120px}
-.product-use h2{font-size:clamp(31px,3.6vw,46px)}
+.product-use h2{font-size:var(--h2)}
 .product-use-copy p{margin:0 0 22px;color:#4b565a;line-height:1.7;font-size:17px}
 .product-use-copy p:last-child{font-size:13px;border-left:3px solid var(--coral);padding:0 0 0 18px}
 .product-purchase{padding-bottom:105px}
 .product-purchase-panel{background:#d4dcd0;border-radius:var(--radius);padding:clamp(30px,6vw,65px);max-width:100%;text-align:left}
-.product-purchase h2{font-size:clamp(34px,3.8vw,50px)}
+.product-purchase h2{font-size:var(--h2)}
 .product-purchase-panel>p:not(.eyebrow){max-width:680px;margin:22px 0 25px;font-size:17px;line-height:1.65}
 .product-purchase-panel>p.product-purchase-note{font-size:12px;color:#536067;margin:20px 0 0}
 .product-page .footer a{color:inherit;text-underline-offset:3px}
 @media(max-width:800px){
   .product-breadcrumb{padding-top:25px}
   .product-hero{grid-template-columns:1fr;gap:24px;padding-top:25px;padding-bottom:65px}
-  .product-hero h1{font-size:clamp(34px,8.5vw,48px)}
   .product-subtitle{font-size:23px}
   .product-lede{font-size:17px}
   .product-visual{min-height:490px;max-width:560px;width:100%;margin:auto}
@@ -237,7 +236,6 @@ html,body{max-width:100%;}
   .product-visual{min-height:430px}
   .product-pack-preview{height:345px;width:236px}
   .product-actions>.button{justify-content:center}
-  .product-hero h1{font-size:35px}
 }
 @media(prefers-reduced-motion:reduce){.product-page *{transition-duration:0s!important;animation-duration:0s!important}}
 
@@ -264,8 +262,8 @@ html,body{max-width:100%;}
   --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
   --gutter:clamp(16px,3.2vw,40px); --section:clamp(32px,5vw,64px);
   --heading:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,sans-serif;
-  --h1:clamp(30px,calc(24px + 2.15vw),54px);
-  --h2:clamp(24px,calc(21px + 1.15vw),36px);
+  --h1:clamp(1.6875rem,calc(1.35rem + 1.65vw),2.625rem);
+  --h2:clamp(1.375rem,calc(1.15rem + .9vw),1.8125rem);
   --h3:clamp(20px,calc(18px + .45vw),24px);
 }
 html {background:var(--paper);scroll-padding-top:104px}
@@ -355,6 +353,14 @@ body {
   position:fixed;inset:auto auto var(--utility-bottom) var(--utility-start);z-index:2147483645;
   margin:0;padding:4px 8px;min-height:32px;font-size:11px;
 }
+.fep-footer-settings,.fep-page .fep-footer-nav .fep-footer-settings-link {
+  display:inline-flex;align-items:center;min-height:28px;padding:3px 0;
+  color:var(--green);background:transparent;border:0;
+  font:500 13px/1.35 var(--body);cursor:pointer;text-align:start;
+  text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(31,74,61,.45);
+  text-underline-offset:4px;
+}
+.fep-footer-settings:hover,.fep-footer-settings:focus-visible {text-decoration-thickness:2px;color:var(--forest)}
 .fep-contact {
   position:fixed;inset:auto var(--utility-end) var(--utility-bottom) auto;z-index:2147483645;
   color:var(--forest);font:500 14px/1.45 var(--body);
@@ -378,7 +384,7 @@ body {
   box-shadow:0 6px 20px rgb(24 56 47 / .09);
 }
 .fep-contact-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:6px}
-.fep-contact-head h2 {margin:0;color:var(--forest);font:500 18px/1.2 var(--heading)}
+.fep-contact-head h2 {margin:0;color:var(--forest);font:600 .9375rem/1.25 var(--heading)}
 .fep-contact-close {
   display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;
   color:var(--green);background:transparent;border:0;border-radius:var(--radius);font:400 22px/1 var(--body);cursor:pointer;
