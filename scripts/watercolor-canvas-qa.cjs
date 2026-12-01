@@ -35,8 +35,9 @@ const products={
      const m=await p.evaluate(()=>{
       const body=document.body, canvas=getComputedStyle(body,'::before'),menu=document.querySelector('.site-menu');
       const menuStyle=menu&&getComputedStyle(menu), menuInner=menu?.querySelector('.site-menu-inner');
+      const order=body.dataset.watercolor==="order"?[...document.querySelectorAll("#order-cart,#order-cart input:not([type=checkbox]),#order-cart textarea,#order-cart select")].map(el=>getComputedStyle(el).backgroundColor):[];
       const cta=document.querySelector('.fep-home-actions,.fep-art-action,.fep-preorder-final>.fep-order-form');
-      return {topic:body.dataset.watercolor,image:canvas.backgroundImage,place:canvas.position,
+      return {order,topic:body.dataset.watercolor,image:canvas.backgroundImage,place:canvas.position,
        width:parseFloat(canvas.width),height:parseFloat(canvas.height),overflow:document.documentElement.scrollWidth-innerWidth,
        interaction:canvas.pointerEvents,menuAlpha:menuStyle?.backgroundColor,menuImage:menu&&getComputedStyle(menu,"::before").backgroundImage,innerColor:menuInner&&getComputedStyle(menuInner).backgroundColor,cta:cta&&getComputedStyle(cta,'::after').content};
      });
@@ -49,6 +50,7 @@ const products={
       assert.ok(m.menuImage.includes(file),id+' menu uses the page painting');
       if(m.innerColor)assert.equal(m.innerColor,'rgba(0, 0, 0, 0)',id+' no opaque inner sheet');
      }
+     if(theme==='order')assert.ok(m.order.length>1&&m.order.every(c=>c==='rgba(0, 0, 0, 0)'),id+' uninterrupted checkout watercolor '+JSON.stringify(m.order));
      if(m.cta)assert.equal(m.cta,'none',id+' avoid duplicate image');
     }
     await p.waitForFunction(f=>performance.getEntriesByType('resource').some(r=>r.name.endsWith(f)),file);

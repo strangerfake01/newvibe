@@ -70,7 +70,6 @@
     background-image:linear-gradient(180deg,#f5f0e736,#f5f0e784),var(--painting);
   }
 }
-[data-watercolor="order"] #order-cart {background:rgba(245,240,231,.88)}
 [data-watercolor="order"] .fep-cart-layout {padding-inline:clamp(0px,1vw,12px)}
 [data-watercolor] :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
 [data-watercolor] .fep-preorder-final>.fep-order-form::after {content:none}
@@ -79,7 +78,7 @@
 }
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){
   [data-watercolor]::before,[data-watercolor] .site-menu::before {content:none}
-  [data-watercolor] .site-menu,[data-watercolor="order"] #order-cart {
+  [data-watercolor] .site-menu {
     background:var(--paper,#f5f0e7);
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
