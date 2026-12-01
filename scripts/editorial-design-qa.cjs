@@ -132,9 +132,15 @@ async function screenshots(page,base,tag,paths){
    check(!(await contactPanel.isVisible())&&await contact.evaluate(el=>el===document.activeElement),lang+' Escape restores contact focus');
    await contact.click();await contactPanel.locator('button').click();
    check(!(await contactPanel.isVisible()),lang+' close contact button');
+   // Put the footer in view before emulating a human tap. Otherwise browser
+   // scroll restoration and the site's smooth scrolling can race hit testing.
+   await settings.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
    await settings.click();
+   await consent.waitFor({state:'visible'});
    check(!(await contactPanel.isVisible())&&await consent.isVisible(),lang+' privacy settings can be reopened independently');
-   await consent.locator('button').nth(1).click();
+   const reject=consent.locator('button').nth(1);
+   await reject.focus();
+   await p.keyboard.press('Enter');
    check(!(await floating.isVisible()),lang+' rejection does not restore floating settings');
   }
   await p.setViewportSize({width:390,height:900});
