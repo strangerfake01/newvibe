@@ -118,7 +118,7 @@ for lang,d in data.items():
     s=meta(s,'description',d['desc']);s=meta(s,'og:description',d['desc'])
     s=sub(r'<p class="fep-photo-note">.*?</p>',f'<p class="fep-photo-note">{d["note"]}</p>',s)
     s=sub(r'(<img class="fep-diofa-image"[^>]* alt=")[^"]*"',lambda:None if False else '',s) if False else s
-    s=re.sub(r'(<img class="fep-diofa-image"[^>]* alt=")[^"]*"',lambda m:m[1]+html.escape(d['title']+' – '+d['note'],quote=True)+'"',s,count=1)
+    s=re.sub(r'(<img class="fep-diofa-image"[^>]* alt=")[^"]*"',lambda m:m[1]+html.escape(d['title'],quote=True)+'"',s,count=1)
     s=sub(r'(<p class="eyebrow">[^<]*</p>)(?=<p class="fep-preorder-badge">)',f'<p class="eyebrow">{d["eyebrow"]}</p>',s)
     s=sub(r'<p class="fep-lede">.*?</p>',f'<p class="fep-lede">{d["lede"]}</p>',s)
     s=sub(r'<p class="fep-diofa-description">.*?</p>',f'<p class="fep-diofa-description">{d["desc"]}</p>',s)
@@ -150,7 +150,7 @@ for lang,d in data.items():
     cards=re.findall(r'<article class="fep-card">.*?</article>',c,re.S)
     card=next(x for x in cards if '/products/'+old+'.html' in x)
     card=mail_replace(card,'Karácsonyi történetek – Színezhető oldalakkal').replace(old+'.html',slug+'.html').replace('fep-mesek-vilag-korul-concept.svg','karacsonyi-borito.webp').replace('Mesék a világ körül',d['title']).replace('width="840" height="1050"',f'width="{w}" height="{h}"')
-    card=re.sub(r'(<img[^>]* alt=")[^"]*"',lambda m:m[1]+html.escape(d['title']+' – '+d['note'],quote=True)+'"',card,count=1)
+    card=re.sub(r'(<img[^>]* alt=")[^"]*"',lambda m:m[1]+html.escape(d['title'],quote=True)+'"',card,count=1)
     card=re.sub(r'(<h4>.*?</h4>)<p>.*?</p>',lambda m:m[1]+'<p>'+d['card']+'</p>',card,count=1,flags=re.S)
     card=re.sub(r'(<div class="fep-card-editorial"><p>).*?(</p><ul[^>]*>).*?(</ul>)',lambda m:m[1]+d['desc']+m[2]+''.join('<li>'+x+'</li>' for x in d['facts'])+m[3],card,count=1,flags=re.S)
     original=next(x for x in cards if '/products/'+old+'.html' in x)
