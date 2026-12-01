@@ -312,7 +312,7 @@ body.fep-menu-open{overflow:hidden}
 
 
 .fep-page .fep-restored-recognition{padding-top:clamp(35px,5vw,78px);padding-bottom:clamp(50px,6vw,90px);border-top:1px solid var(--line)}
-.fep-page .fep-restored-recognition .section-heading h2{font:600 clamp(28px,3.5vw,43px)/1.14 Fraunces,serif;letter-spacing:-.035em;max-width:780px}
+.fep-page .fep-restored-recognition .section-heading h2{font:500 var(--h2)/1.2 var(--heading);letter-spacing:-.035em;max-width:780px}
 .fep-page .fep-restored-recognition .card-grid{margin-top:35px;gap:30px;align-items:stretch}
 .fep-page .fep-restored-notecard{appearance:none;-webkit-appearance:none;border:0;display:block;text-align:left;cursor:pointer;overflow:hidden;isolation:isolate;min-height:215px;padding:28px 25px 29px;font-family:Fraunces,serif;transform-style:preserve-3d}
 .fep-page .fep-restored-notecard .card-face{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;width:100%}

@@ -19,7 +19,7 @@ function start(){
 function set(v){
  const was=choice;
  choice=v;try{localStorage.setItem(key,v);}catch(e){}
- panel.hidden=true;
+ renderSettings(false);
  if(v==="yes")start();
  else if(was==="yes"||loaded){
   if(window.dataLayer){(function(){window.dataLayer.push(arguments);})("consent","update",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});}
@@ -33,8 +33,43 @@ const title=document.createElement("strong");title.textContent=copy[0];panel.app
 const p=document.createElement("p");p.textContent=copy[1];panel.append(p);
 function button(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;b.className="fep-consent-action";return b;}
 panel.append(button(copy[2],()=>set("yes")),button(copy[3],()=>set("no")));
-const settings=button(copy[4],()=>{panel.hidden=!panel.hidden;});
-settings.classList.add("fep-consent-settings");
-document.body.append(panel,settings);
-if(choice==="yes")start();else if(choice!=="no")panel.hidden=false;
+const floating=button(copy[4],()=>toggleSettings(floating));
+floating.classList.add("fep-consent-settings");
+const footerSettings=button(copy[4],()=>toggleSettings(footerSettings));
+footerSettings.className="fep-footer-settings";
+panel.id="fep-consent-options";
+for(const control of [floating,footerSettings]){
+ control.setAttribute("aria-controls",panel.id);
+}
+const footer=document.querySelector(".fep-footer-nav")||document.querySelector("footer");
+if(footer)footer.append(footerSettings);
+document.body.append(panel,floating);
+let opener=null;
+const undecided=()=>choice!=="yes"&&choice!=="no";
+function renderSettings(show){
+ panel.hidden=!show;
+ floating.hidden=!undecided();
+ for(const control of [floating,footerSettings])control.setAttribute("aria-expanded",String(show));
+ if(!show&&opener&&!opener.hidden)opener.focus({preventScroll:true});
+ if(!show)opener=null;
+}
+function toggleSettings(source){
+ if(!panel.hidden&&opener===source){renderSettings(false);return;}
+ opener=source;
+ renderSettings(true);
+ panel.querySelector("button")?.focus({preventScroll:true});
+}
+function fromLink(){
+ if(location.hash!=="#privacy-settings")return;
+ // Consume this request once so withdrawing consent does not reopen on reload.
+ history.replaceState(history.state,"",location.pathname+location.search);
+ toggleSettings(footerSettings);
+}
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&!panel.hidden&&!event.target.closest?.(".fep-contact[open]")){event.preventDefault();renderSettings(false);}
+});
+window.addEventListener("hashchange",fromLink);
+renderSettings(undecided());
+if(choice==="yes")start();
+fromLink();
 })();

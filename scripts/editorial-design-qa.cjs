@@ -87,6 +87,10 @@ async function screenshots(page,base,tag,paths){
     const key=engine+' '+prefix+route+' '+width;
     check(v.lang===lang&&v.n===1,key+' language/H1');
     check(v.cart&&v.menu&&v.header<134,key+' header');
+    if([320,1440,3840].includes(width)){
+     const sizes=await p.locator('main :is(h1,h2)').evaluateAll(els=>els.map(e=>[e.tagName,parseFloat(getComputedStyle(e).fontSize)]));
+     check(sizes.every(([t,size])=>size<=(t==='H1'?42:29)+.01),key+' bounded editorial titles '+JSON.stringify(sizes));
+    }
     if(width<=480){
      const compact=await p.locator('.site-header').evaluate(el=>{
       const wordmark=el.querySelector('.brand>span:not(.brand-mark)');
@@ -108,13 +112,14 @@ async function screenshots(page,base,tag,paths){
   await p.goto(origin+prefix,{waitUntil:'domcontentloaded'});
   const consent=p.locator('.fep-consent-panel');
   if(await consent.isVisible())await consent.locator('button').nth(1).click();
-  const settings=p.locator('.fep-consent-settings'), contact=p.locator('.fep-contact summary'), contactPanel=p.locator('.fep-contact-panel');
+  const floating=p.locator('.fep-consent-settings'),settings=p.locator('footer .fep-footer-settings'), contact=p.locator('.fep-contact summary'), contactPanel=p.locator('.fep-contact-panel');
   for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]){
    await p.setViewportSize({width,height});
-   const x=await settings.boundingBox(), y=await contact.boundingBox();
-   check(x&&y&&x.height>=24&&x.height<=34&&y.height>=40&&x.x+x.width<y.x,lang+' compact separate utility buttons @ '+width);
+   const y=await contact.boundingBox();
+   check(!(await floating.isVisible())&&y&&y.height>=40&&y.x+y.width<=width,lang+' only contact floats after choosing @ '+width);
    await contact.focus();await p.keyboard.press('Enter');
    check(await contactPanel.isVisible(),lang+' opens contact by keyboard');
+   check(await contactPanel.locator('h2').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)===15),lang+' discreet contact name');
    await p.keyboard.press('Tab');
    check(await contactPanel.locator('button').evaluate(e=>e===document.activeElement),lang+' reaches close control with Tab');
    await p.keyboard.press('Tab');
@@ -127,9 +132,10 @@ async function screenshots(page,base,tag,paths){
    check(!(await contactPanel.isVisible())&&await contact.evaluate(el=>el===document.activeElement),lang+' Escape restores contact focus');
    await contact.click();await contactPanel.locator('button').click();
    check(!(await contactPanel.isVisible()),lang+' close contact button');
-   await contact.click();await settings.click();
+   await settings.click();
    check(!(await contactPanel.isVisible())&&await consent.isVisible(),lang+' privacy settings can be reopened independently');
    await consent.locator('button').nth(1).click();
+   check(!(await floating.isVisible()),lang+' rejection does not restore floating settings');
   }
   await p.setViewportSize({width:390,height:900});
   const menu=p.locator('.menu-toggle');
@@ -179,8 +185,29 @@ async function screenshots(page,base,tag,paths){
   await p.locator('.fep-cart-link').click();
   await p.locator('.fep-cart-item').waitFor();
   check(await p.locator('.fep-cart-item select').first().inputValue()==='helyed-van-koztunk',lang+' selected item checkout');
+  check(await p.locator('.fep-consent-panel').count()===0,lang+' checkout stays analytics-free');
+  await p.locator('.fep-footer-settings-link').click();
+  await consent.waitFor();
+  check(await consent.isVisible(),lang+' checkout footer opens localized privacy choice');
+  await p.keyboard.press('Escape');
+  check(!(await consent.isVisible()),lang+' privacy close via Escape');
  }
  check(tracking===0,'no analytics requests without consent');
+ // Fresh session verifies first choice, acceptance, reload, and revocation without contacting GTM.
+ await p.evaluate(()=>localStorage.removeItem('fep-analytics-v1'));
+ await p.goto(origin+'/',{waitUntil:'domcontentloaded'});
+ const consentPanel=p.locator('.fep-consent-panel'), floatingControl=p.locator('.fep-consent-settings'), footerControl=p.locator('footer .fep-footer-settings');
+ check(await floatingControl.isVisible()&&await consentPanel.isVisible(),'initial consent is available');
+ await consentPanel.locator('button').first().click();
+ await p.waitForFunction(()=>localStorage.getItem('fep-analytics-v1')==='yes');
+ check(!(await floatingControl.isVisible()),'acceptance also hides floating settings');
+ await p.reload({waitUntil:'domcontentloaded'});
+ check(!(await floatingControl.isVisible())&&!(await consentPanel.isVisible()),'saved choice retains footer-only access after reload');
+ await footerControl.click();
+ await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded'}),consentPanel.locator('button').nth(1).click()]);
+ check(await p.evaluate(()=>localStorage.getItem('fep-analytics-v1')==='no'),'footer can withdraw analytics consent');
+ check(!(await floatingControl.isVisible())&&!(await consentPanel.isVisible()),'no floating settings after withdrawal');
+
  fs.writeFileSync(path.join(target,engine+'.json'),JSON.stringify({engine,count,errors,a11y},null,2));
  console.log(JSON.stringify({engine,count,errors:errors.slice(0,40),errorCount:errors.length,a11y:a11y.slice(0,40),a11yCount:a11y.length},null,2));
  assert.equal(errors.length,0);
