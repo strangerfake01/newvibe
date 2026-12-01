@@ -24,8 +24,8 @@ const widths=[320,390,680,681,768,1440,1920,3840];
    await p.goto('http://127.0.0.1:'+server.address().port+(lang==='en'?'/':'/'+lang+'/'));
    await p.locator('.fep-showcase-art img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
    const state=await p.locator('.fep-showcase-art').evaluate(el=>{
-    const img=el.querySelector('.fep-studio-picture img'),rect=el.getBoundingClientRect(),wave=el.querySelector('svg').getBoundingClientRect(),h=el.closest('main').querySelector('h1');
-    return {image:img.currentSrc,ratio:img.naturalWidth/img.naturalHeight,alt:img.alt,caption:el.parentNode.querySelector('figcaption').textContent,w:rect.width,x:rect.left,overflow:document.documentElement.scrollWidth-innerWidth,h:!!h?.offsetWidth,wave:wave.width,mainHeight:img.offsetHeight,mainWidth:img.offsetWidth,
+    const img=el.querySelector('.fep-studio-picture img'),rect=el.getBoundingClientRect(),wave=el.querySelector('clipPath'),h=el.closest('main').querySelector('h1');
+    return {image:img.currentSrc,ratio:img.naturalWidth/img.naturalHeight,alt:img.alt,caption:el.parentNode.querySelector('figcaption').textContent,w:rect.width,x:rect.left,overflow:document.documentElement.scrollWidth-innerWidth,h:!!h?.offsetWidth,wave:!!wave&&wave.getAttribute("clipPathUnits")==="objectBoundingBox"&&getComputedStyle(el).clipPath.includes("#fep-studio-wave"),mainHeight:img.offsetHeight,mainWidth:img.offsetWidth,
       cards:[...document.querySelectorAll('.fep-restored-notecard')].map(c=>getComputedStyle(c).backgroundColor),
       quizCta:!!document.querySelector('.fep-home-actions a[href="#quiz"]'),quiz:!!document.querySelector('#startQuiz')};
    });
@@ -36,8 +36,10 @@ const widths=[320,390,680,681,768,1440,1920,3840];
    assert.ok(/AI-assisted|mesterséges intelligenciával|Mit KI|l’IA/.test(state.caption),id+' AI-assisted product illustration disclosure');
    assert.deepEqual(state.cards,['rgb(247, 194, 179)','rgb(197, 213, 224)','rgb(246, 216, 121)'],id+' original card palettes');
    assert.ok(!state.quizCta&&state.quiz,id+' keep quiz, remove hero shortcut');
+   assert.equal(await p.locator('#selected-books').count(),0,id+' no featured book block');
+   assert.ok(await p.locator('.fep-home-actions a[href$="catalog/"]').isVisible(),id+' catalogue remains accessible');
    assert.equal(urls.length,1,id+' duplicate hero file request');
-   assert.ok(Math.abs(state.w-width)<1&&Math.abs(state.wave-width)<1&&Math.abs(state.x)<1,id+' full bleed');
+   assert.ok(Math.abs(state.w-width)<1&&state.wave&&Math.abs(state.x)<1,id+' full bleed');
    assert.ok(state.overflow<2&&state.alt&&state.caption&&state.h&&state.ratio>0,id+' geometry and description '+JSON.stringify(state));
    const first=p.locator('.fep-restored-notecard').first();
    await first.evaluate(c=>c.click());

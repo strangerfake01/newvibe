@@ -200,40 +200,6 @@
     host.appendChild(card);
     return ()=>{nextThought();renderMoon();};
   }
-  function setupMotionPreference(){
-    const host=menu.querySelector(".site-menu-inner");
-    const note=host?.querySelector(".menu-note");
-    if(!note || typeof window.matchMedia!=="function")return;
-    const label=({en:"Pause animations",hu:"Animációk szüneteltetése",de:"Animationen pausieren",fr:"Mettre les animations en pause"})[document.documentElement.lang.split("-")[0]]||"Pause animations";
-    const control=document.createElement("button");
-    control.type="button";control.className="fep-motion-toggle";control.textContent=label;
-    note.after(control);
-    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const artwork=[...document.querySelectorAll('img[src*="/svg-motion/"]')].map(img=>[img,img.getAttribute("src")]);
-    let manual=false;
-    try{manual=sessionStorage.getItem("fep-motion-paused-v1")==="1";}catch(_){}
-    function update(){
-      const paused=motion.matches||manual;
-      document.documentElement.classList.toggle("fep-pause-motion",manual);
-      control.setAttribute("aria-pressed",String(paused));
-      control.disabled=motion.matches;
-      for(const [img,src] of artwork){
-        // External SVGs obey the system setting themselves. Use static copies
-        // only for a visitor's explicit in-site pause.
-        const want=manual&&!motion.matches?src.replace("/svg-motion/","/svg-still/"):src;
-        if(img.getAttribute("src")!==want)img.setAttribute("src",want);
-      }
-    }
-    control.addEventListener("click",()=>{
-      manual=!manual;
-      try{sessionStorage.setItem("fep-motion-paused-v1",manual?"1":"0");}catch(_){}
-      update();
-    });
-    if(motion.addEventListener)motion.addEventListener("change",update);
-    else if(motion.addListener)motion.addListener(update);
-    update();
-  }
-  setupMotionPreference();
   const refreshMoment=setupMenuMoment();
 
   let previous=null;

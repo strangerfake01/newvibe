@@ -25,8 +25,8 @@
 .fep-hero-art{aspect-ratio:1.3;background:#e2e4d9;border-radius:var(--radius);position:relative;display:grid;place-items:center;overflow:hidden;padding:34px}
 .fep-hero-art img{max-height:380px;width:auto;max-width:90%;object-fit:contain;border-radius:var(--radius);}
 .fep-route{width:88%;height:140px;max-width:500px;margin-top:20px}
-.fep-route path{stroke:#df745b;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:6 13;fill:none;animation:fep-route 19s linear infinite}
-.fep-route circle{fill:#df745b;animation:fep-pulse 4.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.fep-route path{stroke:#df745b;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:6 13;fill:none;animation:fep-route 4.8s linear 1}
+.fep-route circle{fill:#df745b;animation:fep-pulse 4.4s ease-in-out 1;transform-origin:center;transform-box:fill-box}
 @keyframes fep-route{to{stroke-dashoffset:-112}}@keyframes fep-pulse{50%{transform:scale(1.25);opacity:.6}}
 .fep-intro{max-width:830px;padding-top:0;padding-bottom:80px}.fep-intro p{font-size:18px;line-height:1.75;color:#4b565a}
 .fep-catalog{padding-top:65px;padding-bottom:100px;border-top:1px solid var(--line)}
@@ -78,7 +78,7 @@
 .fep-photo-note{max-width:520px}
 .fep-main-nav a:hover,.fep-card a:hover{text-decoration:none}
 @keyframes fep-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(-1deg)}}
-.fep-featured-grid .fep-mini-product:nth-child(2) .fep-css-cover{animation:fep-bob 8s ease-in-out infinite}
+.fep-featured-grid .fep-mini-product:nth-child(2) .fep-css-cover{animation:fep-bob 4.8s ease-in-out 1}
 @media(prefers-reduced-motion:reduce){.fep-featured-grid .fep-mini-product .fep-css-cover{animation:none!important}}
 
 
@@ -107,7 +107,7 @@
 .fep-prayer-editorial{padding-top:55px;padding-bottom:78px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(190px,.4fr) 1fr;gap:42px;align-items:center}
 .fep-prayer-editorial-mark{min-height:170px;border-radius:var(--radius);background:#eee2e2;display:grid;place-items:center}
 .fep-prayer-editorial-mark svg{width:min(90%,290px)}
-.fep-prayer-editorial-mark path{animation:fep-route 18s linear infinite}
+.fep-prayer-editorial-mark path{animation:fep-route 4.8s linear 1}
 .fep-prayer-editorial h2{font:600 clamp(28px,3.2vw,43px)/1.1 Fraunces,serif;margin:0 0 16px}
 .fep-prayer-editorial p{line-height:1.75;font-size:17px;color:#516065;max-width:720px}
 @media(max-width:650px){.fep-prayer-editorial{grid-template-columns:1fr;gap:24px}.fep-prayer-editorial-mark{min-height:125px;max-width:330px}}
@@ -408,7 +408,7 @@ html,body.fep-page{}
 
 
 @keyframes fep-scene-float{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-7px,0) rotate(2deg)}}
-.fep-page .fep-motion-hero-bookmark{position:absolute;right:0;top:3%;width:clamp(55px,6.5vw,88px);height:auto;z-index:2;pointer-events:none;animation:fep-scene-float 9.7s ease-in-out infinite}
+.fep-page .fep-motion-hero-bookmark{position:absolute;right:0;top:3%;width:clamp(55px,6.5vw,88px);height:auto;z-index:2;pointer-events:none;animation:fep-scene-float 4.8s ease-in-out 1}
 .fep-page .fep-motion-quiz{float:right;width:clamp(84px,10vw,126px);height:auto;margin:2px 0 13px 22px;pointer-events:none}
 .fep-page .fep-home-collection-bridge>div{position:relative;min-width:0}
 .fep-page .fep-motion-collection{display:block;float:right;width:clamp(96px,12vw,154px);height:auto;margin:0 0 10px 24px;pointer-events:none}
@@ -662,13 +662,7 @@ html,body.fep-page{}
 .fep-home-plate {min-width:0;margin:0}
 .fep-home-plate img {width:100%;height:auto;display:block;border-radius:var(--radius)}
 .fep-home-plate figcaption,.fep-collection-note {margin:var(--space-3) 0 0;color:var(--muted);font:400 13px/1.5 var(--body);text-align:left}
-.fep-home-books,.fep-page .fep-home-quiz,.fep-page .fep-restored-recognition,.fep-page .fep-home-collection-bridge,.fep-page .fep-home-author {padding-block:var(--section);border-top:var(--rule) solid var(--line);border-bottom:0}
-.fep-home-books h2 {margin:0 0 var(--space-5)}
-.fep-home-books-grid {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.fep-feature-image {display:block;background:var(--canvas);border-radius:var(--radius);padding:var(--space-4)}
-.fep-feature-image img {width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block}
-.fep-home-books-grid h3 {margin:var(--space-4) 0 var(--space-1)}
-.fep-home-books-grid p {margin:0;color:var(--muted)}
+.fep-page .fep-home-quiz,.fep-page .fep-restored-recognition,.fep-page .fep-home-collection-bridge,.fep-page .fep-home-author {padding-block:var(--section);border-top:var(--rule) solid var(--line);border-bottom:0}
 .fep-page :is(.fep-motion-quiz,.fep-motion-collection,.fep-recognition-inkline,.fep-category-scene,.fep-product-title-motif,.fep-portrait-accent,.fep-how-made-mark,.fep-note-doodle) {display:none}
 .fep-page .fep-restored-recognition .card-grid {gap:var(--space-5);margin-top:var(--space-5)}
 .fep-page .fep-restored-recognition .fep-restored-notecard {border:1px solid var(--line);min-height:0;margin:0;padding:clamp(16px,2.4vw,25px);background:var(--canvas);box-shadow:none;animation:none;transform:none;filter:none;color:var(--ink);display:grid;align-items:start}
@@ -708,7 +702,6 @@ html,body.fep-page{}
 @media(min-width:1180px){.fep-page .fep-preorder-final {margin-inline:auto}}
 .fep-page .fep-footer {gap:var(--space-4) var(--space-6);padding-block:var(--space-5)}
 @media(max-width:600px) {
-  .fep-home-books-grid {grid-template-columns:minmax(0,1fr)}
   .fep-page .fep-card .fep-visual {padding:var(--space-2)}
   .fep-page .fep-card-body :is(.fep-card-action,.fep-preorder-compact) {width:100%}
 }
@@ -754,7 +747,7 @@ html,body.fep-page{}
   margin-block-start:var(--space-2);
 }
 .fep-page .fep-how-made-mark {display:block;max-inline-size:min(40%,100px);block-size:auto}
-.fep-page .fep-restored-notecard .fep-note-doodle {display:block;inline-size:52px;block-size:34px;opacity:.62;animation:fep-scene-float 10s ease-in-out infinite}
+.fep-page .fep-restored-notecard .fep-note-doodle {display:block;inline-size:52px;block-size:34px;opacity:.62;animation:fep-scene-float 4.8s ease-in-out 1}
 .fep-page .fep-restored-notecard:nth-child(2) .fep-note-doodle {animation-delay:-3s}
 .fep-page .fep-restored-notecard:nth-child(3) .fep-note-doodle {animation-delay:-6s}
 .fep-page .fep-story-heading {grid-template-columns:minmax(0,1fr) clamp(70px,12vw,128px);align-items:center}
@@ -825,20 +818,6 @@ html,body.fep-page{}
 }
 
 /* Motion identity: art and cards can move; reading order and control geometry do not. */
-.fep-page .fep-motion-toggle {
-  display:inline-flex;align-items:center;min-block-size:44px;gap:8px;
-  padding:0 12px;border:1px solid var(--storybook-line);border-radius:var(--radius);
-  background:var(--storybook-frame);color:var(--forest);
-  font:600 13px/1.2 var(--body);text-align:left;
-}
-.fep-page .fep-motion-toggle::before {content:"";inline-size:10px;block-size:12px;border-inline:2px solid currentColor}
-.fep-page .fep-motion-toggle[aria-pressed=true] {border-color:var(--green);background:var(--storybook-header)}
-.fep-page .fep-motion-toggle[aria-pressed=true]::before {inline-size:8px;block-size:8px;border:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.fep-page .fep-motion-toggle:enabled {cursor:pointer}
-.fep-page .fep-motion-toggle:disabled {opacity:.78}
-@media(min-width:1120px) and (min-height:620px){
-  .fep-page .site-menu .fep-motion-toggle {margin-block-end:-15px}
-}
 @keyframes fep-card-face-in {
   from {opacity:0;transform:rotateY(-16deg) translateX(3px)}
   to {opacity:1;transform:rotateY(0) translateX(0)}
@@ -848,33 +827,29 @@ html,body.fep-page{}
   50% {opacity:.93;transform:translateY(-3px)}
 }
 @media(prefers-reduced-motion:no-preference) {
-  html:not(.fep-pause-motion) .fep-page .site-menu:not([hidden]) {animation:menuIn .32s ease both}
-  html:not(.fep-pause-motion) .fep-page .fep-moment-star {animation:fep-moment-turn 18s linear infinite}
-  html:not(.fep-pause-motion) .fep-page .fep-story-illustration {animation:fep-story-float 8s ease-in-out infinite}
-  html:not(.fep-pause-motion) .fep-page .fep-story-illustration svg path {animation:fep-story-draw 9s ease-in-out infinite}
-  html:not(.fep-pause-motion) .fep-page .fep-story-illustration svg circle {animation:fep-story-pulse 5s ease-in-out infinite}
-  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard:not(:hover):not(:focus-visible):not(.is-flipped) {
-    animation:fep-note-floating 7.5s ease-in-out infinite;
+  .fep-page .site-menu:not([hidden]) {animation:menuIn .32s ease both}
+  .fep-page .fep-moment-star {animation:fep-moment-turn 4.8s linear 1}
+  .fep-page .fep-story-illustration {animation:fep-story-float 4.8s ease-in-out 1}
+  .fep-page .fep-story-illustration svg path {animation:fep-story-draw 4.8s ease-in-out 1}
+  .fep-page .fep-story-illustration svg circle {animation:fep-story-pulse 4.8s ease-in-out 1}
+  .fep-page .fep-restored-recognition .fep-restored-notecard:not(:hover):not(:focus-visible):not(.is-flipped) {
+    animation:fep-note-floating 4.8s ease-in-out 1;
   }
-  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard.blue {animation-delay:-2.6s}
-  html:not(.fep-pause-motion) .fep-page .fep-restored-recognition .fep-restored-notecard.yellow {animation-delay:-4.8s}
-  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard.is-flipped .card-back {animation:fep-card-face-in .42s ease-out both}
-  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard .fep-note-doodle-line {animation:fep-note-line 6s ease-in-out infinite}
-  html:not(.fep-pause-motion) .fep-page .fep-restored-notecard .fep-note-doodle-dot {animation:fep-note-pulse 3.3s ease-in-out infinite}
-  html:not(.fep-pause-motion) .fep-page :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
-  html:not(.fep-pause-motion) .fep-page .fep-preorder-final>.fep-order-form::after {animation:fep-watercolor-breathe 9s ease-in-out infinite}
-  html:not(.fep-pause-motion) .fep-page .fep-card .fep-visual img {transition:transform .28s ease}
-  html:not(.fep-pause-motion) .fep-page .fep-card:focus-within .fep-visual img {transform:translateY(-3px)}
+  .fep-page .fep-restored-recognition .fep-restored-notecard.blue {animation-delay:0s}
+  .fep-page .fep-restored-recognition .fep-restored-notecard.yellow {animation-delay:0s}
+  .fep-page .fep-restored-notecard.is-flipped .card-back {animation:fep-card-face-in .42s ease-out both}
+  .fep-page .fep-restored-notecard .fep-note-doodle-line {animation:fep-note-line 4.8s ease-in-out 1}
+  .fep-page .fep-restored-notecard .fep-note-doodle-dot {animation:fep-note-pulse 3.3s ease-in-out 1}
+  .fep-page :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
+  .fep-page .fep-preorder-final>.fep-order-form::after {animation:fep-watercolor-breathe 4.8s ease-in-out 1}
+  .fep-page .fep-card .fep-visual img {transition:transform .28s ease}
+  .fep-page .fep-card:focus-within .fep-visual img {transform:translateY(-3px)}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover) {
-  html:not(.fep-pause-motion) .fep-page .fep-card:hover .fep-visual img {transform:translateY(-3px)}
+  .fep-page .fep-card:hover .fep-visual img {transform:translateY(-3px)}
 }
 @media(max-width:600px){
   .fep-page .fep-restored-notecard {--fep-note-angle:.6deg}
   .fep-page .fep-restored-notecard.blue {--fep-note-angle:-.6deg}
   .fep-page .fep-restored-notecard.yellow {--fep-note-angle:.6deg}
 }
-html.fep-pause-motion .fep-page,
-html.fep-pause-motion .fep-page *,
-html.fep-pause-motion .fep-page *::before,
-html.fep-pause-motion .fep-page *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}

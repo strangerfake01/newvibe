@@ -38,14 +38,15 @@ const products={
       const cta=document.querySelector('.fep-home-actions,.fep-art-action,.fep-preorder-final>.fep-order-form');
       return {topic:body.dataset.watercolor,image:canvas.backgroundImage,place:canvas.position,
        width:parseFloat(canvas.width),height:parseFloat(canvas.height),overflow:document.documentElement.scrollWidth-innerWidth,
-       interaction:canvas.pointerEvents,menuAlpha:menuStyle?.backgroundColor,innerColor:menuInner&&getComputedStyle(menuInner).backgroundColor,cta:cta&&getComputedStyle(cta,'::after').content};
+       interaction:canvas.pointerEvents,menuAlpha:menuStyle?.backgroundColor,menuImage:menu&&getComputedStyle(menu,"::before").backgroundImage,innerColor:menuInner&&getComputedStyle(menuInner).backgroundColor,cta:cta&&getComputedStyle(cta,'::after').content};
      });
      const id=lang+' '+route+' '+width;
      assert.equal(m.topic,theme,id+' topic');
      assert.ok(m.image.includes(file)&&m.place==='fixed'&&m.interaction==='none'&&m.width>=width-1&&m.height>=899,id+' viewport canvas '+JSON.stringify(m));
      assert.ok(m.overflow<2,id+' overflow '+JSON.stringify(m));
      if(m.menuAlpha!==undefined){
-      assert.match(m.menuAlpha,/^rgba\(245, 240, 231, 0\.94\)$/,id+' transparent paper menu');
+      assert.match(m.menuAlpha,/^rgba\(245, 240, 231, 0\.93\)$/,id+' transparent paper menu');
+      assert.ok(m.menuImage.includes(file),id+' menu uses the page painting');
       if(m.innerColor)assert.equal(m.innerColor,'rgba(0, 0, 0, 0)',id+' no opaque inner sheet');
      }
      if(m.cta)assert.equal(m.cta,'none',id+' avoid duplicate image');
@@ -57,9 +58,15 @@ const products={
    await p.goto(origin+prefix);
    await p.locator('#menuToggle').evaluate(btn=>btn.click());
    assert.equal(await p.locator('#menuToggle').getAttribute('aria-expanded'),'true',lang+' menu opens');
-   assert.ok(await p.locator('.fep-motion-toggle').isVisible(),lang+' motion preference retained');
+   assert.equal(await p.locator('.fep-motion-toggle').count(),0,lang+' no animation control');
+   const close=p.locator('#menuClose');
+   assert.deepEqual(await close.evaluate(el=>{const s=getComputedStyle(el);return [s.borderTopWidth,s.backgroundColor,s.outlineStyle,el.offsetWidth]}),['0px','rgba(0, 0, 0, 0)','none',44],lang+' no box around X and 44px target');
+   assert.equal(await p.locator('.fep-note-doodle').first().evaluate(el=>getComputedStyle(el).animationName),'none',lang+' honours reduced motion');
    await p.keyboard.press('Escape');
    assert.equal(await p.locator('#menuToggle').getAttribute('aria-expanded'),'false',lang+' menu keyboard closes');
+   await p.emulateMedia({reducedMotion:'no-preference'});
+   const motion=await p.locator('.fep-note-doodle').first().evaluate(el=>{const s=getComputedStyle(el);return [s.animationName,parseFloat(s.animationDuration),s.animationIterationCount]});
+   assert.ok(motion[0]!=='none'&&motion[1]>0&&motion[1]<=5&&motion[2]==='1',lang+' present, finite artwork movement');
    await p.close();
   }
   console.log(engine+': 171 responsive watercolor backgrounds across 57 pages, menu and control checks passed.');
