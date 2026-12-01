@@ -203,8 +203,14 @@ async function screenshots(page,base,tag,paths){
  check(!(await floatingControl.isVisible()),'acceptance also hides floating settings');
  await p.reload({waitUntil:'domcontentloaded'});
  check(!(await floatingControl.isVisible())&&!(await consentPanel.isVisible()),'saved choice retains footer-only access after reload');
- await footerControl.click();
- await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded'}),consentPanel.locator('button').nth(1).click()]);
+ // Pointer opening is exercised at four sizes above. Use keyboard after
+ // reload so scroll restoration cannot replay a pointer against a moving footer.
+ await footerControl.focus();
+ await p.keyboard.press('Enter');
+ await consentPanel.waitFor({state:'visible'});
+ const reject=consentPanel.locator('button').nth(1);
+ await reject.focus();
+ await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded'}),p.keyboard.press('Enter')]);
  check(await p.evaluate(()=>localStorage.getItem('fep-analytics-v1')==='no'),'footer can withdraw analytics consent');
  check(!(await floatingControl.isVisible())&&!(await consentPanel.isVisible()),'no floating settings after withdrawal');
 
