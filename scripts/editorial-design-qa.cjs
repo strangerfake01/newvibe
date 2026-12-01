@@ -71,12 +71,29 @@ async function screenshots(page,base,tag,paths){
        getComputedStyle(el.firstElementChild).borderRadius==='10px';
      }));
      check(rows.length===product.length&&rows.every(Boolean),lang+' equal catalogue actions and responsive divider @ '+width);
-     if(await p.locator('script[src*="catalogue-card-layout"]').count()){
-      await p.waitForFunction(()=>{
-       const root=document.querySelector('.fep-catalog');
-       const boxes=[...root.querySelectorAll('.fep-card')].map(x=>x.getBoundingClientRect());
-       return root.style.getPropertyValue('--fep-card-shared-height')&&boxes.length&&boxes.every(b=>Math.abs(b.width-boxes[0].width)<1&&Math.abs(b.height-boxes[0].height)<1);
-      },{},{timeout:5000});
+     if(await p.locator('.fep-card-quick').count()){
+      await p.evaluate(()=>document.fonts.ready.then(()=>true));
+      const data=await p.locator('.fep-catalog-grid').evaluateAll(grids=>{
+       const widths=[], groups=new Map(), gaps=[];let info=0, covers=0, invalid=0;
+       grids.forEach((g,i)=>[...g.querySelectorAll(':scope > .fep-card')].forEach(card=>{
+        const r=card.getBoundingClientRect(), k=i+'/'+Math.round(r.top);
+        widths.push(r.width);(groups.get(k)??groups.set(k,[]).get(k)).push(r.height);
+        const block=card.querySelector('.fep-card-quick');
+        if(!block)return;
+        info++;
+        const actions=card.querySelector('.fep-catalog-actions');
+        gaps.push(actions.getBoundingClientRect().top-block.getBoundingClientRect().bottom);
+        if(block.querySelectorAll('li').length!==3||!block.querySelector('p')?.textContent.trim())invalid++;
+        const image=card.querySelector('img[src$="-cover.webp"]');
+        if(image&&getComputedStyle(image).objectFit==='contain')covers++;
+       }));
+       return {equalWidth:widths.length>0&&widths.every(w=>Math.abs(w-widths[0])<1),rowsFit:[...groups.values()].every(h=>h.every(v=>Math.abs(v-h[0])<1)),info,covers,invalid,maxGap:Math.max(...gaps)};
+      });
+      check(data.equalWidth&&data.rowsFit,lang+' aligned card widths and natural rows @ '+width);
+      check(data.info===11&&data.covers===11&&!data.invalid,lang+' original covers and rich facts @ '+width);
+      check(data.maxGap<=(width<600?36:92),lang+' bounded compact information-to-action gap @ '+width+' '+JSON.stringify(data));
+     } else if (await p.locator('script[src*="catalogue-card-layout"]').count()) {
+      await p.waitForFunction(()=>document.querySelector('.fep-catalog')?.style.getPropertyValue('--fep-card-shared-height'),{},{timeout:5000});
       const imgs=await p.locator('.fep-card img[src$="-cover.webp"]').evaluateAll(xs=>xs.length===11&&xs.every(x=>getComputedStyle(x).objectFit==='contain'));
       check(imgs,lang+' original covers are not clipped @ '+width);
      }
