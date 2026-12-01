@@ -77,6 +77,7 @@ const server = http.createServer(async (req, res) => {
                 fieldBg:css(field).backgroundColor,fieldFont:parseFloat(css(field).fontSize),
                 fieldBorder:parseFloat(css(field).borderTopWidth),fieldHeight:field.getBoundingClientRect().height,
                 fieldRadius:parseFloat(css(field).borderTopLeftRadius),
+                surfaceRadius:parseFloat(css(document.body).getPropertyValue("--radius")),
                 headerHeight:q(".site-header").getBoundingClientRect().height
               };
             });
@@ -85,7 +86,7 @@ const server = http.createServer(async (req, res) => {
             assert.ok(metrics.before>=20 && metrics.after>=20,label+" dividers touch add action");
             assert.equal(metrics.fieldBg,"rgba(0, 0, 0, 0)",label+" non-paper input");
             assert.ok(metrics.fieldFont>=16 && metrics.fieldHeight>=44,label+" field sizing");
-            assert.ok(metrics.fieldBorder===1 && metrics.fieldRadius<=5,label+" input outline");
+            assert.ok(metrics.fieldBorder===1 && metrics.fieldRadius===metrics.surfaceRadius,label+" input outline");
             assert.ok(metrics.headerHeight>0,label+" common header present");
             if (screenDir&&lang==="hu"&&name==="chromium"&&[390,1440].includes(width)) {
               await fs.mkdir(screenDir,{recursive:true});
