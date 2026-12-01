@@ -57,27 +57,31 @@ const testRoutes=['','catalog/','about/','products/egy-kis-ter.html','order/?pro
     await p.keyboard.press('Escape');
     assert.equal(await p.locator('#menuToggle').getAttribute('aria-expanded'),'false',lang+' Escape');
    }
-   await p.emulateMedia({reducedMotion:'no-preference'});
-   const note=p.locator('.fep-restored-notecard').first();
+   await p.close();
+   const animated=await b.newPage({viewport:{width:390,height:900},reducedMotion:'no-preference'});
+   await animated.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+   await animated.goto(origin+prefix);
+   await animated.waitForFunction(()=>matchMedia('(prefers-reduced-motion:no-preference)').matches);
+   const note=animated.locator('.fep-restored-notecard').first();
    assert.equal(await note.evaluate(el=>getComputedStyle(el).animationName),'fep-note-floating',lang+' original cards float');
-   assert.notEqual(await p.locator('.fep-note-doodle').first().evaluate(el=>getComputedStyle(el).animationName),'none',lang+' old motion available');
-   await p.locator('#menuToggle').evaluate(btn=>btn.click());
-   assert.equal(await p.locator('#siteMenu').evaluate(el=>getComputedStyle(el).animationName),'menuIn',lang+' original menu entry');
-   const pause=p.locator('.fep-motion-toggle');
+   assert.notEqual(await animated.locator('.fep-note-doodle').first().evaluate(el=>getComputedStyle(el).animationName),'none',lang+' old motion available');
+   await animated.locator('#menuToggle').evaluate(btn=>btn.click());
+   assert.equal(await animated.locator('#siteMenu').evaluate(el=>getComputedStyle(el).animationName),'menuIn',lang+' original menu entry');
+   const pause=animated.locator('.fep-motion-toggle');
    await pause.evaluate(btn=>btn.click());
    assert.equal(await pause.getAttribute('aria-pressed'),'true',lang+' motion preference');
    assert.equal(await note.evaluate(el=>getComputedStyle(el).animationName),'none',lang+' all cards paused');
-   assert.match(await p.locator('.fep-motion-quiz').getAttribute('src'),/svg-still/,lang+' external SVG paused');
-   await p.keyboard.press('Escape');
-   await p.goto(origin+prefix+'products/egy-kis-ter.html');
-   assert.match(await p.locator('.fep-product-title-motif').getAttribute('src'),/svg-still/,lang+' pause persists on navigation');
-   await p.setViewportSize({width:320,height:900});
-   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth<2),lang+' 320px in paused state');
-   await p.locator('#menuToggle').evaluate(btn=>btn.click());
-   await p.locator('.fep-motion-toggle').evaluate(btn=>btn.click());
-   assert.match(await p.locator('.fep-product-title-motif').getAttribute('src'),/svg-motion/,lang+' animation resumes');
-   assert.equal(await p.locator('.fep-story-illustration').evaluate(el=>getComputedStyle(el).animationName),'fep-story-float',lang+' illustration animates');
-   await p.close();
+   assert.match(await animated.locator('.fep-motion-quiz').getAttribute('src'),/svg-still/,lang+' external SVG paused');
+   await animated.keyboard.press('Escape');
+   await animated.goto(origin+prefix+'products/egy-kis-ter.html');
+   assert.match(await animated.locator('.fep-product-title-motif').getAttribute('src'),/svg-still/,lang+' pause persists on navigation');
+   await animated.setViewportSize({width:320,height:900});
+   assert.ok(await animated.evaluate(()=>document.documentElement.scrollWidth-innerWidth<2),lang+' 320px in paused state');
+   await animated.locator('#menuToggle').evaluate(btn=>btn.click());
+   await animated.locator('.fep-motion-toggle').evaluate(btn=>btn.click());
+   assert.match(await animated.locator('.fep-product-title-motif').getAttribute('src'),/svg-motion/,lang+' animation resumes');
+   assert.equal(await animated.locator('.fep-story-illustration').evaluate(el=>getComputedStyle(el).animationName),'fep-story-float',lang+' illustration animates');
+   await animated.close();
   }
   console.log(engine+': 100 art/header/frame checks and 12 menu/motion checks passed.');
  }finally{await b.close()}

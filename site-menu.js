@@ -214,7 +214,7 @@
     try{manual=sessionStorage.getItem("fep-motion-paused-v1")==="1";}catch(_){}
     function update(){
       const paused=motion.matches||manual;
-      document.documentElement.classList.toggle("fep-pause-motion",paused);
+      document.documentElement.classList.toggle("fep-pause-motion",manual);
       control.setAttribute("aria-pressed",String(paused));
       control.disabled=motion.matches;
       for(const [img,src] of artwork){
