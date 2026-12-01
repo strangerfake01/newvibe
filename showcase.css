@@ -46,3 +46,50 @@
 .fep-page .fep-home-checkin .fep-motion-quiz {width:clamp(54px,8vw,95px);margin:0 0 var(--space-1) var(--space-2)}
 .fep-page .fep-home-checkin .fep-quiz-start {margin:0;max-inline-size:100%;min-block-size:44px}
 .fep-home-checkin #checkin-privacy {clear:both;margin:var(--space-3) 0 0}
+
+/* A quiet ending to the reflection, not a second store entrance. */
+.fep-page.fep-home .fep-checkin-result {
+  display:block;
+  inline-size:100%;
+  max-inline-size:36rem;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  text-align:start;
+  scroll-margin-block-start:5.75rem;
+}
+.fep-page.fep-home .fep-checkin-result[hidden] {display:none}
+.fep-page .fep-checkin-result .fep-result-kicker {
+  margin:0 0 var(--space-2);
+  color:var(--green);
+  font:700 .8125rem/1.45 var(--body);
+}
+.fep-page.fep-home .fep-checkin-result h3 {
+  margin:0 0 var(--space-3);
+  color:var(--ink);
+  font:500 clamp(1.75rem,4vw,2.4rem)/1.14 var(--heading);
+  text-wrap:balance;
+}
+.fep-page .fep-checkin-result h3:focus {outline:none}
+.fep-page .fep-checkin-result #resultText {
+  margin:0;
+  color:var(--ink);
+  font:400 1rem/1.65 var(--body);
+}
+.fep-page.fep-home .fep-checkin-result .result-question {
+  margin:var(--space-5) 0;
+  padding:var(--space-3) 0 var(--space-3) var(--space-4);
+  border-inline-start:2px solid var(--form-line,#748079);
+  color:var(--green);
+  font:500 clamp(1.25rem,3vw,1.58rem)/1.35 var(--heading);
+  text-wrap:pretty;
+}
+.fep-page .fep-checkin-result #quizAgain {
+  min-block-size:44px;
+  max-inline-size:100%;
+  background:transparent;
+  color:var(--green);
+  border:1px solid var(--green);
+  text-align:center;
+}
+.fep-page .fep-checkin-result #quizAgain:hover {background:var(--canvas)}

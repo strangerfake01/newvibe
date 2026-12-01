@@ -39,9 +39,9 @@ for(const lang of langs){
  if(lang!=="en") assert.ok(!html.includes('href="../catalog/"')&&!html.includes('href="../about/"')&&!html.includes('href="../products/'),lang+" no English-site fallback on local home links");
  const scriptsBase=lang==="en"?"":"../";
  assert.ok(html.includes('src="'+scriptsBase+'checkin-bank.js?v=1"'),lang+" bank script exists");
- assert.ok(html.includes('src="'+scriptsBase+'app.js?v=16"'),lang+" app script exists");
- assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=16"'),lang+" bank loaded first");
- const ids=["quizSession","quizCard","quizResult","startQuiz","quizAgain","quizBack","quizCount","quizProgress","quizQuestion","quizOptions","resultTitle","resultText","resultQuestion","quizProductLink","quizProductLabel"];
+ assert.ok(html.includes('src="'+scriptsBase+'app.js?v=17"'),lang+" app script exists");
+ assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=17"'),lang+" bank loaded first");
+ const ids=["quizSession","quizCard","quizResult","startQuiz","quizAgain","quizBack","quizCount","quizProgress","quizQuestion","quizOptions","resultTitle","resultText","resultQuestion"];
  for(const id of ids) assert.ok(html.includes('id="'+id+'"'),lang+" required control "+id);
  const dom=Object.fromEntries(ids.map(id=>[id,element(id)]));
  dom.quizSession.hidden=true;dom.quizCard.hidden=true;dom.quizResult.hidden=true;
@@ -83,7 +83,8 @@ for(const lang of langs){
  assert.equal(dom.quizResult.hidden,false,lang+" result visible");
  assert.equal(dom.quizCard.hidden,true,lang+" question hidden after finish");
  assert.ok(dom.resultTitle.textContent.length>3&&dom.resultText.textContent.length>20,lang+" result copy");
- assert.ok(dom.quizProductLink.href.startsWith("products/")||dom.quizProductLink.href.startsWith("catalog/"),lang+" links must resolve within this localized homepage");
+ assert.ok(!html.includes("quizProductLink")&&!html.includes("fep-home-result-links"),lang+" reflection has no sales actions");
+
  assert.equal(settings.size,0,lang+" no recorded quiz answers");
  dom.quizAgain.click();
  assert.equal(dom.quizCount.textContent,"1 / 6",lang+" restarts fresh six");
