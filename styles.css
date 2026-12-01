@@ -360,7 +360,7 @@ body {
   color:var(--forest);font:500 14px/1.45 var(--body);
 }
 .fep-contact[open] {z-index:2147483647}
-body.fep-menu-open .fep-contact {visibility:hidden}
+#siteMenu:not([hidden]) ~ .fep-contact {visibility:hidden}
 .fep-contact summary {
   display:flex;align-items:center;gap:6px;min-height:40px;padding:5px 11px;cursor:pointer;list-style:none;
   background:var(--paper);border:1px solid var(--field-line);border-radius:var(--radius);
@@ -390,5 +390,5 @@ body.fep-menu-open .fep-contact {visibility:hidden}
 }
 .fep-contact-panel a strong {font-size:12px}
 .fep-contact-panel a bdi {font-size:13px}
-.fep-page .fep-footer:has(~ .fep-contact) {padding-block-end:max(var(--space-5),calc(44px + var(--utility-bottom)))}
+:is(.fep-page .fep-footer,body.product-page .footer):has(~ .fep-contact) {padding-block-end:max(var(--space-5),calc(44px + var(--utility-bottom)))}
 
