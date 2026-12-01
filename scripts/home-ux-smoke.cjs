@@ -23,8 +23,8 @@ function element(id){
   click(){assert.ok(this.listeners.click,"click bound for "+id);this.listeners.click()},
   focus(){this.focused=true},
   scrollIntoView(){},
-  replaceChildren(){this.children=[]},
-  append(child){this.children.push(child)}
+  replaceChildren(...nodes){this.children=nodes;this.textContent=""},
+  append(...nodes){this.children.push(...nodes)}
  };
 }
 for(const lang of langs){
@@ -39,9 +39,9 @@ for(const lang of langs){
  if(lang!=="en") assert.ok(!html.includes('href="../catalog/"')&&!html.includes('href="../about/"')&&!html.includes('href="../products/'),lang+" no English-site fallback on local home links");
  const scriptsBase=lang==="en"?"":"../";
  assert.ok(html.includes('src="'+scriptsBase+'checkin-bank.js?v=1"'),lang+" bank script exists");
- assert.ok(html.includes('src="'+scriptsBase+'app.js?v=17"'),lang+" app script exists");
- assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=17"'),lang+" bank loaded first");
- const ids=["quizSession","quizCard","quizResult","startQuiz","quizAgain","quizBack","quizCount","quizProgress","quizQuestion","quizOptions","resultTitle","resultText","resultQuestion"];
+ assert.ok(html.includes('src="'+scriptsBase+'app.js?v=18"'),lang+" app script exists");
+ assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=18"'),lang+" bank loaded first");
+ const ids=["quizSession","quizCard","quizResult","startQuiz","quizAgain","quizBack","quizCount","quizProgress","quizQuestion","quizOptions","resultTitle","resultText","resultQuestion","resultPattern","resultStep","resultDepth","resultAnswers"];
  for(const id of ids) assert.ok(html.includes('id="'+id+'"'),lang+" required control "+id);
  const dom=Object.fromEntries(ids.map(id=>[id,element(id)]));
  dom.quizSession.hidden=true;dom.quizCard.hidden=true;dom.quizResult.hidden=true;
@@ -51,9 +51,9 @@ for(const lang of langs){
    documentElement:{lang},
    getElementById(id){return dom[id]||null},
    querySelectorAll(selector){assert.equal(selector,"a[hreflang]");return []},
-   createElement(type){assert.equal(type,"button");return element("option")}
+   createElement(type){assert.ok(["button","li","p","strong"].includes(type));return element(type)}
   },
-  globalThis:{fepCheckinBank:bank},
+  globalThis:{fepCheckinBank:{drawSix:locale=>bank.questions[locale].slice(0,6)}},
   localStorage:{setItem(k,v){settings.set(k,v)}},
   matchMedia(){return {matches:false}},
   console
@@ -85,6 +85,17 @@ for(const lang of langs){
  assert.ok(dom.resultTitle.textContent.length>3&&dom.resultText.textContent.length>20,lang+" result copy");
  assert.ok(!html.includes("quizProductLink")&&!html.includes("fep-home-result-links"),lang+" reflection has no sales actions");
 
+ assert.ok(dom.resultPattern.textContent.length>20&&dom.resultStep.textContent.length>20,lang+" pattern and practical next step");
+ assert.equal(dom.resultAnswers.children.length,6,lang+" every answer represented");
+ assert.equal(dom.resultAnswers.children[1].children[1].textContent,bank.questions[lang][1].choices[1],lang+" corrected back answer");
+ assert.equal(dom.resultDepth.open,false,lang+" details start closed");
+ dom.quizAgain.click();
+ assert.equal(dom.resultAnswers.children.length,0,lang+" restart clears previous responses");
+ const tied=[2,3,0,1,1,3];
+ for(const choice of tied)dom.quizOptions.children[choice].click();
+ assert.equal(dom.resultAnswers.children[0].children[1].textContent,bank.questions[lang][0].choices[2],lang+" exact selected wording");
+ assert.ok(!dom.resultPattern.textContent.includes("{"),lang+" tie has fully localized wording");
+ assert.ok(dom.resultTitle.textContent!==dom.resultAnswers.children[0].children[0].textContent,lang+" reflects rather than scores");
  assert.equal(settings.size,0,lang+" no recorded quiz answers");
  dom.quizAgain.click();
  assert.equal(dom.quizCount.textContent,"1 / 6",lang+" restarts fresh six");
