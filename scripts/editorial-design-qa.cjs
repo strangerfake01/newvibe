@@ -87,6 +87,13 @@ async function screenshots(page,base,tag,paths){
     const key=engine+' '+prefix+route+' '+width;
     check(v.lang===lang&&v.n===1,key+' language/H1');
     check(v.cart&&v.menu&&v.header<134,key+' header');
+    if(width<=480){
+     const compact=await p.locator('.site-header').evaluate(el=>{
+      const b=el.querySelector('.brand').getBoundingClientRect(), a=el.querySelector('.header-actions').getBoundingClientRect(), h=el.getBoundingClientRect();
+      return h.height<=56&&Math.abs((b.top+b.bottom)-(a.top+a.bottom))<2&&b.right<=a.left&&a.right<=innerWidth;
+     });
+     check(compact,key+' compact one-row wordmark and controls');
+    }
     check(v.overflow<2&&v.outside.length===0,key+' overflow '+JSON.stringify(v));
    }
    if(engine==='chromium'&&process.env.QA_AXE_PATH){
@@ -103,6 +110,11 @@ async function screenshots(page,base,tag,paths){
   const menu=p.locator('.menu-toggle');
   await menu.focus();await p.keyboard.press('Enter');
   check(await p.locator('#siteMenu').isVisible(),lang+' keyboard menu');
+  const closedTop=await p.locator('#siteMenu .eyebrow').evaluate(el=>el.getBoundingClientRect().top);
+  await p.locator('#siteMenu summary').click();
+  const expandedTop=await p.locator('#siteMenu .eyebrow').evaluate(el=>el.getBoundingClientRect().top);
+  check(closedTop>=60&&closedTop<=100&&Math.abs(expandedTop-closedTop)<1,lang+' mobile menu starts near the top and stays put');
+
   await p.keyboard.press('Escape');
   check(!(await p.locator('#siteMenu').isVisible()),lang+' menu Escape');
   const focus=await p.evaluate(()=>document.activeElement?.id);

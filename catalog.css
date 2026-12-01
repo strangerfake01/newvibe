@@ -739,6 +739,13 @@ html,body.fep-page{}
   }
   .fep-page .site-menu-inner:has(.fep-category-disclosure[open]) {padding-block-start:64px}
 }
+@media(max-width:767px) {
+  /* No tall blank area on phones; opening the submenu keeps the same start. */
+  .fep-page .site-menu-inner,
+  .fep-page .site-menu-inner:has(.fep-category-disclosure[open]) {
+    padding-block-start:calc(68px + env(safe-area-inset-top,0px));
+  }
+}
 .fep-page :is(.fep-motion-quiz,.fep-motion-collection,.fep-category-scene,.fep-product-title-motif,.fep-portrait-accent) {display:block}
 .fep-page .fep-recognition-inkline {
   display:block;
