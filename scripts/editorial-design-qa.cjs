@@ -51,6 +51,28 @@ async function screenshots(page,base,tag,paths){
    await p.setViewportSize({width:390,height:900});
    await p.goto(origin+prefix+route+(route==='order/'?'?product=helyed-van-koztunk':''),{waitUntil:'domcontentloaded'});
    await p.evaluate(()=>document.fonts.ready.then(()=>true));
+   if(route==='catalog/'&&await p.locator('.fep-catalog-actions').count()){
+    const cover=p.locator('.fep-visual').first();
+    if(await p.locator('.fep-visual--tall').count()){
+     const flush=await cover.evaluate(el=>{
+      const img=el.querySelector('img'), x=el.getBoundingClientRect(), y=img.getBoundingClientRect();
+      return getComputedStyle(el).paddingTop==='0px'&&getComputedStyle(img).objectFit==='cover'&&Math.abs(x.width-y.width)<1&&Math.abs(x.height-y.height)<1;
+     });
+     check(flush,lang+' photo fills the allotted frame');
+    }
+    check(await p.locator('.fep-concept-card-note').count()===0,lang+' cover notices stay off cards');
+    for(const width of [320,1440]){
+     await p.setViewportSize({width,height:900});
+     const rows=await p.locator('.fep-catalog-actions').evaluateAll(nodes=>nodes.map(el=>{
+      const [a,b]=[...el.children].map(c=>c.getBoundingClientRect());
+      const side=el.clientWidth>=260;
+      return Math.abs(a.width-b.width)<1&&
+       (side?Math.abs(a.top-b.top)<1&&Math.abs(b.left-a.right-25)<1:Math.abs(a.left-b.left)<1&&b.top>a.bottom)&&
+       getComputedStyle(el.firstElementChild).borderRadius==='10px';
+     }));
+     check(rows.length===10&&rows.every(Boolean),lang+' equal catalogue actions and responsive divider @ '+width);
+    }
+   }
    if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();
    if(route==='order/')await p.locator('#order-cart form').waitFor();
    for(const width of widths){
