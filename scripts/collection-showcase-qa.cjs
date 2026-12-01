@@ -1,8 +1,8 @@
-/* Validate the uncropped full-bleed composition and its single responsive request. */
+/* Validate the uncropped full-bleed composition, localised covers and restored interactive cards. */
 const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs/promises');
 const pw=require('playwright'),root=path.join(__dirname,'..');
 const engine=process.env.QA_ENGINE||'chromium',browser=engine==='edge'?pw.chromium:pw[engine];
-const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.webp':'image/webp','.woff2':'font/woff2'};
+const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{try{
  const u=new URL(req.url,'http://127.0.0.1');let p=path.resolve(root,'.'+u.pathname);
  if(!p.startsWith(path.resolve(root)+'/')&&p!==path.resolve(root))throw Error();
@@ -19,21 +19,32 @@ const widths=[320,390,650,651,768,1440,1920,3840];
   for(const width of widths){
    const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
    const urls=[];
-   p.on('request',req=>{if(req.url().includes('fep-showcase-'))urls.push(req.url())});
+   p.on('request',req=>{if(/fep-tabletop-(?:520|900)\.webp|fep-collection-concept\.webp/.test(req.url()))urls.push(req.url())});
    await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
    await p.goto('http://127.0.0.1:'+server.address().port+(lang==='en'?'/':'/'+lang+'/'));
+   await p.locator('.fep-showcase-art img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
    const state=await p.locator('.fep-showcase-art').evaluate(el=>{
-    const img=el.querySelector('img'),rect=el.getBoundingClientRect(),wave=el.querySelector('svg').getBoundingClientRect(),h=el.closest('main').querySelector('h1');
-    return {image:img.currentSrc,ratio:img.naturalWidth/img.naturalHeight,alt:img.alt,caption:el.parentNode.querySelector('figcaption').textContent,w:rect.width,x:rect.left,overflow:document.documentElement.scrollWidth-innerWidth,h:!!h?.offsetWidth,wave:wave.width};
+    const img=el.querySelector('.fep-tabletop-scene'),rect=el.getBoundingClientRect(),wave=el.querySelector('svg').getBoundingClientRect(),h=el.closest('main').querySelector('h1');
+    return {image:img.currentSrc,ratio:img.naturalWidth/img.naturalHeight,alt:img.alt,caption:el.parentNode.querySelector('figcaption').textContent,w:rect.width,x:rect.left,overflow:document.documentElement.scrollWidth-innerWidth,h:!!h?.offsetWidth,wave:wave.width,covers:[...el.querySelectorAll('.fep-cover img')].map(img=>[img.alt,img.naturalWidth]),mainHeight:img.offsetHeight,mainWidth:img.offsetWidth,
+      cards:[...document.querySelectorAll('.fep-restored-notecard')].map(c=>getComputedStyle(c).backgroundColor),
+      quizCta:!!document.querySelector('.fep-home-actions a[href="#quiz"]'),quiz:!!document.querySelector('#startQuiz')};
    });
    const id=lang+' '+width;
-   assert.ok(state.image.endsWith('fep-showcase-'+(width<=650?'mobile':'wide')+'.webp'),id+' art direction');
+   assert.ok(/fep-tabletop-(?:520|900)\.webp$|fep-collection-concept\.webp$/.test(state.image),id+' approved photo');
+   assert.ok(Math.abs(state.mainWidth/state.mainHeight-4/3)<0.02,id+' uncropped original photo');
+   assert.equal(state.covers.length,5,id+' five additional covers');
+   assert.ok(state.covers.every(([alt,loaded])=>alt&&loaded>0),id+' cover assets and localised alternatives');
+   assert.deepEqual(state.cards,['rgb(247, 194, 179)','rgb(197, 213, 224)','rgb(246, 216, 121)'],id+' original card palettes');
+   assert.ok(!state.quizCta&&state.quiz,id+' keep quiz, remove hero shortcut');
    assert.equal(urls.length,1,id+' duplicate hero file request');
    assert.ok(Math.abs(state.w-width)<1&&Math.abs(state.wave-width)<1&&Math.abs(state.x)<1,id+' full bleed');
-   assert.ok(state.overflow<2&&state.alt&&state.caption&&state.h&&state.ratio>0,id+' geometry and description');
+   assert.ok(state.overflow<2&&state.alt&&state.caption&&state.h&&state.ratio>0,id+' geometry and description '+JSON.stringify(state));
+   const first=p.locator('.fep-restored-notecard').first();
+   await first.evaluate(c=>c.click());
+   assert.equal(await first.getAttribute('aria-pressed'),'true',id+' original card flip');
    await p.close();
   }
  }
- console.log(engine+': 32 full-bleed and responsive-asset checks passed.');
+ console.log(engine+': 32 localized hero, responsive assets and flip-card checks passed.');
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>server.close());

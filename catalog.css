@@ -671,7 +671,11 @@ html,body.fep-page{}
 .fep-home-books-grid p {margin:0;color:var(--muted)}
 .fep-page :is(.fep-motion-quiz,.fep-motion-collection,.fep-recognition-inkline,.fep-category-scene,.fep-product-title-motif,.fep-portrait-accent,.fep-how-made-mark,.fep-note-doodle) {display:none}
 .fep-page .fep-restored-recognition .card-grid {gap:var(--space-5);margin-top:var(--space-5)}
-.fep-page .fep-restored-recognition .fep-restored-notecard {border:0;border-top:1px solid var(--line);min-height:0;margin:0;padding:var(--space-5) 0;background:transparent;box-shadow:none;animation:none;transform:none;filter:none;color:var(--ink);display:grid;align-items:start}
+.fep-page .fep-restored-recognition .fep-restored-notecard {border:1px solid var(--line);min-height:0;margin:0;padding:clamp(16px,2.4vw,25px);background:var(--canvas);box-shadow:none;animation:none;transform:none;filter:none;color:var(--ink);display:grid;align-items:start}
+.fep-page .fep-restored-recognition .fep-restored-notecard.coral {background:#f7c2b3}
+.fep-page .fep-restored-recognition .fep-restored-notecard.blue {background:#c5d5e0}
+.fep-page .fep-restored-recognition .fep-restored-notecard.yellow {background:#f6d879}
+.fep-page .fep-restored-recognition .fep-sentence-source {color:#36463f}
 .fep-page .fep-restored-notecard :is(.card-front,.card-back) {grid-area:1/1;position:static;padding:0;transform:none;transition:none;width:100%;height:auto}
 .fep-page .fep-restored-notecard .card-back {justify-content:flex-start}
 .fep-page .fep-restored-notecard .fep-note-text {font:500 20px/1.4 var(--heading)}
