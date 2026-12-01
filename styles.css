@@ -287,6 +287,7 @@ body {
 }
 .brand {display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:var(--space-3);min-width:0;align-items:center;text-decoration:none;color:var(--forest)}
 .brand-mark {grid-area:1/1/span 2;display:flex;color:var(--green)}
+.brand-mark img {display:block;width:100%;height:auto;max-height:34px;object-fit:contain}
 .brand-mark svg {width:100%;height:auto;overflow:visible}
 .brand-mark path {fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .brand-mark circle {fill:currentColor}
@@ -304,10 +305,10 @@ body {
 @media(max-width:480px) {
   /* Keep the wordmark, languages, cart and menu on one mobile line. */
   .site-header {gap:4px;padding-block:4px;padding-inline:clamp(8px,2.5vw,16px)}
-  .brand {grid-template-columns:clamp(14px,4.6vw,22px) max-content;column-gap:3px;min-height:44px}
-  .brand-mark {grid-area:1/1}
+  .brand {grid-template-columns:clamp(14px,4.6vw,22px) max-content;column-gap:3px;min-height:44px;align-content:center}
+  .brand-mark {grid-area:1/1/span 2}
   .brand>span:not(.brand-mark) {font-size:clamp(12px,3.72vw,18px);letter-spacing:-.02em;white-space:nowrap}
-  .brand small {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .brand small {font-size:clamp(8px,2.1vw,10px);line-height:1.13;margin-top:1px;white-space:nowrap}
   .header-actions {gap:2px}
   .lang {min-width:clamp(26px,7.4vw,36px);font-size:clamp(11px,3vw,12px)}
   .menu-toggle,.fep-cart-link {padding-inline:4px;gap:3px}

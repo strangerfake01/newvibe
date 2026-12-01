@@ -70,7 +70,7 @@ async function screenshots(page,base,tag,paths){
        (side?Math.abs(a.top-b.top)<1&&Math.abs(b.left-a.right-25)<1:Math.abs(a.left-b.left)<1&&b.top>a.bottom)&&
        getComputedStyle(el.firstElementChild).borderRadius==='10px';
      }));
-     check(rows.length===10&&rows.every(Boolean),lang+' equal catalogue actions and responsive divider @ '+width);
+     check(rows.length===product.length&&rows.every(Boolean),lang+' equal catalogue actions and responsive divider @ '+width);
     }
    }
    if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();
@@ -95,7 +95,7 @@ async function screenshots(page,base,tag,paths){
      const compact=await p.locator('.site-header').evaluate(el=>{
       const wordmark=el.querySelector('.brand>span:not(.brand-mark)');
       const b=el.querySelector('.brand').getBoundingClientRect(), a=el.querySelector('.header-actions').getBoundingClientRect(), h=el.getBoundingClientRect();
-      return h.height<=56&&Math.abs((b.top+b.bottom)-(a.top+a.bottom))<2&&b.right<=a.left&&wordmark.getBoundingClientRect().right<=a.left&&a.right<=innerWidth;
+      return h.height<=56&&Math.abs((b.top+b.bottom)-(a.top+a.bottom))<2&&b.right<=a.left&&wordmark.getBoundingClientRect().right<=a.left&&el.querySelector('.brand small').getBoundingClientRect().right<=a.left&&a.right<=innerWidth;
      });
      check(compact,key+' compact one-row wordmark and controls');
     }
