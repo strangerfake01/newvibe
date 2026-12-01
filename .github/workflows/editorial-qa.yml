@@ -1,0 +1,50 @@
+name: Editorial design release checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit, edge]
+    runs-on: ubuntu-latest
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
+      QA_OUTPUT: artifacts/design
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-audit playwright@1.60.0 axe-core@4.11.1
+      - name: Install browser
+        run: |
+          case "$QA_ENGINE" in
+            edge) npx playwright install --with-deps msedge ;;
+            *) npx playwright install --with-deps "$QA_ENGINE" ;;
+          esac
+      - name: Verify unchanged search and order contracts
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach /tmp/fep-base "$BASE_SHA"
+          python3 scripts/editorial-integrity-qa.py /tmp/fep-base
+      - name: Run viewport, accessibility and interaction checks
+        env:
+          QA_BASELINE_DIR: /tmp/fep-base
+          QA_AXE_PATH: ${{ github.workspace }}/node_modules/axe-core/axe.min.js
+        run: node scripts/editorial-design-qa.cjs
+      - name: Verify checkout separately without submitting
+        if: matrix.engine != 'edge'
+        env:
+          FEP_ENGINES: ${{ matrix.engine }}
+        run: node scripts/checkout-editorial-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-${{ matrix.engine }}
+          path: artifacts/design/
