@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "canonicalDomain": "foreverypath.com",
+  "website": "https://www.foreverypath.com/",
+  "brand": "For Every Path",
+  "workshopImprint": "Diófa Műhely Kóka",
+  "creator": {
+    "name": "Sajbán-Frőhner Alexandra",
+    "roles": [
+      "creator",
+      "editor"
+    ]
+  },
+  "siteLanguages": [
+    "en",
+    "hu",
+    "de",
+    "fr"
+  ],
+  "publicationLanguage": "hu",
+  "physicalShipping": {
+    "standardQuotedCountry": "HU",
+    "otherDestinations": "Confirm individually"
+  },
+  "digitalDelivery": {
+    "channel": "email",
+    "after": "order confirmation",
+    "automaticPublicDownload": false
+  },
+  "currency": "HUF",
+  "localized": {
+    "en": {
+      "home": "https://www.foreverypath.com/",
+      "catalogue": "https://www.foreverypath.com/catalog/",
+      "about": "https://www.foreverypath.com/about/",
+      "description": "For Every Path is a publishing project by Sajbán-Frőhner Alexandra, developed under the Diófa Műhely Kóka imprint. It creates Hungarian conversation cards, journals, planners, stories and printable colouring cards for families, adults and teachers.",
+      "answers": [
+        {
+          "question": "What language are the publications in?",
+          "answer": "The website is available in English, Hungarian, German and French. The publications themselves are in Hungarian, including the printable PDFs."
+        },
+        {
+          "question": "How do I receive a printable PDF?",
+          "answer": "Send a request through the order form. After confirmation the PDF is sent by email, without shipping charges. There is no instant download from this website."
+        },
+        {
+          "question": "Where are printed editions delivered?",
+          "answer": "The order form lists shipping options for Hungary. Delivery to other countries is arranged individually. Printable PDFs are sent by email."
+        }
+      ]
+    },
+    "hu": {
+      "home": "https://www.foreverypath.com/hu/",
+      "catalogue": "https://www.foreverypath.com/hu/catalog/",
+      "about": "https://www.foreverypath.com/hu/about/",
+      "description": "A For Every Path Sajbán-Frőhner Alexandra kiadványprojektje, a Diófa Műhely Kóka megnevezés alatt. Magyar nyelvű beszélgetőkártyákat, naplókat, tervezőket, meséket és nyomtatható színezőkártyákat készít családoknak, felnőtteknek és pedagógusoknak.",
+      "answers": [
+        {
+          "question": "Milyen nyelvűek a kiadványok?",
+          "answer": "A weboldal angolul, magyarul, németül és franciául olvasható. A kiadványok, köztük a nyomtatható PDF-ek, magyar nyelvűek."
+        },
+        {
+          "question": "Hogyan kapom meg a nyomtatható PDF-et?",
+          "answer": "A rendelési űrlapon küldhetsz igényt. A PDF visszaigazolás után, e-mailben érkezik, szállítási díj nélkül. Az oldalon nincs azonnali letöltés."
+        },
+        {
+          "question": "Hová szállítják a nyomtatott kiadványokat?",
+          "answer": "A rendelési űrlap magyarországi szállítási lehetőségeket mutat. Más országba a szállítást egyedileg egyeztetjük. A nyomtatható PDF-ek e-mailben érkeznek."
+        }
+      ]
+    },
+    "de": {
+      "home": "https://www.foreverypath.com/de/",
+      "catalogue": "https://www.foreverypath.com/de/catalog/",
+      "about": "https://www.foreverypath.com/de/about/",
+      "description": "For Every Path ist das Publikationsprojekt von Sajbán-Frőhner Alexandra unter dem Werkstattnamen Diófa Műhely Kóka. Es entstehen ungarischsprachige Gesprächskarten, Tagebücher, Planer, Geschichten und druckbare Ausmalkarten für Familien, Erwachsene und Lehrkräfte.",
+      "answers": [
+        {
+          "question": "In welcher Sprache sind die Publikationen?",
+          "answer": "Die Website ist auf Englisch, Ungarisch, Deutsch und Französisch verfügbar. Die Publikationen und die druckbaren PDFs sind auf Ungarisch."
+        },
+        {
+          "question": "Wie erhalte ich eine druckbare PDF-Datei?",
+          "answer": "Stelle eine Anfrage über das Bestellformular. Nach Bestätigung kommt die PDF-Datei per E-Mail, ohne Versandkosten. Die Website bietet keinen Sofortdownload."
+        },
+        {
+          "question": "Wohin werden gedruckte Publikationen geliefert?",
+          "answer": "Das Bestellformular zeigt die Versandoptionen für Ungarn. Lieferungen in andere Länder klären wir individuell. Druckbare PDFs kommen per E-Mail."
+        }
+      ]
+    },
+    "fr": {
+      "home": "https://www.foreverypath.com/fr/",
+      "catalogue": "https://www.foreverypath.com/fr/catalog/",
+      "about": "https://www.foreverypath.com/fr/about/",
+      "description": "For Every Path est le projet éditorial de Sajbán-Frőhner Alexandra, sous le nom d’atelier Diófa Műhely Kóka. Il propose en hongrois des cartes de conversation, des carnets, des agendas, des histoires et des cartes à colorier à imprimer, pour les familles, les adultes et le personnel enseignant.",
+      "answers": [
+        {
+          "question": "Dans quelle langue sont les publications ?",
+          "answer": "Le site est disponible en anglais, hongrois, allemand et français. Les publications, dont les PDF imprimables, sont en hongrois."
+        },
+        {
+          "question": "Comment recevoir un PDF imprimable ?",
+          "answer": "Envoyez une demande via le formulaire de commande. Après confirmation, le PDF arrive par e-mail, sans frais de livraison. Le site ne propose pas de téléchargement immédiat."
+        },
+        {
+          "question": "Où les éditions imprimées sont-elles livrées ?",
+          "answer": "Le formulaire indique les options de livraison en Hongrie. Pour les autres pays, la livraison est convenue au cas par cas. Les PDF sont envoyés par e-mail."
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "helyed-van-koztunk",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": 5999,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/helyed-van-koztunk-03.jpg",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/helyed-van-koztunk.html",
+          "name": "Helyed van köztünk",
+          "description": "Conversation cards about bullying and exclusion"
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/helyed-van-koztunk.html",
+          "name": "Helyed van köztünk",
+          "description": "Cartes de dialogue sur le harcèlement et l’exclusion"
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/helyed-van-koztunk.html",
+          "name": "Helyed van köztünk",
+          "description": "Beszélgetésindító kártyák bántalmazásról és kiközösítésről"
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/helyed-van-koztunk.html",
+          "name": "Helyed van köztünk",
+          "description": "Gesprächskarten zu Mobbing und Ausgrenzung"
+        }
+      }
+    },
+    {
+      "id": "egy-kis-ter",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-workbook-concept.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/egy-kis-ter.html",
+          "name": "Egy kis tér",
+          "description": "Reflective workbook for adults"
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/egy-kis-ter.html",
+          "name": "Egy kis tér",
+          "description": "Cahier de réflexion pour adultes"
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/egy-kis-ter.html",
+          "name": "Egy kis tér",
+          "description": "Önreflexiós munkafüzet felnőtteknek"
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/egy-kis-ter.html",
+          "name": "Egy kis tér",
+          "description": "Reflexionsheft für Erwachsene"
+        }
+      }
+    },
+    {
+      "id": "lepesrol-lepesre-2027",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-adhd-concept.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/lepesrol-lepesre-2027.html",
+          "name": "Lépésről lépésre · 2027",
+          "description": "ADHD planner for adults · 2027"
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/lepesrol-lepesre-2027.html",
+          "name": "Lépésről lépésre · 2027",
+          "description": "Agenda TDAH pour adultes · 2027"
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/lepesrol-lepesre-2027.html",
+          "name": "Lépésről lépésre · 2027",
+          "description": "ADHD-tervező felnőtteknek · 2027"
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/lepesrol-lepesre-2027.html",
+          "name": "Lépésről lépésre · 2027",
+          "description": "ADHS-Planer für Erwachsene · 2027"
+        }
+      }
+    },
+    {
+      "id": "tanari-hataridonaplo-2027-szines",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        },
+        {
+          "id": "print",
+          "price": 11990,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-teacher-warm-concept.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/tanari-hataridonaplo-2027-szines.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Teacher planner 2027 · illustrated cover"
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/tanari-hataridonaplo-2027-szines.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Agenda enseignant 2027 · couverture illustrée"
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/tanari-hataridonaplo-2027-szines.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Tanári határidőnapló 2027 · színes borító"
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/tanari-hataridonaplo-2027-szines.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Lehrerplaner 2027 · illustriertes Cover"
+        }
+      }
+    },
+    {
+      "id": "tanari-hataridonaplo-2027-letisztult",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        },
+        {
+          "id": "print",
+          "price": 11990,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-teacher-classic-concept.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/tanari-hataridonaplo-2027-letisztult.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Teacher planner 2027 · minimal cover"
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/tanari-hataridonaplo-2027-letisztult.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Agenda enseignant 2027 · couverture épurée"
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/tanari-hataridonaplo-2027-letisztult.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Tanári határidőnapló 2027 · letisztult borító"
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/tanari-hataridonaplo-2027-letisztult.html",
+          "name": "Határidőnapló tanároknak · 2027",
+          "description": "Lehrerplaner 2027 · reduziertes Cover"
+        }
+      }
+    },
+    {
+      "id": "veled-a-mindennapokban",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-veled-a-mindennapokban-concept.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/veled-a-mindennapokban.html",
+          "name": "Veled a mindennapokban",
+          "description": "Veled a mindennapokban: 30-day Hungarian Catholic prayer journal, A5, 84 pages. Questions, Scripture references and room to write."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/veled-a-mindennapokban.html",
+          "name": "Veled a mindennapokban",
+          "description": "Veled a mindennapokban : journal de prière catholique en hongrois, 30 jours, 84 pages au format A5, avec questions et références bibliques."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/veled-a-mindennapokban.html",
+          "name": "Veled a mindennapokban",
+          "description": "Veled a mindennapokban: 30 napos katolikus imanapló, 84 oldal, A5. Szentírási hivatkozások, kérdések és íróoldalak."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/veled-a-mindennapokban.html",
+          "name": "Veled a mindennapokban",
+          "description": "Veled a mindennapokban: katholisches Gebetstagebuch für 30 Tage, 84 Seiten, A5, auf Ungarisch. Bibelstellen und Platz für eigene Fragen."
+        }
+      }
+    },
+    {
+      "id": "mesek-a-vilag-korul",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-mesek-vilag-korul-concept.svg",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/mesek-a-vilag-korul.html",
+          "name": "Mesék a világ körül",
+          "description": "An A4 Hungarian reading collection of folk tales, legends and literary stories associated with 42 countries. It includes winter and Christmas traditions alongside other kinds of tales."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/mesek-a-vilag-korul.html",
+          "name": "Mesék a világ körül",
+          "description": "Recueil hongrois de 42 contes, légendes et récits littéraires liés à 42 pays, au format A4. Les traditions hivernales côtoient d'autres univers."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/mesek-a-vilag-korul.html",
+          "name": "Mesék a világ körül",
+          "description": "Negyvenkét ország egy-egy története magyarul: népmesék, mondák és irodalmi mesék. Karácsonyi és téli történetek mellett más hagyományok is helyet kapnak."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/mesek-a-vilag-korul.html",
+          "name": "Mesék a világ körül",
+          "description": "Ungarisches Vorlesebuch im A4-Format: je eine Volksgeschichte, Sage oder literarische Erzählung aus 42 Ländern. Winter- und Weihnachtsthemen stehen neben anderen Traditionen."
+        }
+      }
+    },
+    {
+      "id": "mesek-a-vilag-korul-szinezo",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-mesek-vilag-korul-szinezo-concept.svg",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/mesek-a-vilag-korul-szinezo.html",
+          "name": "Mesék a világ körül – 42 színező",
+          "description": "Forty-two A4 black-and-white coloring pages associated with the 42 tales from the Hungarian reading collection Mesék a világ körül."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/mesek-a-vilag-korul-szinezo.html",
+          "name": "Mesék a világ körül – 42 színező",
+          "description": "42 pages A4 à colorier, en noir et blanc, liées aux 42 récits du recueil hongrois Mesék a világ körül."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/mesek-a-vilag-korul-szinezo.html",
+          "name": "Mesék a világ körül – 42 színező",
+          "description": "Negyvenkét fekete-fehér, A4-es színezőoldal a Mesék a világ körül olvasókönyv 42 történetéhez."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/mesek-a-vilag-korul-szinezo.html",
+          "name": "Mesék a világ körül – 42 színező",
+          "description": "42 schwarz-weiße Ausmalseiten im A4-Format zu den 42 Geschichten aus der ungarischen Sammlung Mesék a világ körül."
+        }
+      }
+    },
+    {
+      "id": "na-most-mit-csinaljak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fep-na-most-mit-csinaljak-concept.svg",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/na-most-mit-csinaljak.html",
+          "name": "Na, most mit csináljak?",
+          "description": "A Hungarian A4 story-and-activity book for children aged 8–11. Thirty-two everyday group situations lead into conversations, drawing, writing and making things together."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/na-most-mit-csinaljak.html",
+          "name": "Na, most mit csináljak?",
+          "description": "Livre hongrois au format A4 pour les 8–11 ans : 32 histoires de petits problèmes du quotidien, suivies de questions et d'activités créatives."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/na-most-mit-csinaljak.html",
+          "name": "Na, most mit csináljak?",
+          "description": "Harminckét történet hétköznapi gubancokról. A Diófa Műhely Kóka gyerekei együtt építenek, nevetnek, hibáznak, megoldást keresnek – aztán te is folytathatod a mesét."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/na-most-mit-csinaljak.html",
+          "name": "Na, most mit csináljak?",
+          "description": "Ungarisches A4-Buch für 8- bis 11-Jährige: 32 Geschichten über alltägliche Missverständnisse, Freundschaft und Zusammenarbeit, jeweils mit Gesprächs- und Kreativaufgaben."
+        }
+      }
+    },
+    {
+      "id": "karacsonyi-tortenetek",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "print",
+          "price": null,
+          "delivery": "physical"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/karacsonyi-borito.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/karacsonyi-tortenetek.html",
+          "name": "Karácsonyi történetek – Christmas Stories with Colouring Pages",
+          "description": "A Hungarian A4 Christmas anthology with seven classic stories and legends and seven colouring pages, compiled and edited by Sajbán-Frőhner Alexandra. For older children, teenagers and adults."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/karacsonyi-tortenetek.html",
+          "name": "Karácsonyi történetek – Histoires de Noël à lire et à colorier",
+          "description": "Anthologie de Noël en hongrois au format A4, 64 pages, sept récits et légendes classiques et sept coloriages, réunis et édités par Sajbán-Frőhner Alexandra."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/karacsonyi-tortenetek.html",
+          "name": "Karácsonyi történetek – Színezhető oldalakkal",
+          "description": "Hét klasszikus karácsonyi történet és népmonda, hét színezhető oldallal, 64 oldalas magyar A4-es kötetben. Összeállította és szerkesztette Sajbán-Frőhner Alexandra."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/karacsonyi-tortenetek.html",
+          "name": "Karácsonyi történetek – Weihnachtsgeschichten mit Ausmalbildern",
+          "description": "Ungarische Weihnachtsanthologie im A4-Format mit 64 Seiten, sieben klassischen Geschichten und Sagen sowie sieben Ausmalbildern, zusammengestellt und redigiert von Sajbán-Frőhner Alexandra."
+        }
+      }
+    },
+    {
+      "id": "hercegnos-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/hercegnos-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/hercegnos-karacsonyi-szinezokartyak.html",
+          "name": "Princess Christmas colouring cards",
+          "description": "Princesses, a Christmas tree and fairy-tale animals fill these festive cards. Print a sheet when you want a quiet moment together, then cut out and colour the cards."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/hercegnos-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier : les princesses",
+          "description": "Princesses, sapin et animaux de contes peuplent ces cartes de fête. Imprimez une feuille, découpez les cartes et choisissez ensemble celles à colorier."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/hercegnos-karacsonyi-szinezokartyak.html",
+          "name": "Hercegnős karácsonyi színezőkártyák",
+          "description": "Hercegnők, karácsonyfa és mesebeli állatok népesítik be az ünnepi lapokat. Nyomtassatok ki egy oldalt, vágjátok szét a kártyákat, és színezzétek ki a kedvenceiteket."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/hercegnos-karacsonyi-szinezokartyak.html",
+          "name": "Weihnachtliche Ausmalkarten mit Prinzessinnen",
+          "description": "Prinzessinnen, ein Weihnachtsbaum und märchenhafte Tiere sorgen für Weihnachtsstimmung. Einfach einen Bogen ausdrucken, die Karten ausschneiden und gemeinsam ausmalen."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    },
+    {
+      "id": "reformatus-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/reformatus-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/reformatus-karacsonyi-szinezokartyak.html",
+          "name": "Reformed Christmas colouring cards",
+          "description": "An open Bible, an Advent gathering and a family around the Christmas tree are among the images inspired by Reformed Christmas traditions. Colour the cards together and talk about the scenes."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/reformatus-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier : tradition réformée",
+          "description": "Une Bible ouverte, un temps de l’Avent partagé et une famille autour du sapin : ces scènes s’inspirent des traditions de Noël réformées et invitent à en parler en coloriant."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/reformatus-karacsonyi-szinezokartyak.html",
+          "name": "Református karácsonyi színezőkártyák",
+          "description": "A nyitott Biblia, az adventi együttlét és a karácsonyfa köré gyűlő család képei a református ünnepi hagyományokból merítenek. Színezés közben arról is beszélgethettek, melyik jelenet mit idéz fel bennetek."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/reformatus-karacsonyi-szinezokartyak.html",
+          "name": "Reformierte Weihnachts-Ausmalkarten",
+          "description": "Eine aufgeschlagene Bibel, gemeinsamer Advent und eine Familie am Weihnachtsbaum: Die Motive greifen reformierte Weihnachtstraditionen auf und laden beim Ausmalen zum Gespräch ein."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    },
+    {
+      "id": "evangelikus-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/evangelikus-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/evangelikus-karacsonyi-szinezokartyak.html",
+          "name": "Lutheran Christmas colouring cards",
+          "description": "From the nativity scene to families gathering at church, these cards are inspired by Lutheran Christmas traditions. Pick a scene to colour while you share your own Christmas stories."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/evangelikus-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier : tradition luthérienne",
+          "description": "Crèches, rencontres hivernales et familles réunies à l’église évoquent les traditions luthériennes de Noël. Choisissez une scène à colorier et racontez vos propres souvenirs de fête."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/evangelikus-karacsonyi-szinezokartyak.html",
+          "name": "Evangélikus karácsonyi színezőkártyák",
+          "description": "Betlehemes és templomi jelenetek, téli ünnepi találkozások: a kártyák az evangélikus karácsonyi hagyományokból merítenek. Válasszatok ki egy rajzot, és meséljetek közben a saját ünnepi emlékeitekről."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/evangelikus-karacsonyi-szinezokartyak.html",
+          "name": "Evangelisch-lutherische Weihnachts-Ausmalkarten",
+          "description": "Krippenszenen, Begegnungen im Winter und Familien in der Kirche greifen lutherische Weihnachtstraditionen auf. Beim Ausmalen könnt ihr euch eure eigenen Weihnachtsgeschichten erzählen."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    },
+    {
+      "id": "baratos-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/baratos-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/baratos-karacsonyi-szinezokartyak.html",
+          "name": "Christmas colouring cards with friends",
+          "description": "Friends building a snowman, making paper decorations and trimming the Christmas tree. Pick a card to colour together or give one to a friend."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/baratos-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier entre amis",
+          "description": "Des amis font un bonhomme de neige, bricolent et décorent le sapin. Choisissez une carte à colorier ensemble ou à offrir à un ami."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/baratos-karacsonyi-szinezokartyak.html",
+          "name": "Barátos karácsonyi színezőkártyák",
+          "description": "Hóemberépítés, közös barkácsolás és karácsonyfadíszítés a barátokkal. Válasszatok egy kártyát közös színezéshez, vagy adjatok egyet ajándékba."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/baratos-karacsonyi-szinezokartyak.html",
+          "name": "Weihnachts-Ausmalkarten mit Freunden",
+          "description": "Mit Freunden einen Schneemann bauen, basteln oder den Weihnachtsbaum schmücken: Such dir eine Karte zum gemeinsamen Ausmalen aus oder verschenke sie."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    },
+    {
+      "id": "csalados-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/csalados-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/csalados-karacsonyi-szinezokartyak.html",
+          "name": "Family Christmas colouring cards",
+          "description": "Baking together, choosing a tree, hanging a wreath and sitting down for Christmas dinner. The cards turn familiar family moments into quiet time with crayons."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/csalados-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier en famille",
+          "description": "Pâtisser ensemble, choisir le sapin, accrocher une couronne et se retrouver à table : des moments de Noël en famille à retrouver en coloriant."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/csalados-karacsonyi-szinezokartyak.html",
+          "name": "Családos karácsonyi színezőkártyák",
+          "description": "Közös sütés, fenyőfaválasztás, koszorú az ajtón és ünnepi vacsora. A kártyák ismerős családi pillanatokat idéznek meg a színezéshez."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/csalados-karacsonyi-szinezokartyak.html",
+          "name": "Weihnachts-Ausmalkarten für die Familie",
+          "description": "Zusammen backen, einen Baum aussuchen, den Kranz aufhängen und am Festtagstisch Platz nehmen: Die Karten zeigen vertraute Familienmomente zum Ausmalen."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    },
+    {
+      "id": "unnepi-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/unnepi-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/unnepi-karacsonyi-szinezokartyak.html",
+          "name": "Festive Christmas colouring cards",
+          "description": "A decorated tree, skates, candy canes and bells: classic Christmas and winter motifs, ready for your own colours."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/unnepi-karacsonyi-szinezokartyak.html",
+          "name": "Cartes à colorier : les motifs de Noël",
+          "description": "Sapin décoré, patins à glace, sucres d’orge et cloches : des motifs de Noël et d’hiver à mettre à vos couleurs."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/unnepi-karacsonyi-szinezokartyak.html",
+          "name": "Ünnepi karácsonyi színezőkártyák",
+          "description": "Feldíszített fenyő, korcsolya, cukorpálca és csengők: klasszikus karácsonyi és téli motívumok, amelyeket a saját színeiddel tölthetsz meg."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/unnepi-karacsonyi-szinezokartyak.html",
+          "name": "Festliche Weihnachts-Ausmalkarten",
+          "description": "Geschmückter Baum, Schlittschuhe, Zuckerstangen und Glocken: klassische Weihnachts- und Wintermotive zum Ausmalen."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    },
+    {
+      "id": "altalanos-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/altalanos-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/altalanos-karacsonyi-szinezokartyak.html",
+          "name": "Classic Christmas colouring cards",
+          "description": "Christmas trees, snowy characters and presents to colour and give away."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/altalanos-karacsonyi-szinezokartyak.html",
+          "name": "Cartes à colorier de Noël classiques",
+          "description": "Des sapins, des personnages d’hiver et des cadeaux à colorier et à offrir."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/altalanos-karacsonyi-szinezokartyak.html",
+          "name": "Általános karácsonyi színezőkártyák",
+          "description": "Karácsonyfák, téli figurák és ajándékok színezéshez vagy ajándékozáshoz."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/altalanos-karacsonyi-szinezokartyak.html",
+          "name": "Klassische Weihnachts-Ausmalkarten",
+          "description": "Weihnachtsbäume, Winterfiguren und Geschenke zum Ausmalen und Verschenken."
+        }
+      },
+      "cardCount": 120,
+      "printableSheets": 30
+    },
+    {
+      "id": "fius-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/fius-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/fius-karacsonyi-szinezokartyak.html",
+          "name": "Christmas colouring cards for boys",
+          "description": "Playful winter scenes and Christmas adventures to colour."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/fius-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier pour garçons",
+          "description": "Des scènes hivernales et des aventures de Noël à colorier."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/fius-karacsonyi-szinezokartyak.html",
+          "name": "Fiús karácsonyi színezőkártyák",
+          "description": "Játékos téli jelenetek és karácsonyi kalandok, színezésre készen."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/fius-karacsonyi-szinezokartyak.html",
+          "name": "Weihnachts-Ausmalkarten für Jungen",
+          "description": "Verspielte Winterszenen und weihnachtliche Abenteuer zum Ausmalen."
+        }
+      },
+      "cardCount": 120,
+      "printableSheets": 30
+    },
+    {
+      "id": "lanyos-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/lanyos-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/lanyos-karacsonyi-szinezokartyak.html",
+          "name": "Christmas colouring cards for girls",
+          "description": "Christmas preparations, winter moments and illustrated festive scenes."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/lanyos-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier pour filles",
+          "description": "Des préparatifs de Noël, des moments d’hiver et des scènes de fête à colorier."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/lanyos-karacsonyi-szinezokartyak.html",
+          "name": "Lányos karácsonyi színezőkártyák",
+          "description": "Karácsonyi készülődés, téli pillanatok és ünnepi jelenetek."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/lanyos-karacsonyi-szinezokartyak.html",
+          "name": "Weihnachts-Ausmalkarten für Mädchen",
+          "description": "Weihnachtsvorbereitungen, Wintermomente und festliche Szenen zum Ausmalen."
+        }
+      },
+      "cardCount": 120,
+      "printableSheets": 30
+    },
+    {
+      "id": "hosos-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/hosos-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/hosos-karacsonyi-szinezokartyak.html",
+          "name": "Hero Christmas colouring cards",
+          "description": "Little heroes in capes lend a hand and get ready for Christmas."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/hosos-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier avec de petits héros",
+          "description": "De petits héros en cape donnent un coup de main et préparent Noël."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/hosos-karacsonyi-szinezokartyak.html",
+          "name": "Hősös karácsonyi színezőkártyák",
+          "description": "Köpenyes kis hősök segítenek másoknak, és közben karácsonyra készülnek."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/hosos-karacsonyi-szinezokartyak.html",
+          "name": "Weihnachts-Ausmalkarten mit kleinen Helden",
+          "description": "Kleine Helden mit Umhang helfen anderen und machen sich bereit für Weihnachten."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    },
+    {
+      "id": "katolikus-karacsonyi-szinezokartyak",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": 2999,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/katolikus-karacsonyi-szinezokartyak-cover.webp",
+      "localizations": {
+        "en": {
+          "url": "https://www.foreverypath.com/products/katolikus-karacsonyi-szinezokartyak.html",
+          "name": "Catholic Christmas colouring cards",
+          "description": "Nativity scenes and motifs from Catholic Christmas traditions."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/katolikus-karacsonyi-szinezokartyak.html",
+          "name": "Cartes de Noël à colorier : tradition catholique",
+          "description": "Des scènes de la Nativité et des motifs de la tradition catholique de Noël."
+        },
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/katolikus-karacsonyi-szinezokartyak.html",
+          "name": "Katolikus karácsonyi színezőkártyák",
+          "description": "Betlehemes jelenetek és a katolikus karácsonyi hagyományok motívumai."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/katolikus-karacsonyi-szinezokartyak.html",
+          "name": "Katholische Weihnachts-Ausmalkarten",
+          "description": "Krippenszenen und Motive aus katholischen Weihnachtstraditionen."
+        }
+      },
+      "cardCount": 40,
+      "printableSheets": 10
+    }
+  ]
+}

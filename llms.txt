@@ -1,73 +1,128 @@
 # For Every Path
 
-> For Every Path / Diófa Műhely Kóka: conversation cards, reflection workbooks, journals, planners, stories and creative activity books developed under Sajbán-Frőhner Alexandra's editorial direction. Company formation was reported as underway on 2026-11-21; verified legal identifiers will be published when available. No active online checkout is claimed.
+> For Every Path is a publishing project by Sajbán-Frőhner Alexandra, developed under the Diófa Műhely Kóka imprint. It creates Hungarian conversation cards, journals, planners, stories and printable colouring cards for families, adults and teachers.
 
-Canonical website for now: https://www.foreverypath.com/
-Canonical domain: www.foreverypath.com
-Available site languages: EN (default), HU, DE, FR. Original physical publications are in Hungarian.
-Localized brandlines: EN “Room for every journey.”; HU “Minden úton van helyed.”; DE “Raum für deinen Weg.”; FR “À chacun son chemin.”
+Canonical website: https://www.foreverypath.com/
+Machine-readable publication directory: https://www.foreverypath.com/publication-directory.json
+Sitemap: https://www.foreverypath.com/sitemap.xml
 
-## Official pages
-- English homepage: https://www.foreverypath.com/
-- Hungarian: https://www.foreverypath.com/hu/
-- German: https://www.foreverypath.com/de/
-- French: https://www.foreverypath.com/fr/
-- Collection: https://www.foreverypath.com/catalog/
-- About / Editorial & AI Trust: https://www.foreverypath.com/about/
+## Languages and publication facts
 
-The creator reported on 2026-11-21 that the content of all nine editions is final and professionally approved. This is an editorial statement, not proof of physical stock, institutional endorsements or commercial licensing.
+The website is available in English, Hungarian, German and French. The publications themselves are in Hungarian, including the printable PDFs. Send a request through the order form. After confirmation the PDF is sent by email, without shipping charges. There is no instant download from this website. Public prices are in HUF; do not infer stock, institutional endorsements, therapeutic effects or a physical store. The website has a request form, not online payment. Contact: diofamuhelykozosseg@gmail.com.
 
-## Three publication categories
-- Journals & planners: Lépésről lépésre 2027; two Határidőnapló tanároknak 2027 cover variants; Veled a mindennapokban.
-- Reflection & conversation: Helyed van köztünk; Egy kis tér.
-- Stories & activities: Mesék a világ körül; its 42 colouring pages; Na, most mit csináljak?
+## EN
 
-## Twenty-one product editions
+For Every Path is a publishing project by Sajbán-Frőhner Alexandra, developed under the Diófa Műhely Kóka imprint. It creates Hungarian conversation cards, journals, planners, stories and printable colouring cards for families, adults and teachers.
+
+- https://www.foreverypath.com/catalog/
+- https://www.foreverypath.com/about/
+
 - Helyed van köztünk: https://www.foreverypath.com/products/helyed-van-koztunk.html
-  A 36-card illustrated discussion deck on bullying and exclusion with 16-part safety/help leaflet. Real product photos available.
-- Egy kis tér: https://www.foreverypath.com/products/egy-kis-ter.html
-  Hungarian adult (18+) reflection workbook, 24 situations, 3 filled examples and 6 worksheets. Professionally approved content per the publisher's 2026-11-21 update; AI-assisted editing/illustrations declared.
-- Lépésről lépésre 2027: https://www.foreverypath.com/products/lepesrol-lepesre-2027.html
-  Hungarian 2027 planner for adults with ADHD, flexible monthly/weekly planning, finances, errands, routines and gentle days. The Hungarian edition is professionally approved according to the publisher; its displayed cover image is an illustration.
-- Határidőnapló tanároknak 2027 illustrated: https://www.foreverypath.com/products/tanari-hataridonaplo-2027-szines.html
-- Határidőnapló tanároknak 2027 minimal: https://www.foreverypath.com/products/tanari-hataridonaplo-2027-letisztult.html
-  Two cover designs of the same teacher planner content, 2027 annual/monthly/weekly planning, notes and personal reflection. The Hungarian edition is professionally approved according to the publisher; its displayed cover image is an illustration.
-
-- Veled a mindennapokban: https://www.foreverypath.com/products/veled-a-mindennapokban.html
-  30-day Catholic prayer and reflection journal in Hungarian, 84 A5 pages, original source version dated 2026-11-18; Scriptures cited from Káldi-Neovulgáta (KNB) and Catechism (KEK). The manuscript discloses AI assistance. The publisher confirms professional content approval. No official ecclesiastical endorsement is claimed. The image is an AI concept, not a real printed book photograph.
-
-- Mesék a világ körül: https://www.foreverypath.com/products/mesek-a-vilag-korul.html
-  Diófa Műhely Hungarian A4 story collection, 131 pages, 42 countries and 42 folktales, legends and literary stories. Source revision 2026-11-19. The publisher confirms that the final edition is professionally approved.
-- Mesék a világ körül – 42 színező: https://www.foreverypath.com/products/mesek-a-vilag-korul-szinezo.html
-  Companion Hungarian 42-page A4 set of line-art coloring pages keyed to the 42 stories. Professionally approved 42-page companion; cover illustration is a digital mock-up.
-- Na, most mit csináljak?: https://www.foreverypath.com/products/na-most-mit-csinaljak.html
-  Diófa Műhely A4 activity/story book, 139 pages, 32 stories for ages 8–11. Based on Sajbán-Frőhner Alexandra's editorial concept; source acknowledges AI-assisted text and illustration. Fictional Kóka-inspired settings do not imply institutional affiliation.
-
-- Karácsonyi történetek – Színezhető oldalakkal: https://www.foreverypath.com/products/karacsonyi-tortenetek.html
-  Hungarian A4 anthology, 64 pages, seven stories from seven countries and seven colouring illustrations. Compiled and edited by Sajbán-Frőhner Alexandra. Original PDF cover; no physical stock or separate professional approval verified.
-
-## Order requests
-The website order form accepts non-binding requests. Sending a request does not reserve inventory or collect payment. The editorial contact is diofamuhelykozosseg@gmail.com. The boxed card set costs 5,999 HUF plus delivery; final delivery and terms will be confirmed individually before an order can be finalised. The standalone webshop remains in preparation. Binding orders are confirmed only after prices and delivery terms are agreed.
-
-## Truthfulness and safeguards
-The boxed card set costs 5,999 HUF plus delivery; the eleven Christmas colouring-card PDFs cost 2,999 HUF each without shipping. The ordering page accepts requests and does not collect payment. Email pre-order requests are available, but there is no confirmed website order, stock reservation or automatic payment. No unverified commercial offers, company identifiers, reviews, endorsements or clinical claims.
-The mock cover previews are illustrative and not real product photographs.
-No therapy or diagnosis is provided. The card set is a discussion aid, not a substitute for safeguarding or emergency help.
-Contact shown on physical cards: diofamuhelykozosseg@gmail.com.
-
-Helyed van köztunk: 5,999 HUF per box plus shipping. Indicative domestic Hungarian shipping calculator; final delivery fee confirmed by email. No checkout or payment collection.
-
-## Printable Christmas colouring-card sets
-- Princess Christmas colouring cards: https://www.foreverypath.com/products/hercegnos-karacsonyi-szinezokartyak.html
 - Reformed Christmas colouring cards: https://www.foreverypath.com/products/reformatus-karacsonyi-szinezokartyak.html
-- Lutheran Christmas colouring cards: https://www.foreverypath.com/products/evangelikus-karacsonyi-szinezokartyak.html
-
-- Christmas colouring cards with friends: https://www.foreverypath.com/products/baratos-karacsonyi-szinezokartyak.html
-- Family Christmas colouring cards: https://www.foreverypath.com/products/csalados-karacsonyi-szinezokartyak.html
-- Festive Christmas colouring cards: https://www.foreverypath.com/products/unnepi-karacsonyi-szinezokartyak.html
 - Classic Christmas colouring cards: https://www.foreverypath.com/products/altalanos-karacsonyi-szinezokartyak.html
-- Christmas colouring cards for boys: https://www.foreverypath.com/products/fius-karacsonyi-szinezokartyak.html
 - Christmas colouring cards for girls: https://www.foreverypath.com/products/lanyos-karacsonyi-szinezokartyak.html
-- Hero Christmas colouring cards: https://www.foreverypath.com/products/hosos-karacsonyi-szinezokartyak.html
+- Family Christmas colouring cards: https://www.foreverypath.com/products/csalados-karacsonyi-szinezokartyak.html
+- Na, most mit csináljak?: https://www.foreverypath.com/products/na-most-mit-csinaljak.html
 - Catholic Christmas colouring cards: https://www.foreverypath.com/products/katolikus-karacsonyi-szinezokartyak.html
-Each edition costs 2,999 HUF and contains either 40 cards on ten printable A4 sheets or 120 on thirty; some files include a cover. The PDF language is Hungarian. Delivery by email after order confirmation; no shipping fee or instant public download. Some editions credit AI-assisted illustrations in their source documents. The public decorative SVGs are not source PDF previews.
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/products/tanari-hataridonaplo-2027-letisztult.html
+- Lutheran Christmas colouring cards: https://www.foreverypath.com/products/evangelikus-karacsonyi-szinezokartyak.html
+- Festive Christmas colouring cards: https://www.foreverypath.com/products/unnepi-karacsonyi-szinezokartyak.html
+- Mesék a világ körül – 42 színező: https://www.foreverypath.com/products/mesek-a-vilag-korul-szinezo.html
+- Veled a mindennapokban: https://www.foreverypath.com/products/veled-a-mindennapokban.html
+- Christmas colouring cards for boys: https://www.foreverypath.com/products/fius-karacsonyi-szinezokartyak.html
+- Hero Christmas colouring cards: https://www.foreverypath.com/products/hosos-karacsonyi-szinezokartyak.html
+- Egy kis tér: https://www.foreverypath.com/products/egy-kis-ter.html
+- Karácsonyi történetek – Christmas Stories with Colouring Pages: https://www.foreverypath.com/products/karacsonyi-tortenetek.html
+- Christmas colouring cards with friends: https://www.foreverypath.com/products/baratos-karacsonyi-szinezokartyak.html
+- Mesék a világ körül: https://www.foreverypath.com/products/mesek-a-vilag-korul.html
+- Lépésről lépésre · 2027: https://www.foreverypath.com/products/lepesrol-lepesre-2027.html
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/products/tanari-hataridonaplo-2027-szines.html
+- Princess Christmas colouring cards: https://www.foreverypath.com/products/hercegnos-karacsonyi-szinezokartyak.html
+
+## HU
+
+A For Every Path Sajbán-Frőhner Alexandra kiadványprojektje, a Diófa Műhely Kóka megnevezés alatt. Magyar nyelvű beszélgetőkártyákat, naplókat, tervezőket, meséket és nyomtatható színezőkártyákat készít családoknak, felnőtteknek és pedagógusoknak.
+
+- https://www.foreverypath.com/hu/catalog/
+- https://www.foreverypath.com/hu/about/
+
+- Helyed van köztünk: https://www.foreverypath.com/hu/products/helyed-van-koztunk.html
+- Református karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/reformatus-karacsonyi-szinezokartyak.html
+- Általános karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/altalanos-karacsonyi-szinezokartyak.html
+- Lányos karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/lanyos-karacsonyi-szinezokartyak.html
+- Családos karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/csalados-karacsonyi-szinezokartyak.html
+- Na, most mit csináljak?: https://www.foreverypath.com/hu/products/na-most-mit-csinaljak.html
+- Katolikus karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/katolikus-karacsonyi-szinezokartyak.html
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/hu/products/tanari-hataridonaplo-2027-letisztult.html
+- Evangélikus karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/evangelikus-karacsonyi-szinezokartyak.html
+- Ünnepi karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/unnepi-karacsonyi-szinezokartyak.html
+- Mesék a világ körül – 42 színező: https://www.foreverypath.com/hu/products/mesek-a-vilag-korul-szinezo.html
+- Veled a mindennapokban: https://www.foreverypath.com/hu/products/veled-a-mindennapokban.html
+- Fiús karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/fius-karacsonyi-szinezokartyak.html
+- Hősös karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/hosos-karacsonyi-szinezokartyak.html
+- Egy kis tér: https://www.foreverypath.com/hu/products/egy-kis-ter.html
+- Karácsonyi történetek – Színezhető oldalakkal: https://www.foreverypath.com/hu/products/karacsonyi-tortenetek.html
+- Barátos karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/baratos-karacsonyi-szinezokartyak.html
+- Mesék a világ körül: https://www.foreverypath.com/hu/products/mesek-a-vilag-korul.html
+- Lépésről lépésre · 2027: https://www.foreverypath.com/hu/products/lepesrol-lepesre-2027.html
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/hu/products/tanari-hataridonaplo-2027-szines.html
+- Hercegnős karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/hercegnos-karacsonyi-szinezokartyak.html
+
+## DE
+
+For Every Path ist das Publikationsprojekt von Sajbán-Frőhner Alexandra unter dem Werkstattnamen Diófa Műhely Kóka. Es entstehen ungarischsprachige Gesprächskarten, Tagebücher, Planer, Geschichten und druckbare Ausmalkarten für Familien, Erwachsene und Lehrkräfte.
+
+- https://www.foreverypath.com/de/catalog/
+- https://www.foreverypath.com/de/about/
+
+- Helyed van köztünk: https://www.foreverypath.com/de/products/helyed-van-koztunk.html
+- Reformierte Weihnachts-Ausmalkarten: https://www.foreverypath.com/de/products/reformatus-karacsonyi-szinezokartyak.html
+- Klassische Weihnachts-Ausmalkarten: https://www.foreverypath.com/de/products/altalanos-karacsonyi-szinezokartyak.html
+- Weihnachts-Ausmalkarten für Mädchen: https://www.foreverypath.com/de/products/lanyos-karacsonyi-szinezokartyak.html
+- Weihnachts-Ausmalkarten für die Familie: https://www.foreverypath.com/de/products/csalados-karacsonyi-szinezokartyak.html
+- Na, most mit csináljak?: https://www.foreverypath.com/de/products/na-most-mit-csinaljak.html
+- Katholische Weihnachts-Ausmalkarten: https://www.foreverypath.com/de/products/katolikus-karacsonyi-szinezokartyak.html
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/de/products/tanari-hataridonaplo-2027-letisztult.html
+- Evangelisch-lutherische Weihnachts-Ausmalkarten: https://www.foreverypath.com/de/products/evangelikus-karacsonyi-szinezokartyak.html
+- Festliche Weihnachts-Ausmalkarten: https://www.foreverypath.com/de/products/unnepi-karacsonyi-szinezokartyak.html
+- Mesék a világ körül – 42 színező: https://www.foreverypath.com/de/products/mesek-a-vilag-korul-szinezo.html
+- Veled a mindennapokban: https://www.foreverypath.com/de/products/veled-a-mindennapokban.html
+- Weihnachts-Ausmalkarten für Jungen: https://www.foreverypath.com/de/products/fius-karacsonyi-szinezokartyak.html
+- Weihnachts-Ausmalkarten mit kleinen Helden: https://www.foreverypath.com/de/products/hosos-karacsonyi-szinezokartyak.html
+- Egy kis tér: https://www.foreverypath.com/de/products/egy-kis-ter.html
+- Karácsonyi történetek – Weihnachtsgeschichten mit Ausmalbildern: https://www.foreverypath.com/de/products/karacsonyi-tortenetek.html
+- Weihnachts-Ausmalkarten mit Freunden: https://www.foreverypath.com/de/products/baratos-karacsonyi-szinezokartyak.html
+- Mesék a világ körül: https://www.foreverypath.com/de/products/mesek-a-vilag-korul.html
+- Lépésről lépésre · 2027: https://www.foreverypath.com/de/products/lepesrol-lepesre-2027.html
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/de/products/tanari-hataridonaplo-2027-szines.html
+- Weihnachtliche Ausmalkarten mit Prinzessinnen: https://www.foreverypath.com/de/products/hercegnos-karacsonyi-szinezokartyak.html
+
+## FR
+
+For Every Path est le projet éditorial de Sajbán-Frőhner Alexandra, sous le nom d’atelier Diófa Műhely Kóka. Il propose en hongrois des cartes de conversation, des carnets, des agendas, des histoires et des cartes à colorier à imprimer, pour les familles, les adultes et le personnel enseignant.
+
+- https://www.foreverypath.com/fr/catalog/
+- https://www.foreverypath.com/fr/about/
+
+- Helyed van köztünk: https://www.foreverypath.com/fr/products/helyed-van-koztunk.html
+- Cartes de Noël à colorier : tradition réformée: https://www.foreverypath.com/fr/products/reformatus-karacsonyi-szinezokartyak.html
+- Cartes à colorier de Noël classiques: https://www.foreverypath.com/fr/products/altalanos-karacsonyi-szinezokartyak.html
+- Cartes de Noël à colorier pour filles: https://www.foreverypath.com/fr/products/lanyos-karacsonyi-szinezokartyak.html
+- Cartes de Noël à colorier en famille: https://www.foreverypath.com/fr/products/csalados-karacsonyi-szinezokartyak.html
+- Na, most mit csináljak?: https://www.foreverypath.com/fr/products/na-most-mit-csinaljak.html
+- Cartes de Noël à colorier : tradition catholique: https://www.foreverypath.com/fr/products/katolikus-karacsonyi-szinezokartyak.html
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/fr/products/tanari-hataridonaplo-2027-letisztult.html
+- Cartes de Noël à colorier : tradition luthérienne: https://www.foreverypath.com/fr/products/evangelikus-karacsonyi-szinezokartyak.html
+- Cartes à colorier : les motifs de Noël: https://www.foreverypath.com/fr/products/unnepi-karacsonyi-szinezokartyak.html
+- Mesék a világ körül – 42 színező: https://www.foreverypath.com/fr/products/mesek-a-vilag-korul-szinezo.html
+- Veled a mindennapokban: https://www.foreverypath.com/fr/products/veled-a-mindennapokban.html
+- Cartes de Noël à colorier pour garçons: https://www.foreverypath.com/fr/products/fius-karacsonyi-szinezokartyak.html
+- Cartes de Noël à colorier avec de petits héros: https://www.foreverypath.com/fr/products/hosos-karacsonyi-szinezokartyak.html
+- Egy kis tér: https://www.foreverypath.com/fr/products/egy-kis-ter.html
+- Karácsonyi történetek – Histoires de Noël à lire et à colorier: https://www.foreverypath.com/fr/products/karacsonyi-tortenetek.html
+- Cartes de Noël à colorier entre amis: https://www.foreverypath.com/fr/products/baratos-karacsonyi-szinezokartyak.html
+- Mesék a világ körül: https://www.foreverypath.com/fr/products/mesek-a-vilag-korul.html
+- Lépésről lépésre · 2027: https://www.foreverypath.com/fr/products/lepesrol-lepesre-2027.html
+- Határidőnapló tanároknak · 2027: https://www.foreverypath.com/fr/products/tanari-hataridonaplo-2027-szines.html
+- Cartes de Noël à colorier : les princesses: https://www.foreverypath.com/fr/products/hercegnos-karacsonyi-szinezokartyak.html
+

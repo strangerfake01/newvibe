@@ -71,6 +71,15 @@ async function screenshots(page,base,tag,paths){
        getComputedStyle(el.firstElementChild).borderRadius==='10px';
      }));
      check(rows.length===product.length&&rows.every(Boolean),lang+' equal catalogue actions and responsive divider @ '+width);
+     if(await p.locator('script[src*="catalogue-card-layout"]').count()){
+      await p.waitForFunction(()=>{
+       const root=document.querySelector('.fep-catalog');
+       const boxes=[...root.querySelectorAll('.fep-card')].map(x=>x.getBoundingClientRect());
+       return root.style.getPropertyValue('--fep-card-shared-height')&&boxes.length&&boxes.every(b=>Math.abs(b.width-boxes[0].width)<1&&Math.abs(b.height-boxes[0].height)<1);
+      },{},{timeout:5000});
+      const imgs=await p.locator('.fep-card img[src$="-cover.webp"]').evaluateAll(xs=>xs.length===11&&xs.every(x=>getComputedStyle(x).objectFit==='contain'));
+      check(imgs,lang+' original covers are not clipped @ '+width);
+     }
     }
    }
    if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();

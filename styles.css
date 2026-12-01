@@ -399,3 +399,6 @@ body {
 .fep-contact-panel a bdi {font-size:13px}
 :is(.fep-page .fep-footer,body.product-page .footer):has(~ .fep-contact) {padding-block-end:max(var(--space-5),calc(44px + var(--utility-bottom)))}
 
+
+/* Menu list markers are decorative and excluded from accessible names. */
+.site-menu .fep-menu-bullet {display:inline-block;margin-inline-end:.65em;color:currentColor;font-size:.8em;line-height:1}
