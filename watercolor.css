@@ -152,3 +152,5 @@ body[data-watercolor="order"] :is(#order-cart,.fep-cart-item,input:not([type=che
   object-fit:cover;
   transform:none;
 }
+.fep-page[data-watercolor="catalog"] .fep-card .fep-visual img[src$="-cover.webp"] {object-fit:contain}
+
