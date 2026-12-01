@@ -89,8 +89,9 @@ async function screenshots(page,base,tag,paths){
     check(v.cart&&v.menu&&v.header<134,key+' header');
     if(width<=480){
      const compact=await p.locator('.site-header').evaluate(el=>{
+      const wordmark=el.querySelector('.brand>span:not(.brand-mark)');
       const b=el.querySelector('.brand').getBoundingClientRect(), a=el.querySelector('.header-actions').getBoundingClientRect(), h=el.getBoundingClientRect();
-      return h.height<=56&&Math.abs((b.top+b.bottom)-(a.top+a.bottom))<2&&b.right<=a.left&&a.right<=innerWidth;
+      return h.height<=56&&Math.abs((b.top+b.bottom)-(a.top+a.bottom))<2&&b.right<=a.left&&wordmark.getBoundingClientRect().right<=a.left&&a.right<=innerWidth;
      });
      check(compact,key+' compact one-row wordmark and controls');
     }
@@ -107,6 +108,30 @@ async function screenshots(page,base,tag,paths){
   await p.goto(origin+prefix,{waitUntil:'domcontentloaded'});
   const consent=p.locator('.fep-consent-panel');
   if(await consent.isVisible())await consent.locator('button').nth(1).click();
+  const settings=p.locator('.fep-consent-settings'), contact=p.locator('.fep-contact summary'), contactPanel=p.locator('.fep-contact-panel');
+  for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]){
+   await p.setViewportSize({width,height});
+   const x=await settings.boundingBox(), y=await contact.boundingBox();
+   check(x&&y&&x.height>=24&&x.height<=34&&y.height>=40&&x.x+x.width<y.x,lang+' compact separate utility buttons @ '+width);
+   await contact.focus();await p.keyboard.press('Enter');
+   check(await contactPanel.isVisible(),lang+' opens contact by keyboard');
+   await p.keyboard.press('Tab');
+   check(await contactPanel.locator('button').evaluate(e=>e===document.activeElement),lang+' reaches close control with Tab');
+   await p.keyboard.press('Tab');
+   check(await contactPanel.locator('a').first().evaluate(e=>e===document.activeElement),lang+' reaches WhatsApp with Tab');
+   const r=await contactPanel.boundingBox();
+   check(r&&r.x>=0&&r.y>=0&&r.x+r.width<=width&&r.y+r.height<=height,lang+' contact within viewport '+width);
+   check(await contactPanel.locator('a').nth(0).getAttribute('href')==='https://wa.me/36301601960'&&
+         await contactPanel.locator('a').nth(1).getAttribute('href')==='mailto:diofamuhelykozosseg@gmail.com',lang+' verified contact links');
+   await p.keyboard.press('Escape');
+   check(!(await contactPanel.isVisible())&&await contact.evaluate(el=>el===document.activeElement),lang+' Escape restores contact focus');
+   await contact.click();await contactPanel.locator('button').click();
+   check(!(await contactPanel.isVisible()),lang+' close contact button');
+   await contact.click();await settings.click();
+   check(!(await contactPanel.isVisible())&&await consent.isVisible(),lang+' privacy settings can be reopened independently');
+   await consent.locator('button').nth(1).click();
+  }
+  await p.setViewportSize({width:390,height:900});
   const menu=p.locator('.menu-toggle');
   await menu.focus();await p.keyboard.press('Enter');
   check(await p.locator('#siteMenu').isVisible(),lang+' keyboard menu');

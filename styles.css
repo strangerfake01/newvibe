@@ -306,9 +306,9 @@ body {
 @media(max-width:480px) {
   /* Keep the wordmark, languages, cart and menu on one mobile line. */
   .site-header {gap:4px;padding-block:4px;padding-inline:clamp(8px,2.5vw,16px)}
-  .brand {grid-template-columns:clamp(16px,4.8vw,22px) max-content;column-gap:4px;min-height:44px}
+  .brand {grid-template-columns:clamp(14px,4.6vw,22px) max-content;column-gap:3px;min-height:44px}
   .brand-mark {grid-area:1/1}
-  .brand>span:not(.brand-mark) {font-size:clamp(14px,4.15vw,19px);white-space:nowrap}
+  .brand>span:not(.brand-mark) {font-size:clamp(12px,3.72vw,18px);letter-spacing:-.02em;white-space:nowrap}
   .brand small {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .header-actions {gap:2px}
   .lang {min-width:clamp(26px,7.4vw,36px);font-size:clamp(11px,3vw,12px)}
@@ -333,8 +333,8 @@ body {
 @media(prefers-reduced-motion:reduce) {.button,.site-menu * {transition:none!important;animation:none!important}}
 
 .fep-consent-panel {
-  position:fixed;inset:auto var(--space-3) 56px;z-index:2147483646;
-  width:auto;max-width:560px;max-height:calc(100dvh - 72px);overflow:auto;
+  position:fixed;inset:auto var(--space-3) calc(46px + var(--utility-bottom));z-index:2147483646;
+  width:auto;max-width:560px;max-height:calc(100dvh - 62px - var(--utility-bottom));overflow:auto;
   margin-inline:auto;padding:var(--space-4);
   border:1px solid var(--field-line);border-radius:var(--radius);
   background:var(--paper);color:var(--ink);font:400 15px/1.55 system-ui,sans-serif;
@@ -346,4 +346,49 @@ body {
   background:var(--paper);color:var(--green);font:600 14px/1.35 system-ui,sans-serif;cursor:pointer;
 }
 .fep-consent-action:hover {background:var(--canvas)}
-.fep-consent-settings {position:fixed;inset:auto auto 0 0;z-index:2147483645;font-size:12px}
+:root {
+  --utility-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  --utility-start:max(10px,env(safe-area-inset-left,0px));
+  --utility-end:max(10px,env(safe-area-inset-right,0px));
+}
+.fep-consent-settings {
+  position:fixed;inset:auto auto var(--utility-bottom) var(--utility-start);z-index:2147483645;
+  margin:0;padding:4px 8px;min-height:32px;font-size:11px;
+}
+.fep-contact {
+  position:fixed;inset:auto var(--utility-end) var(--utility-bottom) auto;z-index:2147483645;
+  color:var(--forest);font:500 14px/1.45 var(--body);
+}
+.fep-contact[open] {z-index:2147483647}
+#siteMenu:not([hidden]) ~ .fep-contact {visibility:hidden}
+.fep-contact summary {
+  display:flex;align-items:center;gap:6px;min-height:40px;padding:5px 11px;cursor:pointer;list-style:none;
+  background:var(--paper);border:1px solid var(--field-line);border-radius:var(--radius);
+  font-size:12px;font-weight:650;color:var(--forest);
+}
+.fep-contact summary::-webkit-details-marker {display:none}
+.fep-contact summary svg {width:15px;height:15px;flex:none}
+.fep-contact summary:hover,.fep-contact summary[aria-expanded=true] {background:var(--canvas)}
+.fep-contact-panel {
+  position:absolute;inset:auto 0 calc(100% + 8px) auto;
+  inline-size:min(19rem,calc(100vw - var(--utility-start) - var(--utility-end)));
+  max-block-size:calc(100dvh - var(--utility-bottom) - 60px - env(safe-area-inset-top,0px));
+  overflow:auto;padding:14px 14px 8px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--field-line);border-radius:var(--radius);
+  box-shadow:0 6px 20px rgb(24 56 47 / .09);
+}
+.fep-contact-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:6px}
+.fep-contact-head h2 {margin:0;color:var(--forest);font:500 18px/1.2 var(--heading)}
+.fep-contact-close {
+  display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;
+  color:var(--green);background:transparent;border:0;border-radius:var(--radius);font:400 22px/1 var(--body);cursor:pointer;
+}
+.fep-contact-close:hover {background:var(--canvas)}
+.fep-contact-panel a {
+  display:grid;align-content:center;gap:1px;min-height:44px;padding-block:6px;
+  border-block-start:1px solid var(--line);overflow-wrap:anywhere;color:var(--green);
+}
+.fep-contact-panel a strong {font-size:12px}
+.fep-contact-panel a bdi {font-size:13px}
+:is(.fep-page .fep-footer,body.product-page .footer):has(~ .fep-contact) {padding-block-end:max(var(--space-5),calc(44px + var(--utility-bottom)))}
+
