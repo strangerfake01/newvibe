@@ -869,12 +869,17 @@ html,body.fep-page{}
 
 .fep-page .fep-koka-related{padding-block:24px 48px}.fep-page .fep-koka-related ul{display:grid;gap:12px;padding-inline-start:20px}
 
-/* Catalogue dimensions do not depend on edition art or category. */
+/* Catalogue cards align within each visual row, never to the tallest product on the page. */
 .fep-page .fep-catalog-category#segito-onreflexio .fep-catalog-grid {max-width:none}
-.fep-page .fep-catalog-category .fep-catalog-grid {grid-auto-rows:1fr}
-.fep-page .fep-catalog-grid > .fep-card {min-height:var(--fep-card-shared-height,0);box-sizing:border-box}
 .fep-page .fep-catalog-grid > .fep-card .fep-visual {aspect-ratio:4/5}
 .fep-page .fep-product-media .fep-diofa-image[src$="-cover.webp"] {aspect-ratio:623/880}
 .fep-page .fep-catalog-grid > .fep-card .fep-catalog-actions {margin-top:auto}
 /* Do not let a floated category ornament narrow its card grid. */
 .fep-page .fep-catalog-category .fep-catalog-grid {clear:both;inline-size:100%}
+
+/* Theme, format and delivery appear before the buying actions. Keep natural heights on mobile. */
+.fep-page .fep-catalog-grid .fep-card-body > :is(p,h4) {margin-block:0}
+.fep-page .fep-catalog-grid .fep-card-quick {display:grid;gap:10px;margin-block:2px 8px;min-width:0}
+.fep-page .fep-catalog-grid .fep-card-quick p {margin:0;color:#465550;font-size:14px;line-height:1.55}
+.fep-page .fep-catalog-grid .fep-card-quick ul {margin:0;padding:9px 0 0;list-style:none;border-top:1px solid var(--line);display:grid;gap:4px;color:#465550;font-size:13px;line-height:1.45}
+.fep-page .fep-catalog-grid .fep-card-editorial {flex:0 0 auto}
