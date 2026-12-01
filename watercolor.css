@@ -1,0 +1,60 @@
+/* One themed painting per route, beneath a soft reading wash. */
+[data-watercolor] {
+  --painting:url("/assets/walnut-path-watercolor-680.webp");
+  --painting-position:61% 58%;
+  --painting-strength:.43;
+  --muted:#35443e;
+  isolation:isolate;
+}
+[data-watercolor]::before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#f5f0e71c 0%,#f5f0e717 18%,#f5f0e7aa 50%,#f5f0e724 84%,#f5f0e717 100%),var(--painting) var(--painting-position) / cover no-repeat;
+  opacity:var(--painting-strength);
+}
+[data-watercolor="home"] {--painting-position:center 55%;--painting-strength:.39}
+[data-watercolor="catalog"] {--painting:url("/assets/watercolor/catalog.webp")}
+[data-watercolor="about"] {--painting:url("/assets/watercolor/about.webp")}
+[data-watercolor="order"] {--painting:url("/assets/watercolor/order.webp");--painting-strength:.35}
+[data-watercolor="belonging"] {--painting:url("/assets/watercolor/belonging.webp")}
+[data-watercolor="room"] {--painting:url("/assets/watercolor/room.webp")}
+[data-watercolor="steps"] {--painting:url("/assets/watercolor/steps.webp")}
+[data-watercolor="teacher-colour"] {--painting:url("/assets/watercolor/teacher-colour.webp")}
+[data-watercolor="teacher-classic"] {--painting:url("/assets/watercolor/teacher-classic.webp")}
+[data-watercolor="diary"] {--painting:url("/assets/watercolor/diary.webp")}
+[data-watercolor="world-tales"] {--painting:url("/assets/watercolor/world-tales.webp")}
+[data-watercolor="colouring"] {--painting:url("/assets/watercolor/colouring.webp")}
+[data-watercolor="childhood"] {--painting:url("/assets/watercolor/childhood.webp")}
+[data-watercolor="christmas"] {--painting:url("/assets/watercolor/christmas.webp")}
+@media(max-width:680px) {
+  [data-watercolor] {--painting-position:70% 58%}
+  [data-watercolor]::before {
+    background-image:linear-gradient(180deg,#f5f0e726 0%,#f5f0e765 45%,#f5f0e738 75%,#f5f0e71a 100%),var(--painting);
+  }
+  [data-watercolor="home"] {--painting-position:58% 58%}
+}
+[data-watercolor] :is(main figcaption,.fep-category-lede,.fep-story-copy p) {color:var(--muted)}
+[data-watercolor] .site-menu {
+  background:rgba(245,240,231,.94);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+[data-watercolor] .site-menu-inner {background:transparent}
+[data-watercolor="order"] #order-cart {background:rgba(245,240,231,.88)}
+[data-watercolor="order"] .fep-cart-layout {padding-inline:clamp(0px,1vw,12px)}
+[data-watercolor] :is(.fep-art-action,.fep-home-actions,.fep-preorder-final-actions)::after,
+[data-watercolor] .fep-preorder-final>.fep-order-form::after {content:none}
+@media(min-width:601px){
+  [data-watercolor] .fep-preorder-final>.fep-order-form {grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+  [data-watercolor]::before {content:none}
+  [data-watercolor] .site-menu,[data-watercolor="order"] #order-cart {
+    background:var(--paper,#f5f0e7);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
