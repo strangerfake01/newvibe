@@ -109,6 +109,14 @@ async function screenshots(page,base,tag,paths){
      check(compact,key+' compact one-row wordmark and controls');
     }
     check(v.overflow<2&&v.outside.length===0,key+' overflow '+JSON.stringify(v));
+    if(process.env.QA_CHECK_BRAND_WRAP==='1') {
+     const f=await p.locator('.fep-footer-identity > strong').evaluate(el=>{
+      const r=document.createRange();r.selectNodeContents(el);
+      const fragments=[...r.getClientRects()];
+      return el.textContent==='For Every Path · Diófa Műhely\u00a0Kóka' && fragments.length===1 && fragments[0].right<=innerWidth+.5;
+     });
+     check(f,key+' complete footer brand fits on one line');
+    }
    }
    if(engine==='chromium'&&process.env.QA_AXE_PATH){
     await p.setViewportSize({width:390,height:900});
