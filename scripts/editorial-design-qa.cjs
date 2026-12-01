@@ -111,7 +111,7 @@ async function screenshots(page,base,tag,paths){
   await menu.focus();await p.keyboard.press('Enter');
   check(await p.locator('#siteMenu').isVisible(),lang+' keyboard menu');
   const closedTop=await p.locator('#siteMenu .eyebrow').evaluate(el=>el.getBoundingClientRect().top);
-  await p.locator('#siteMenu summary').click();
+  await p.locator('#siteMenu .fep-category-disclosure summary').click();
   const expandedTop=await p.locator('#siteMenu .eyebrow').evaluate(el=>el.getBoundingClientRect().top);
   check(closedTop>=60&&closedTop<=100&&Math.abs(expandedTop-closedTop)<1,lang+' mobile menu starts near the top and stays put');
 
