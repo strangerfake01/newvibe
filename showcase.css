@@ -93,3 +93,17 @@
   text-align:center;
 }
 .fep-page .fep-checkin-result #quizAgain:hover {background:var(--canvas)}
+.fep-page .fep-checkin-result .fep-result-pattern {
+  margin:var(--space-3) 0 0;
+  color:var(--muted);
+  font:500 .94rem/1.6 var(--body);
+}
+.fep-result-next {margin-block:var(--space-5)}
+.fep-result-next h4 {margin:0 0 var(--space-2);font:600 .94rem/1.4 var(--body);color:var(--green)}
+.fep-result-next p {margin:0;line-height:1.55}
+.fep-result-depth {margin-block:0 var(--space-4);border-block:1px solid var(--form-line,#748079)}
+.fep-result-depth summary {min-block-size:44px;padding:12px 0;cursor:pointer;color:var(--green);font-weight:600}
+.fep-result-depth ol {margin:0;padding:0 0 var(--space-3) 1.5rem}
+.fep-result-depth li {padding:var(--space-3) 0;border-block-start:1px solid var(--line);overflow-wrap:anywhere}
+.fep-result-depth li p {margin:var(--space-2) 0 0;color:var(--muted);font:400 .94rem/1.55 var(--body)}
+.fep-result-depth li .fep-result-answer {color:var(--ink);font-weight:600}

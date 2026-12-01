@@ -117,10 +117,118 @@ const reflections={
   ]
  ]
 };
+// A few early questions do not follow the nominal four-theme choice order.
+const choiceThemes={q01:"0133",q02:"0112",q05:"0023",q06:"0213",q09:"0103",q12:"0023",q15:"0023"};
+const depth={
+ "hu": {
+  "labels": [
+   "segítség és tehermegosztás",
+   "irány és apró lépések",
+   "pihenés és saját tér",
+   "kimondás és meghallgatás"
+  ],
+  "notes": [
+   "Ebben a válaszban az kerül előtérbe, mi jut rád, és mi az, amit megoszthatnál.",
+   "Ez a válasz arra hívja fel a figyelmet, hogyan találhatnál irányt anélkül, hogy mindent egyszerre kellene eldöntened.",
+   "Ebben a válaszban a saját időd, a tempód vagy a nyugalom kap hangsúlyt.",
+   "Ez a válasz helyet ad annak, amit megérezni, megfogalmazni vagy megosztani szeretnél."
+  ],
+  "steps": [
+   "Válassz ki egyetlen dolgot, amiben jól jönne a segítség, és gondold át, kitől kérhetnéd.",
+   "Írd le, mi az az egy dolog, amivel öt percre el tudnál kezdeni foglalkozni.",
+   "Ha belefér, adj magadnak tíz percet, amikor nem kell semmit befejezned.",
+   "Írj le egyetlen mondatot arról, ami most foglalkoztat. Nem kell megmutatnod senkinek."
+  ],
+  "common": "Ez tért vissza a válaszaidban: {a}.",
+  "also": "Leginkább ez tért vissza: {a}. Mellette ez is megjelent: {b}.",
+  "tie": "Több téma is ugyanolyan gyakran jelent meg: {a}. Nem kell közülük egyet választanod.",
+  "mix": "Válassz ki egy választ, amelyik most is megszólít, és írj mellé egy mondatot: miért pont ez maradt veled?",
+  "more": "A hat válaszod közelebbről",
+  "step": "Ha jól esne egy kis következő lépés"
+ },
+ "en": {
+  "labels": [
+   "help and sharing the load",
+   "direction and small steps",
+   "rest and space for yourself",
+   "finding words and being heard"
+  ],
+  "notes": [
+   "This answer brings up what falls to you and what you might share with someone else.",
+   "This answer brings up finding a direction without having to decide everything at once.",
+   "This answer makes room for your own time, pace or quiet.",
+   "This answer makes room for what you might want to notice, put into words or share."
+  ],
+  "steps": [
+   "Pick one thing you could use a hand with and think of someone you could ask.",
+   "Write down one thing you could give five minutes to.",
+   "If you can, give yourself ten minutes when nothing needs to get finished.",
+   "Write one sentence about what’s on your mind. You don’t have to show it to anyone."
+  ],
+  "common": "This came up again in your answers: {a}.",
+  "also": "This came up most often: {a}. Another theme was {b}.",
+  "tie": "These themes came up equally often: {a}. You don’t have to choose between them.",
+  "mix": "Pick one answer that still speaks to you and write a sentence about why it stayed with you.",
+  "more": "A closer look at your six answers",
+  "step": "If a small next step would feel helpful"
+ },
+ "de": {
+  "labels": [
+   "Hilfe und Verantwortung teilen",
+   "Orientierung und kleine Schritte",
+   "Ruhe und Zeit für dich",
+   "Worte finden und gehört werden"
+  ],
+  "notes": [
+   "Hier geht es darum, was an dir hängt und was du mit anderen teilen könntest.",
+   "In dieser Antwort geht es darum, eine Richtung zu finden, ohne gleich alles entscheiden zu müssen.",
+   "Hier bekommen deine eigene Zeit, dein Tempo oder ein bisschen Ruhe Platz.",
+   "In dieser Antwort ist Platz für das, was du wahrnehmen, in Worte fassen oder mit jemandem teilen möchtest."
+  ],
+  "steps": [
+   "Such dir eine Sache aus, bei der du Unterstützung brauchen könntest, und überleg, wen du fragen möchtest.",
+   "Schreib eine Sache auf, der du fünf Minuten widmen könntest.",
+   "Wenn es sich ausgeht, nimm dir zehn Minuten, in denen nichts fertig werden muss.",
+   "Schreib einen Satz darüber, was dich beschäftigt. Du musst ihn niemandem zeigen."
+  ],
+  "common": "Das ist in deinen Antworten wiedergekehrt: {a}.",
+  "also": "Das kam am häufigsten vor: {a}. Daneben gab es auch dieses Thema: {b}.",
+  "tie": "Diese Themen kamen gleich oft vor: {a}. Du musst dich nicht für eines entscheiden.",
+  "mix": "Wähl eine Antwort, die dich noch beschäftigt, und schreib einen Satz darüber, warum sie dir geblieben ist.",
+  "more": "Deine sechs Antworten im Detail",
+  "step": "Falls dir ein kleiner nächster Schritt guttun würde"
+ },
+ "fr": {
+  "labels": [
+   "l’aide et le partage des responsabilités",
+   "les repères et les petits pas",
+   "le repos et le temps pour soi",
+   "trouver les mots et être écouté"
+  ],
+  "notes": [
+   "Cette réponse invite à regarder ce qui repose sur toi et ce que tu pourrais partager.",
+   "Cette réponse évoque le besoin de trouver une direction sans devoir tout décider d’un coup.",
+   "Cette réponse fait une place à ton rythme, à ton temps ou à un peu de calme.",
+   "Cette réponse laisse de la place à ce que tu aimerais remarquer, dire ou partager."
+  ],
+  "steps": [
+   "Choisis une chose pour laquelle un coup de main te ferait du bien et pense à quelqu’un à qui tu pourrais demander.",
+   "Note une seule chose à laquelle tu pourrais consacrer cinq minutes.",
+   "Si tu peux, prends dix minutes sans rien avoir à terminer.",
+   "Écris une phrase sur ce qui t’occupe l’esprit. Tu n’as pas besoin de la montrer."
+  ],
+  "common": "Ce thème revient dans tes réponses : {a}.",
+  "also": "Ce thème revient le plus souvent : {a}. Un autre apparaît aussi : {b}.",
+  "tie": "Ces thèmes reviennent aussi souvent : {a}. Tu n’as pas à choisir entre eux.",
+  "mix": "Choisis une réponse qui te parle encore et écris une phrase sur ce qui t’a marqué.",
+  "more": "Tes six réponses, de plus près",
+  "step": "Si un petit pas te ferait du bien"
+ }
+};
 const get=id=>document.getElementById(id);
 const card=get("quizCard"),session=get("quizSession"),result=get("quizResult");
 if(!card || !session || !result)return;
-let step=0,answers=[],scores=[0,0,0,0],selected=[];
+let step=0,answers=[],selected=[];
 function render(){
  const q=selected[step];if(!q)return;
  get("quizCount").textContent=`${step+1} / ${selected.length}`;
@@ -134,20 +242,53 @@ function render(){
 }
 function choose(choice){
  if(!Number.isInteger(choice)||choice<0||choice>3)return;
- scores[choice]++;answers[step]=choice;
+ answers[step]=choice;
  if(step<selected.length-1){step++;render();get("quizQuestion").focus({preventScroll:true});return;}
- const maximum=Math.max(...scores),tied=scores.filter(score=>score===maximum).length>1;
- const winner=scores.indexOf(maximum);
- const message=reflections[lang][tied?4:winner];
- get("resultTitle").textContent=message[0];get("resultText").textContent=message[1];get("resultQuestion").textContent=message[2];
+ renderResult();
  card.hidden=true;result.hidden=false;showCheckin(result,"resultTitle");
+}
+function renderResult(){
+ const wording=depth[lang], counts=[0,0,0,0];
+ const responses=selected.map((question,index)=>{
+  const choice=answers[index], theme=Number((choiceThemes[question.id]||"0123")[choice]);
+  counts[theme]++;
+  return {question,choice,theme};
+ });
+ const order=[0,1,2,3].filter(i=>counts[i]).sort((a,b)=>counts[b]-counts[a]);
+ const leaders=order.filter(i=>counts[i]===counts[order[0]]);
+ const tied=leaders.length>1, main=order[0];
+ const message=reflections[lang][tied?4:main];
+ get("resultTitle").textContent=message[0];
+ get("resultText").textContent=message[1];
+ const list=arr=>new Intl.ListFormat(lang,{style:"long",type:"conjunction"}).format(arr.map(i=>wording.labels[i]));
+ const others=order.filter(i=>i!==main&&counts[i]===counts[order[1]]);
+ const pattern=tied?wording.tie.replace("{a}",list(leaders)):
+  others.length?wording.also.replace("{a}",list([main])).replace("{b}",list(others)):
+  wording.common.replace("{a}",list([main]));
+ get("resultPattern").textContent=pattern;
+ get("resultQuestion").textContent=message[2];
+ get("resultStep").textContent=tied?wording.mix:wording.steps[main];
+ const details=get("resultDepth"), rows=get("resultAnswers");
+ details.open=false;
+ const entries=responses.map(({question,choice,theme})=>{
+  const item=document.createElement("li"), heading=document.createElement("strong"), answer=document.createElement("p"), note=document.createElement("p");
+  heading.textContent=question.prompt;
+  answer.textContent=question.choices[choice];
+  answer.className="fep-result-answer";
+  note.textContent=wording.notes[theme];
+  item.append(heading,answer,note);
+  return item;
+ });
+ rows.replaceChildren(...entries);
 }
 function showCheckin(target,heading){
  target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:target===result?"start":"center"});
  get(heading).focus({preventScroll:true});
 }
 function start(){
- step=0;answers=[];scores=[0,0,0,0];selected=globalThis.fepCheckinBank.drawSix(lang);
+ step=0;answers=[];
+ for(const id of ["resultTitle","resultText","resultPattern","resultQuestion","resultStep","resultAnswers"])get(id).replaceChildren();
+ get("resultDepth").open=false;selected=globalThis.fepCheckinBank.drawSix(lang);
  session.hidden=false;card.hidden=false;result.hidden=true;render();
  showCheckin(card,"quizQuestion");
 }
@@ -159,8 +300,7 @@ get("startQuiz").addEventListener("click",()=>{
 get("quizAgain").addEventListener("click",start);
 get("quizBack").addEventListener("click",()=>{
  if(!step)return;
- step--;const previous=answers[step];
- if(Number.isInteger(previous)) scores[previous]--;
+ step--;
  answers.length=step;render();get("quizQuestion").focus({preventScroll:true});
 });
 document.querySelectorAll('a[hreflang]').forEach(a=>a.addEventListener('click',()=>{

@@ -96,6 +96,14 @@ async function screenshots(page,base,tag,paths){
    const r=await result.boundingBox();
    check(r&&Math.abs(r.x+r.width/2-195)<2,lang+' result aligned to the center of the grid');
   }
+  const detail=result.locator('#resultDepth');
+  if(await detail.count()){
+   check(await detail.locator('li').count()===6,lang+' all six answers have a reflection');
+   check(!(await detail.locator('li').first().isVisible()),lang+' deeper reflection optional');
+   await detail.locator('summary').click();
+   check(await detail.locator('li').last().isVisible(),lang+' expanded reflection');
+   check(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),lang+' expanded reflection fits mobile');
+  }
   await p.locator('#quizAgain').click();
   check(await p.locator('#quizCount').textContent()==='1 / 6'&&!(await result.isVisible()),lang+' restart resets the questions');
   const note=p.locator('.fep-restored-notecard').first();
