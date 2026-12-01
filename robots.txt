@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /docs/
-Disallow: /scripts/
-Disallow: /.github/
-Sitemap: https://www.foreverypath.com/sitemap.xml

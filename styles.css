@@ -306,9 +306,9 @@ body {
 @media(max-width:480px) {
   /* Keep the wordmark, languages, cart and menu on one mobile line. */
   .site-header {gap:4px;padding-block:4px;padding-inline:clamp(8px,2.5vw,16px)}
-  .brand {grid-template-columns:clamp(16px,4.8vw,22px) max-content;column-gap:4px;min-height:44px}
+  .brand {grid-template-columns:clamp(14px,4.6vw,22px) max-content;column-gap:3px;min-height:44px}
   .brand-mark {grid-area:1/1}
-  .brand>span:not(.brand-mark) {font-size:clamp(14px,4.15vw,19px);white-space:nowrap}
+  .brand>span:not(.brand-mark) {font-size:clamp(12px,3.72vw,18px);letter-spacing:-.02em;white-space:nowrap}
   .brand small {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .header-actions {gap:2px}
   .lang {min-width:clamp(26px,7.4vw,36px);font-size:clamp(11px,3vw,12px)}
