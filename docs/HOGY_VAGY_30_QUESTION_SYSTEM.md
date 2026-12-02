@@ -34,3 +34,7 @@ A `880rzz/helloitsme` projekt `assets/js/app.js` fájljából a **kriptográfiai
 A belépési pont valamennyi nyelvi kezdőlapról és katalógusból elérhető. A quiz az EN alapoldalon négy nyelven működik. Követelmény: valódi böngészős teszt 320, 390, 768, 1024 és 1440 px szélességen; billentyűzettel, fókuszkezeléssel, screen readerrel és nyelvváltás közben is. A zöld CI **nem helyettesíti** a böngészős vizuális ellenőrzést.
 
 **Kiadási feltétel:** zöld CI, PR-merge, sikeres Pages deploy és lehetőség szerint konkrét éles URL-ellenőrzés. A helloitsme repo módosítása nem része ennek a fejlesztésnek.
+
+## Réteges visszajelzés
+
+Az értelmezés a Hello It’s Me szerkezetét követi: az adott válasz jelentését a kérdés szerepe adja (szükséglet, akadály, első reakció vagy kapaszkodó), és az összkép egymás mellett olvassa a különböző szerepű válaszokat. Az összegzés két konkrét választ mutat, vagy szövegesen összekapcsol egy olyan mintát, amelynek minden állításához ténylegesen kiválasztott válasz tartozik. A gyakoriság nem diagnózis vagy személyiségpontszám. A hat külön sor kérdésspecifikus gondolatindítót ad, a gyakoribb kapcsolódásokhoz konkrét válaszjegyzetekkel. Az egyetlen felkínált lépés választható. A megoldásnak nincs API-ja, AI-hívása, naplója, mentése vagy kereskedelmi ajánlata; a Hello It’s Me kártyajelentései és spirituális elemei nem kerülnek át.
