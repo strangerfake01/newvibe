@@ -39,13 +39,14 @@ for(const lang of langs){
  if(lang!=="en") assert.ok(!html.includes('href="../catalog/"')&&!html.includes('href="../about/"')&&!html.includes('href="../products/'),lang+" no English-site fallback on local home links");
  const scriptsBase=lang==="en"?"":"../";
  assert.ok(html.includes('src="'+scriptsBase+'checkin-bank.js?v=1"'),lang+" bank script exists");
- assert.ok(html.includes('src="'+scriptsBase+'app.js?v=18"'),lang+" app script exists");
- assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=18"'),lang+" bank loaded first");
+ assert.ok(html.includes('src="'+scriptsBase+'app.js?v=19"'),lang+" app script exists");
+ assert.ok(html.indexOf('src="'+scriptsBase+'checkin-bank.js?v=1"')<html.indexOf('src="'+scriptsBase+'app.js?v=19"'),lang+" bank loaded first");
  const ids=["quizSession","quizCard","quizResult","startQuiz","quizAgain","quizBack","quizCount","quizProgress","quizQuestion","quizOptions","resultTitle","resultText","resultQuestion","resultPattern","resultStep","resultDepth","resultAnswers"];
  for(const id of ids) assert.ok(html.includes('id="'+id+'"'),lang+" required control "+id);
  const dom=Object.fromEntries(ids.map(id=>[id,element(id)]));
  dom.quizSession.hidden=true;dom.quizCard.hidden=true;dom.quizResult.hidden=true;
  const settings=new Map();
+ let drawn=bank.questions[lang].slice(0,6);
  const context={
   document:{
    documentElement:{lang},
@@ -53,7 +54,7 @@ for(const lang of langs){
    querySelectorAll(selector){assert.equal(selector,"a[hreflang]");return []},
    createElement(type){assert.ok(["button","li","p","strong"].includes(type));return element(type)}
   },
-  globalThis:{fepCheckinBank:{drawSix:locale=>bank.questions[locale].slice(0,6)}},
+  globalThis:{fepCheckinBank:{drawSix:locale=>{assert.equal(locale,lang);return drawn}}},
   localStorage:{setItem(k,v){settings.set(k,v)}},
   matchMedia(){return {matches:false}},
   console
@@ -101,5 +102,31 @@ for(const lang of langs){
  assert.equal(dom.quizCount.textContent,"1 / 6",lang+" restarts fresh six");
  assert.equal(dom.quizCard.hidden,false);
  assert.equal(dom.quizResult.hidden,true);
+ const exampleIds=["q05","q06","q09","q20","q26","q01"];
+ drawn=exampleIds.map(id=>bank.questions[lang].find(q=>q.id===id));
+ function finish(choices){
+  dom.quizAgain.click();
+  choices.forEach(i=>dom.quizOptions.children[i].click());
+  const notes=dom.resultAnswers.children.map(li=>li.children[2].textContent);
+  assert.equal(new Set(notes).size,6,lang+" six distinct answer notes");
+  assert.deepEqual(dom.resultAnswers.children.map(li=>li.children[1].textContent),drawn.map((q,i)=>q.choices[choices[i]]));
+  assert.ok([dom.resultText,dom.resultStep,dom.resultQuestion,dom.resultPattern].every(el=>el.textContent.length>15&&!el.textContent.includes("{")));
+  assert.equal(settings.size,0);
+  return [dom.resultText.textContent,dom.resultPattern.textContent];
+ }
+ const exact=finish([0,2,1,0,0,0]);
+ const noQuiet=finish([0,2,1,0,0,1]);
+ assert.equal(noQuiet[0],exact[0],lang+" unrelated change keeps the grounded summary");
+ assert.notEqual(noQuiet[1],exact[1],lang+" removed evidence is no longer asserted");
+ const other=finish([3,3,3,3,3,3]);
+ assert.notEqual(other[0],exact[0],lang+" a different answer set yields a different story");
+ if(lang==="hu"){
+  assert.match(exact[0],/pluszfeladatokat/);
+  assert.match(exact[1],/bizonytalanság nem kudarc/);
+  assert.match(exact[1],/megkönnyebbülés/);
+  assert.doesNotMatch(noQuiet[1],/megkönnyebbülés/);
+ }
+ for(let n=0;n<4096;n++)finish(Array.from({length:6},(_,i)=>(n>>(i*2))&3));
+
 }
 console.log("Four localized interactive homepages: starts, 6 random questions, back/forward, results, restart and privacy OK");
