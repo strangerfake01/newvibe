@@ -1,6 +1,6 @@
 # For Every Path
 
-> For Every Path is a publishing project by Sajbán-Frőhner Alexandra, developed under the Diófa Műhely Kóka imprint. It creates Hungarian conversation cards, journals, planners, stories and printable colouring cards for families, adults and teachers.
+> Hungarian conversation cards, journals, planners and printable colouring activities by Sajbán-Frőhner Alexandra for families, adults and teachers. For Every Path is the publishing project of the Diófa Műhely Kóka imprint.
 
 Canonical website: https://www.foreverypath.com/
 Machine-readable publication directory: https://www.foreverypath.com/publication-directory.json
@@ -12,10 +12,13 @@ The website is available in English, Hungarian, German and French. The publicati
 
 ## EN
 
-For Every Path is a publishing project by Sajbán-Frőhner Alexandra, developed under the Diófa Műhely Kóka imprint. It creates Hungarian conversation cards, journals, planners, stories and printable colouring cards for families, adults and teachers.
+Hungarian conversation cards, journals, planners and printable colouring activities by Sajbán-Frőhner Alexandra for families, adults and teachers.
+
+Sajbán-Frőhner Alexandra creates and edits them under the Diófa Műhely Kóka imprint. Drawing on everyday experiences, she combines reflection questions with ideas and activities readers can adapt. The publications are not professional advice or a substitute for therapy.
 
 - https://www.foreverypath.com/catalog/
 - https://www.foreverypath.com/about/
+- https://www.foreverypath.com/about/#about-in-brief
 
 - Helyed van köztünk: https://www.foreverypath.com/products/helyed-van-koztunk.html
 - Reformed Christmas colouring cards: https://www.foreverypath.com/products/reformatus-karacsonyi-szinezokartyak.html
@@ -41,10 +44,13 @@ For Every Path is a publishing project by Sajbán-Frőhner Alexandra, developed 
 
 ## HU
 
-A For Every Path Sajbán-Frőhner Alexandra kiadványprojektje, a Diófa Műhely Kóka megnevezés alatt. Magyar nyelvű beszélgetőkártyákat, naplókat, tervezőket, meséket és nyomtatható színezőkártyákat készít családoknak, felnőtteknek és pedagógusoknak.
+Sajbán-Frőhner Alexandra magyar nyelvű beszélgetőkártyái, naplói, tervezői és nyomtatható színezői családoknak, felnőtteknek és pedagógusoknak.
+
+Sajbán-Frőhner Alexandra készíti és szerkeszti őket a Diófa Műhely Kóka név alatt. Hétköznapi tapasztalatokból indul ki: kérdéseket, ötleteket és a saját helyzetedre alakítható feladatokat állít össze. A kiadványok nem helyettesítik a szakmai segítséget vagy a terápiát.
 
 - https://www.foreverypath.com/hu/catalog/
 - https://www.foreverypath.com/hu/about/
+- https://www.foreverypath.com/hu/about/#about-in-brief
 
 - Helyed van köztünk: https://www.foreverypath.com/hu/products/helyed-van-koztunk.html
 - Református karácsonyi színezőkártyák: https://www.foreverypath.com/hu/products/reformatus-karacsonyi-szinezokartyak.html
@@ -70,10 +76,13 @@ A For Every Path Sajbán-Frőhner Alexandra kiadványprojektje, a Diófa Műhely
 
 ## DE
 
-For Every Path ist das Publikationsprojekt von Sajbán-Frőhner Alexandra unter dem Werkstattnamen Diófa Műhely Kóka. Es entstehen ungarischsprachige Gesprächskarten, Tagebücher, Planer, Geschichten und druckbare Ausmalkarten für Familien, Erwachsene und Lehrkräfte.
+Ungarische Gesprächskarten, Journale, Planer und Ausmalvorlagen von Sajbán-Frőhner Alexandra für Familien, Erwachsene und Lehrkräfte.
+
+Sajbán-Frőhner Alexandra gestaltet und redigiert sie unter dem Namen Diófa Műhely Kóka. Aus Alltagserfahrungen entwickelt sie Fragen, Anregungen und Aufgaben, die du an deine eigene Situation anpassen kannst. Die Publikationen ersetzen keine fachliche Beratung oder Therapie.
 
 - https://www.foreverypath.com/de/catalog/
 - https://www.foreverypath.com/de/about/
+- https://www.foreverypath.com/de/about/#about-in-brief
 
 - Helyed van köztünk: https://www.foreverypath.com/de/products/helyed-van-koztunk.html
 - Reformierte Weihnachts-Ausmalkarten: https://www.foreverypath.com/de/products/reformatus-karacsonyi-szinezokartyak.html
@@ -99,10 +108,13 @@ For Every Path ist das Publikationsprojekt von Sajbán-Frőhner Alexandra unter 
 
 ## FR
 
-For Every Path est le projet éditorial de Sajbán-Frőhner Alexandra, sous le nom d’atelier Diófa Műhely Kóka. Il propose en hongrois des cartes de conversation, des carnets, des agendas, des histoires et des cartes à colorier à imprimer, pour les familles, les adultes et le personnel enseignant.
+Cartes de conversation, journaux, agendas et coloriages à imprimer en hongrois, créés par Sajbán-Frőhner Alexandra pour les familles, les adultes et le corps enseignant.
+
+Sajbán-Frőhner Alexandra les crée et les édite sous le nom Diófa Műhely Kóka. À partir d’expériences du quotidien, elle propose des questions, des pistes et des activités à adapter à ta situation. Ces publications ne remplacent ni un accompagnement professionnel ni une thérapie.
 
 - https://www.foreverypath.com/fr/catalog/
 - https://www.foreverypath.com/fr/about/
+- https://www.foreverypath.com/fr/about/#about-in-brief
 
 - Helyed van köztünk: https://www.foreverypath.com/fr/products/helyed-van-koztunk.html
 - Cartes de Noël à colorier : tradition réformée: https://www.foreverypath.com/fr/products/reformatus-karacsonyi-szinezokartyak.html
