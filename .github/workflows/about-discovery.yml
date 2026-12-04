@@ -1,0 +1,44 @@
+name: Author profile and discovery checks
+on:
+  pull_request:
+    paths:
+      - 'about/**'
+      - '*/about/**'
+      - 'publication-directory.json'
+      - 'llms.txt'
+      - 'ai.txt'
+      - 'sitemap.xml'
+      - 'scripts/about-discovery-*'
+      - '.github/workflows/about-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'search/fep-alexandra-profile'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate translations, search discovery and protected source
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach /tmp/fep-about-base "$BASE_SHA"
+          python3 scripts/search-publication-qa.py /tmp/fep-about-base
+          python3 scripts/about-discovery-qa.py /tmp/fep-about-base
+      - run: npm install --no-save --no-audit playwright@1.60.0
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Check responsive layout and visible answers
+        env:
+          FEP_ABOUT_ENGINE: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 4222 >/tmp/fep-about-http.log 2>&1 &
+          node scripts/about-discovery-browser.cjs

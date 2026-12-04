@@ -9,7 +9,9 @@
     "roles": [
       "creator",
       "editor"
-    ]
+    ],
+    "id": "https://www.foreverypath.com/#creator",
+    "portrait": "https://www.foreverypath.com/assets/portraits/alexandra-sajban-frohner.webp"
   },
   "siteLanguages": [
     "en",
@@ -33,7 +35,7 @@
       "home": "https://www.foreverypath.com/",
       "catalogue": "https://www.foreverypath.com/catalog/",
       "about": "https://www.foreverypath.com/about/",
-      "description": "For Every Path is a publishing project by Sajbán-Frőhner Alexandra, developed under the Diófa Műhely Kóka imprint. It creates Hungarian conversation cards, journals, planners, stories and printable colouring cards for families, adults and teachers.",
+      "description": "Hungarian conversation cards, journals, planners and printable colouring activities by Sajbán-Frőhner Alexandra for families, adults and teachers.",
       "answers": [
         {
           "question": "What language are the publications in?",
@@ -47,13 +49,35 @@
           "question": "Where are printed editions delivered?",
           "answer": "The order form lists shipping options for Hungary. Delivery to other countries is arranged individually. Printable PDFs are sent by email."
         }
-      ]
+      ],
+      "creatorProfile": {
+        "url": "https://www.foreverypath.com/about/",
+        "summary": "Meet Sajbán-Frőhner Alexandra, creator of For Every Path. Her Hungarian journals, planners and cards offer practical questions and activities for everyday life.",
+        "answers": [
+          {
+            "question": "Who creates the For Every Path publications?",
+            "answer": "Sajbán-Frőhner Alexandra creates and edits them under the Diófa Műhely Kóka imprint. Drawing on everyday experiences, she combines reflection questions with ideas and activities readers can adapt. The publications are not professional advice or a substitute for therapy."
+          },
+          {
+            "question": "What language are the publications in?",
+            "answer": "The publications are in Hungarian, including printable editions. The website is available in English, Hungarian, German and French; these are website languages, not translated editions."
+          },
+          {
+            "question": "How do I get a printable edition?",
+            "answer": "Request it through the order form. After confirmation, the PDF is sent by email, not downloaded directly from the website. You can print only the pages you need for personal use."
+          },
+          {
+            "question": "Where are printed editions delivered?",
+            "answer": "The order form lists shipping options for Hungary. Delivery to other countries is arranged individually. Printable PDFs are sent by email."
+          }
+        ]
+      }
     },
     "hu": {
       "home": "https://www.foreverypath.com/hu/",
       "catalogue": "https://www.foreverypath.com/hu/catalog/",
       "about": "https://www.foreverypath.com/hu/about/",
-      "description": "A For Every Path Sajbán-Frőhner Alexandra kiadványprojektje, a Diófa Műhely Kóka megnevezés alatt. Magyar nyelvű beszélgetőkártyákat, naplókat, tervezőket, meséket és nyomtatható színezőkártyákat készít családoknak, felnőtteknek és pedagógusoknak.",
+      "description": "Sajbán-Frőhner Alexandra magyar nyelvű beszélgetőkártyái, naplói, tervezői és nyomtatható színezői családoknak, felnőtteknek és pedagógusoknak.",
       "answers": [
         {
           "question": "Milyen nyelvűek a kiadványok?",
@@ -67,13 +91,35 @@
           "question": "Hová szállítják a nyomtatott kiadványokat?",
           "answer": "A rendelési űrlap magyarországi szállítási lehetőségeket mutat. Más országba a szállítást egyedileg egyeztetjük. A nyomtatható PDF-ek e-mailben érkeznek."
         }
-      ]
+      ],
+      "creatorProfile": {
+        "url": "https://www.foreverypath.com/hu/about/",
+        "summary": "Sajbán-Frőhner Alexandra, a For Every Path alkotója. Magyar nyelvű naplók, tervezők és kártyák hétköznapi kérdésekkel és kipróbálható feladatokkal.",
+        "answers": [
+          {
+            "question": "Ki készíti a For Every Path kiadványait?",
+            "answer": "Sajbán-Frőhner Alexandra készíti és szerkeszti őket a Diófa Műhely Kóka név alatt. Hétköznapi tapasztalatokból indul ki: kérdéseket, ötleteket és a saját helyzetedre alakítható feladatokat állít össze. A kiadványok nem helyettesítik a szakmai segítséget vagy a terápiát."
+          },
+          {
+            "question": "Milyen nyelvűek a kiadványok?",
+            "answer": "A kiadványok és a nyomtatható változatok magyar nyelvűek. Az oldal angolul, magyarul, németül és franciául olvasható; ezek a weboldal nyelvei, nem lefordított kiadások."
+          },
+          {
+            "question": "Hogyan kapom meg a nyomtatható kiadványt?",
+            "answer": "A rendelési űrlapon adhatod le az igényedet. Visszaigazolás után e-mailben kapod meg a PDF-et, nem közvetlen letöltéssel. Személyes használatra elég azokat az oldalakat kinyomtatnod, amelyekre szükséged van."
+          },
+          {
+            "question": "Hová szállítják a nyomtatott kiadványokat?",
+            "answer": "A rendelési űrlap magyarországi szállítási lehetőségeket mutat. Más országba a szállítást egyedileg egyeztetjük. A nyomtatható PDF-ek e-mailben érkeznek."
+          }
+        ]
+      }
     },
     "de": {
       "home": "https://www.foreverypath.com/de/",
       "catalogue": "https://www.foreverypath.com/de/catalog/",
       "about": "https://www.foreverypath.com/de/about/",
-      "description": "For Every Path ist das Publikationsprojekt von Sajbán-Frőhner Alexandra unter dem Werkstattnamen Diófa Műhely Kóka. Es entstehen ungarischsprachige Gesprächskarten, Tagebücher, Planer, Geschichten und druckbare Ausmalkarten für Familien, Erwachsene und Lehrkräfte.",
+      "description": "Ungarische Gesprächskarten, Journale, Planer und Ausmalvorlagen von Sajbán-Frőhner Alexandra für Familien, Erwachsene und Lehrkräfte.",
       "answers": [
         {
           "question": "In welcher Sprache sind die Publikationen?",
@@ -87,13 +133,35 @@
           "question": "Wohin werden gedruckte Publikationen geliefert?",
           "answer": "Das Bestellformular zeigt die Versandoptionen für Ungarn. Lieferungen in andere Länder klären wir individuell. Druckbare PDFs kommen per E-Mail."
         }
-      ]
+      ],
+      "creatorProfile": {
+        "url": "https://www.foreverypath.com/de/about/",
+        "summary": "Sajbán-Frőhner Alexandra gestaltet For Every Path: ungarischsprachige Journale, Planer und Karten mit Fragen und praktischen Übungen für den Alltag.",
+        "answers": [
+          {
+            "question": "Wer gestaltet die Publikationen von For Every Path?",
+            "answer": "Sajbán-Frőhner Alexandra gestaltet und redigiert sie unter dem Namen Diófa Műhely Kóka. Aus Alltagserfahrungen entwickelt sie Fragen, Anregungen und Aufgaben, die du an deine eigene Situation anpassen kannst. Die Publikationen ersetzen keine fachliche Beratung oder Therapie."
+          },
+          {
+            "question": "In welcher Sprache erscheinen die Publikationen?",
+            "answer": "Die Publikationen, auch die Druckvorlagen, sind auf Ungarisch. Die Website ist auf Englisch, Ungarisch, Deutsch und Französisch verfügbar; das sind Website-Sprachen, keine übersetzten Ausgaben."
+          },
+          {
+            "question": "Wie bekomme ich eine Ausgabe zum Ausdrucken?",
+            "answer": "Sende eine Anfrage über das Bestellformular. Nach der Bestätigung erhältst du die PDF-Datei per E-Mail; sie wird nicht direkt von der Website heruntergeladen. Für den persönlichen Gebrauch kannst du nur die Seiten drucken, die du brauchst."
+          },
+          {
+            "question": "Wohin werden gedruckte Publikationen geliefert?",
+            "answer": "Das Bestellformular zeigt die Versandoptionen für Ungarn. Lieferungen in andere Länder klären wir individuell. Druckbare PDFs kommen per E-Mail."
+          }
+        ]
+      }
     },
     "fr": {
       "home": "https://www.foreverypath.com/fr/",
       "catalogue": "https://www.foreverypath.com/fr/catalog/",
       "about": "https://www.foreverypath.com/fr/about/",
-      "description": "For Every Path est le projet éditorial de Sajbán-Frőhner Alexandra, sous le nom d’atelier Diófa Műhely Kóka. Il propose en hongrois des cartes de conversation, des carnets, des agendas, des histoires et des cartes à colorier à imprimer, pour les familles, les adultes et le personnel enseignant.",
+      "description": "Cartes de conversation, journaux, agendas et coloriages à imprimer en hongrois, créés par Sajbán-Frőhner Alexandra pour les familles, les adultes et le corps enseignant.",
       "answers": [
         {
           "question": "Dans quelle langue sont les publications ?",
@@ -107,7 +175,29 @@
           "question": "Où les éditions imprimées sont-elles livrées ?",
           "answer": "Le formulaire indique les options de livraison en Hongrie. Pour les autres pays, la livraison est convenue au cas par cas. Les PDF sont envoyés par e-mail."
         }
-      ]
+      ],
+      "creatorProfile": {
+        "url": "https://www.foreverypath.com/fr/about/",
+        "summary": "Sajbán-Frőhner Alexandra crée For Every Path : des journaux, agendas et cartes en hongrois, avec des questions et des activités pour le quotidien.",
+        "answers": [
+          {
+            "question": "Qui crée les publications de For Every Path ?",
+            "answer": "Sajbán-Frőhner Alexandra les crée et les édite sous le nom Diófa Műhely Kóka. À partir d’expériences du quotidien, elle propose des questions, des pistes et des activités à adapter à ta situation. Ces publications ne remplacent ni un accompagnement professionnel ni une thérapie."
+          },
+          {
+            "question": "Dans quelle langue sont les publications ?",
+            "answer": "Les publications, y compris les versions à imprimer, sont en hongrois. Le site est accessible en anglais, hongrois, allemand et français ; ce sont les langues du site, pas des éditions traduites."
+          },
+          {
+            "question": "Comment recevoir une version à imprimer ?",
+            "answer": "Envoie une demande via le formulaire de commande. Après confirmation, tu reçois le PDF par courriel, sans téléchargement direct sur le site. Pour ton usage personnel, tu peux imprimer seulement les pages dont tu as besoin."
+          },
+          {
+            "question": "Où les éditions imprimées sont-elles livrées ?",
+            "answer": "Le formulaire indique les options de livraison en Hongrie. Pour les autres pays, la livraison est convenue au cas par cas. Les PDF sont envoyés par e-mail."
+          }
+        ]
+      }
     }
   },
   "products": [
