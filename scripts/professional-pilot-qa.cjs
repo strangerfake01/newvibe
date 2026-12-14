@@ -24,7 +24,14 @@ const origin=process.env.QA_ORIGIN||'http://127.0.0.1:8138';
     await page.setViewportSize({width,height:900});
     await page.evaluate(()=>document.fonts.ready);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),lang+' overflow at '+width);
+    assert(await page.locator('.fep-skip').evaluate(el=>el.getBoundingClientRect().bottom<=0),lang+' link above header');
+    assert(await page.locator('.pilot-card img').evaluateAll(imgs=>imgs.every(img=>{
+     const {height,width}=img.getBoundingClientRect();
+     return height>=230 && width>=200 && getComputedStyle(img).objectFit==='contain';
+    })),lang+' cover presentation at '+width);
    }
+   await page.locator('.fep-skip').focus();
+   assert(await page.locator('.fep-skip').evaluate(el=>el.getBoundingClientRect().top>=0));
    await page.locator('a[data-pilot-select="ami-jo-volt"]').click();
    assert.equal(await page.locator('#pilot-product').inputValue(),'ami-jo-volt');
    await page.locator('[data-pilot-form] button').click();

@@ -1,3 +1,6 @@
+/* Keep the skip link out of the header layout, but available to keyboard users. */
+.fep-pilot-page .fep-skip{position:fixed;top:12px;left:16px;z-index:1000;padding:9px 15px;background:#273238;color:#fff;transform:translateY(calc(-100% - 16px))}
+.fep-pilot-page .fep-skip:focus{transform:none}
 .fep-pilot{max-width:var(--shell);padding-block:clamp(36px,7vw,106px);display:grid;gap:clamp(34px,6vw,84px)}
 .fep-pilot :where(p,h1,h2,h3){margin:0}
 .fep-pilot p{max-width:64ch}
@@ -14,9 +17,10 @@
 .pilot-hero figure img{width:100%;height:auto;max-height:450px;object-fit:contain;display:block}
 .pilot-origin,.pilot-signup{padding:clamp(17px,4vw,44px);border:1px solid var(--line);background:#faf6ee;border-radius:20px}
 .pilot-grid,.pilot-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;width:100%}
-.pilot-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.pilot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .pilot-card,.pilot-steps li{padding:18px;border:1px solid var(--line);border-radius:14px;background:#fffaf0;overflow-wrap:anywhere}
-.pilot-card img{height:142px;width:100%;object-fit:contain}
+.pilot-card img{display:block;width:100%;height:clamp(230px,42vw,350px);object-fit:contain;border-radius:8px;background:#f5eee2}
+@media(max-width:640px){.pilot-grid{grid-template-columns:minmax(0,1fr)}}
 .pilot-card .pilot-use{font-weight:700;color:var(--forest);font-size:.92em}
 .pilot-steps{list-style:none;counter-reset:pilot}
 .pilot-steps li{counter-increment:pilot}
