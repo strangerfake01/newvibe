@@ -680,3 +680,8 @@ CI-kontraktus: a `scripts/card-demo-smoke.cjs` 20 determinisztikus kiválasztás
 
 ## 2026-11-30 – Karácsonyi kiadvány és domain
 A kanonikus cím https://www.foreverypath.com/. A katalógus 10 terméket, 40 termékoldalt és 52 indexelhető lokalizált oldalt tartalmaz. Az új magyar A4-es Karácsonyi történetek kötet 64 oldalas, hét történettel és hét színezővel. A PDF nem publikus; a borító az eredeti PDF-ből származik. A favicon a feltöltött embléma, az OG-kép a kollekció illusztratív csoportképe. A korábbi kilenctermékes állapot történeti adat; az új kiadvány szakmai jóváhagyása és készlete külön igazolandó.
+
+
+## Diófa Műhely Kóka: logó és megosztás
+
+A weboldalon kizárólag az új diófás arculati jel használandó, a régi végtelenjel nem logó vagy előnézeti kép. A fejléc és a lábléc jelének forrása az `assets/diofa-muhely-koka-mark.webp`. A böngészőikon, az Apple-ikon és a szakmai aloldalak megosztási képe ugyanezt a jelet használja; a szakmai aloldalak mind a négy nyelven a `diofa-muhely-koka-share.jpg` megosztási képre mutatnak.

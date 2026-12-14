@@ -36,6 +36,16 @@ def main():
     assert actual.ico.sizes() == set(sizes)
     for size in sizes:
         assert not ImageChops.difference(expected.ico.getimage(size).convert('RGB'),actual.ico.getimage(size).convert('RGB')).getbbox(), size
+    card = ROOT/'assets/diofa-muhely-koka-share.jpg'
+    assert Image.open(card).size == (1200,630), card
+    assert (ROOT/'assets/newvibe-og.jpg').read_bytes() == card.read_bytes()
+    assert Image.open(ROOT/'apple-touch-icon.png').size == (180,180)
+    for locale in ('','hu','de','fr'):
+        s = (ROOT/locale/'professionals/index.html').read_text()
+        url = 'https://www.foreverypath.com/assets/diofa-muhely-koka-share.jpg'
+        assert f'property="og:image" content="{url}"' in s, locale
+        assert f'name="twitter:image" content="{url}"' in s, locale
+        assert 'rel="apple-touch-icon" href="/apple-touch-icon.png"' in s, locale
     pages = 0
     for p in ROOT.rglob('*.html'):
         if any(part.startswith('.') or part == 'node_modules' for part in p.relative_to(ROOT).parts):
