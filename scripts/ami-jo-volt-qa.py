@@ -37,6 +37,8 @@ for l,prefix in paths.items():
  assert not re.search(r'(href|src)="[^"]+\.pdf(?:[?#][^"]*)?"',s)
  alt=dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"',s))
  assert alt=={**{k:origin+f'{v}/products/{slug}.html' for k,v in paths.items()},'x-default':origin+f'/products/{slug}.html'}
+ assert '/order-intake.js' not in s and '/order-config.js' not in s
+ assert next(x for x in g(s) if x['@type']=='BreadcrumbList')['itemListElement'][-1]['name']==re.search(r'<h1>(.*?)</h1>',s)[1]
  graph=g(s); page=next(x for x in graph if x['@type']=='WebPage')
  assert page['name']==re.search(r'<title>(.*?)</title>',s)[1] and page['url']==origin+route
  pr=next(x for x in graph if x['@type']=='Product')
