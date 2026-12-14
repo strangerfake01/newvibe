@@ -946,6 +946,44 @@
       },
       "cardCount": 40,
       "printableSheets": 10
+    },
+    {
+      "id": "ami-jo-volt",
+      "sourceLanguage": "hu",
+      "formats": [
+        {
+          "id": "pdf",
+          "price": null,
+          "delivery": "email"
+        }
+      ],
+      "image": "https://www.foreverypath.com/assets/ami-jo-volt-cover.webp",
+      "localizations": {
+        "hu": {
+          "url": "https://www.foreverypath.com/hu/products/ami-jo-volt.html",
+          "name": "Ami jó volt – Hálanapló 10–14 éveseknek",
+          "description": "Magyar nyelvű, 92 oldalas, nyomtatható A5-ös hálanapló 10–14 éveseknek, 30 naplóalkalommal és 10 színezővel."
+        },
+        "en": {
+          "url": "https://www.foreverypath.com/products/ami-jo-volt.html",
+          "name": "Ami jó volt – Gratitude journal for ages 10–14",
+          "description": "A printable, 92-page A5 gratitude journal in Hungarian for ages 10–14, with 30 journal sessions and 10 colouring pages."
+        },
+        "de": {
+          "url": "https://www.foreverypath.com/de/products/ami-jo-volt.html",
+          "name": "Ami jó volt – Dankbarkeitstagebuch für 10- bis 14-Jährige",
+          "description": "Ungarisches Dankbarkeitstagebuch für 10- bis 14-Jährige: 92 Seiten im A5-Format zum Ausdrucken, mit 30 Tagebuchmomenten und 10 Ausmalbildern."
+        },
+        "fr": {
+          "url": "https://www.foreverypath.com/fr/products/ami-jo-volt.html",
+          "name": "Ami jó volt – Journal de gratitude pour les 10–14 ans",
+          "description": "Journal de gratitude en hongrois pour les 10–14 ans : 92 pages A5 à imprimer, 30 moments d’écriture et 10 coloriages."
+        }
+      },
+      "numberOfPages": 92,
+      "ageRange": "10–14",
+      "journalSessions": 30,
+      "colouringPages": 10
     }
   ]
 }

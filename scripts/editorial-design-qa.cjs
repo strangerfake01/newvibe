@@ -90,7 +90,8 @@ async function screenshots(page,base,tag,paths){
        return {equalWidth:widths.length>0&&widths.every(w=>Math.abs(w-widths[0])<1),rowsFit:[...groups.values()].every(h=>h.every(v=>Math.abs(v-h[0])<1)),info,covers,invalid,maxGap:Math.max(...gaps)};
       });
       check(data.equalWidth&&data.rowsFit,lang+' aligned card widths and natural rows @ '+width);
-      check(data.info===11&&data.covers===11&&!data.invalid,lang+' original covers and rich facts @ '+width);
+      const coverCount=11+await p.locator('.fep-card img[src="/assets/ami-jo-volt-cover.webp"]').count();
+      check(data.info===coverCount&&data.covers===coverCount&&!data.invalid,lang+' original covers and rich facts @ '+width);
       check(data.maxGap<=(width<600?36:92),lang+' bounded compact information-to-action gap @ '+width+' '+JSON.stringify(data));
      } else if (await p.locator('script[src*="catalogue-card-layout"]').count()) {
       await p.waitForFunction(()=>document.querySelector('.fep-catalog')?.style.getPropertyValue('--fep-card-shared-height'),{},{timeout:5000});
@@ -99,7 +100,11 @@ async function screenshots(page,base,tag,paths){
      }
     }
    }
-   if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();
+   if(route==='products/ami-jo-volt.html'){
+    const enquiry=p.locator('#preorder .fep-preorder-action');
+    await enquiry.waitFor();
+    check(await enquiry.getAttribute('href')===prefix+'order/?product=ami-jo-volt&format=pdf',lang+' journal links to localized PDF enquiry');
+   }else if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();
    if(route==='order/')await p.locator('#order-cart form').waitFor();
    for(const width of widths){
     await p.setViewportSize({width,height:900});

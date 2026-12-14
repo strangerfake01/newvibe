@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    if: github.head_ref == 'fix/fep-alexandra-welcome' || github.head_ref == 'feature/fep-alexandra-original' || github.head_ref == 'feature/fep-alexandra-introduction' || github.head_ref == 'design/editorial-paper' || github.head_ref == 'design/fep-collection-hero' || github.head_ref == 'design/fep-tabletop-hero' || github.head_ref == 'design/fep-storybook' || (github.head_ref == 'design/fep-watercolor-canvas' || github.head_ref == 'design/fep-watercolor-wave') || github.head_ref == 'design/fep-checkin-ending' || (github.head_ref == 'feature/fep-answer-reflection' || github.head_ref == 'feature/fep-checkin-context') || github.head_ref == 'design/fep-catalog-cover-notes' || github.head_ref == 'design/fep-mobile-header' || github.head_ref == 'feature/fep-contact-disclosure' || github.head_ref == 'fix/fep-footer-privacy' || github.head_ref == 'feature/fep-publication-discovery' || github.head_ref == 'fix/fep-brand-wrap' || github.head_ref == 'fix/fep-compact-catalogue' || (github.head_ref == 'feature/diofa-koka-printables' || github.head_ref == 'feature/diofa-koka-printables-2' || github.head_ref == 'feature/diofa-koka-printables-3')
+    if: github.head_ref == 'feature/ami-jo-volt-naplo' || github.head_ref == 'fix/fep-alexandra-welcome' || github.head_ref == 'feature/fep-alexandra-original' || github.head_ref == 'feature/fep-alexandra-introduction' || github.head_ref == 'design/editorial-paper' || github.head_ref == 'design/fep-collection-hero' || github.head_ref == 'design/fep-tabletop-hero' || github.head_ref == 'design/fep-storybook' || (github.head_ref == 'design/fep-watercolor-canvas' || github.head_ref == 'design/fep-watercolor-wave') || github.head_ref == 'design/fep-checkin-ending' || (github.head_ref == 'feature/fep-answer-reflection' || github.head_ref == 'feature/fep-checkin-context') || github.head_ref == 'design/fep-catalog-cover-notes' || github.head_ref == 'design/fep-mobile-header' || github.head_ref == 'feature/fep-contact-disclosure' || github.head_ref == 'fix/fep-footer-privacy' || github.head_ref == 'feature/fep-publication-discovery' || github.head_ref == 'fix/fep-brand-wrap' || github.head_ref == 'fix/fep-compact-catalogue' || (github.head_ref == 'feature/diofa-koka-printables' || github.head_ref == 'feature/diofa-koka-printables-2' || github.head_ref == 'feature/diofa-koka-printables-3')
     strategy:
       fail-fast: false
       matrix:
@@ -35,9 +35,16 @@ jobs:
           git worktree add --detach /tmp/fep-base "$BASE_SHA"
           if [ "$GITHUB_HEAD_REF" = "feature/fep-publication-discovery" ]; then
             python3 scripts/search-publication-qa.py /tmp/fep-base
+          elif [ "$GITHUB_HEAD_REF" = "feature/ami-jo-volt-naplo" ]; then
+            python3 scripts/ami-jo-volt-qa.py /tmp/fep-base
           else
             python3 scripts/editorial-integrity-qa.py /tmp/fep-base
           fi
+      - name: Verify the new edition and non-binding PDF enquiry
+        if: github.head_ref == 'feature/ami-jo-volt-naplo'
+        run: |
+          python3 -m http.server 8137 --bind 127.0.0.1 >/tmp/ami-fep-http.log 2>&1 &
+          node scripts/ami-jo-volt-browser.cjs
       - name: Verify the localized colouring-card order handoff
         if: (github.head_ref == 'feature/diofa-koka-printables' || github.head_ref == 'feature/diofa-koka-printables-2' || github.head_ref == 'feature/diofa-koka-printables-3')
         run: node scripts/koka-colouring-qa.cjs

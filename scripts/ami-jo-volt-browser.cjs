@@ -1,0 +1,8 @@
+const pw=require('playwright'); const chromium=pw[process.env.QA_ENGINE==='edge'?'chromium':(process.env.QA_ENGINE||'chromium')];
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,...(process.env.QA_ENGINE==='edge'?{channel:'msedge'}:{})});
+let hits=0, writes=0; for(const width of [390,1440]) { const p=await browser.newPage({viewport:{width,height:900}});await p.route('**/*',async r=>{if(r.request().method()==='POST'){writes++;return r.abort()} if(!r.request().url().startsWith('http://127.0.0.1:8137/'))return r.abort();return r.continue()});for(const l of ['', '/hu','/de','/fr']){
+ await p.goto('http://127.0.0.1:8137'+l+'/catalog/'); const card=p.locator('article').filter({has:p.locator('a[href="'+l+'/products/ami-jo-volt.html"]')});assert.equal(await card.count(),1);
+ await card.locator('.fep-card-action').click(); assert.equal(await p.locator('h1').count(),1);await p.locator('img[src="/assets/ami-jo-volt-cover.webp"]').waitFor();await p.waitForFunction(()=>document.querySelector('img[src="/assets/ami-jo-volt-cover.webp"]')?.naturalWidth>0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await p.locator('.fep-preorder-action').click();assert(p.url().includes('product=ami-jo-volt&format=pdf'));await p.waitForFunction(()=>[...document.querySelectorAll('select')].some(s=>s.value==='ami-jo-volt')&&[...document.querySelectorAll('select')].some(s=>s.value==='pdf'));hits++;
+ }await p.close();}assert.equal(writes,0);await browser.close();console.log(hits+' localized routes passed; display, cart preselection and no live submission');})().catch(e=>{console.error(e);process.exit(1)});
