@@ -99,7 +99,11 @@ async function screenshots(page,base,tag,paths){
      }
     }
    }
-   if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();
+   if(route==='products/ami-jo-volt.html'){
+    const enquiry=p.locator('#preorder .fep-preorder-action');
+    await enquiry.waitFor();
+    check(await enquiry.getAttribute('href')===prefix+'order/?product=ami-jo-volt&format=pdf',lang+' journal links to localized PDF enquiry');
+   }else if(route.startsWith('products/'))await p.locator('#preorder form').waitFor();
    if(route==='order/')await p.locator('#order-cart form').waitFor();
    for(const width of widths){
     await p.setViewportSize({width,height:900});

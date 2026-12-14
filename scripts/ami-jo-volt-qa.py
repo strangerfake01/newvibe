@@ -52,7 +52,7 @@ for l,prefix in paths.items():
 for a in base.rglob('*'):
  if not a.is_file() or a.name=='.git':continue
  k=a.relative_to(base).as_posix()
- if k in ['catalog.json','publication-directory.json','sitemap.xml','llms.txt','ai.txt','.github/workflows/editorial-qa.yml'] or k.endswith('catalog/index.html'):continue
+ if k in ['catalog.json','publication-directory.json','sitemap.xml','llms.txt','ai.txt','scripts/editorial-design-qa.cjs','.github/workflows/editorial-qa.yml'] or k.endswith('catalog/index.html'):continue
  assert (root/k).read_bytes()==a.read_bytes(),k
 assert not {x.relative_to(root) for x in root.rglob('*.pdf')}-{x.relative_to(base) for x in base.rglob('*.pdf')}
 print('22 editions, 100 sitemap URLs, four localized cards and pages; checkout, old editions and private-PDF boundary preserved.')
