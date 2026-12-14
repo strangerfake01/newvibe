@@ -20,7 +20,7 @@
 .pilot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .pilot-card,.pilot-steps li{padding:18px;border:1px solid var(--line);border-radius:14px;background:#fffaf0;overflow-wrap:anywhere}
 .pilot-card img{display:block;width:100%;height:clamp(230px,42vw,350px);object-fit:contain;border-radius:8px;background:#f5eee2}
-.pilot-card img.pilot-mockup{height:auto;aspect-ratio:auto;background:transparent}
+.pilot-card img.pilot-mockup{height:auto;aspect-ratio:auto 4 / 3;background:transparent}
 @media(max-width:640px){.pilot-grid{grid-template-columns:minmax(0,1fr)}}
 .pilot-card .pilot-use{font-weight:700;color:var(--forest);font-size:.92em}
 .pilot-steps{list-style:none;counter-reset:pilot}
