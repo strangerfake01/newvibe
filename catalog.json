@@ -698,6 +698,45 @@
           "delivery": "email"
         }
       ]
+    },
+    {
+      "id": "ami-jo-volt",
+      "slug": "ami-jo-volt",
+      "titles": {
+        "hu": "Ami jó volt – Hálanapló 10–14 éveseknek",
+        "en": "Ami jó volt – Gratitude journal for ages 10–14",
+        "de": "Ami jó volt – Dankbarkeitstagebuch für 10- bis 14-Jährige",
+        "fr": "Ami jó volt – Journal de gratitude pour les 10–14 ans"
+      },
+      "original_language": "hu",
+      "publication_imprint": "Diófa Műhely Kóka",
+      "editor": "Sajbán-Frőhner Alexandra",
+      "production_status": "digital_pdf_source_available",
+      "format": "A5",
+      "number_of_pages": 92,
+      "age_range": "10–14",
+      "journal_sessions": 30,
+      "colouring_pages": 10,
+      "content_description": "A printable, 92-page A5 gratitude journal in Hungarian for ages 10–14, with 30 journal sessions and 10 colouring pages.",
+      "image_path": "assets/ami-jo-volt-cover.webp",
+      "image_type": "edition_pdf_cover",
+      "image_provenance": "AI-assisted editorial cover taken from the supplied edition, not a physical product photo",
+      "shop_url": null,
+      "price": null,
+      "category_id": "naplok-tervezok",
+      "purchase_formats": [
+        {
+          "id": "pdf",
+          "price": null,
+          "delivery": "email"
+        }
+      ],
+      "preorder_request": {
+        "status": "accepted_by_email",
+        "email": "diofamuhelykozosseg@gmail.com",
+        "confirmation_required": true,
+        "request_not_binding_without_confirmation": true
+      }
     }
   ],
   "collection_image": "assets/fep-collection-concept.webp",
@@ -730,7 +769,8 @@
         "lepesrol-lepesre-2027",
         "tanari-hataridonaplo-2027-szines",
         "tanari-hataridonaplo-2027-letisztult",
-        "veled-a-mindennapokban"
+        "veled-a-mindennapokban",
+        "ami-jo-volt"
       ]
     },
     {
