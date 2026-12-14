@@ -1,0 +1,32 @@
+name: Professional pilot checks
+on:
+  pull_request:
+    paths:
+      - '**/professionals/**'
+      - professional-pilot.*
+      - site-menu.js
+      - scripts/professional-pilot-qa.cjs
+      - .github/workflows/professional-pilot.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-audit playwright@1.60.0
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Check menu, responsive layout and email drafting without sending
+        env:
+          QA_ENGINE: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8138 --bind 127.0.0.1 >/tmp/fep-pilot-http.log 2>&1 &
+          for n in {1..20}; do curl -fsS http://127.0.0.1:8138/professionals/ -o /dev/null && break; sleep .25; done
+          node scripts/professional-pilot-qa.cjs
