@@ -12,7 +12,7 @@ for(const lang of langs){
   assert.ok(text.includes('id="menuToggle"'),filename+" menu button");
   assert.ok(text.includes('class="fep-category-disclosure"'),filename+" product disclosure");
   assert.ok(text.includes('aria-expanded="false"'),filename+" disclosure state");
-  assert.ok(text.includes('viewBox="0 0 72 34"'),filename+" original infinity mark");
+  assert.ok(text.includes('src="/assets/diofa-muhely-koka-mark.webp"'),filename+" Diófa Műhely Kóka mark");
   for(const id of order)assert.ok(text.includes("catalog/#"+id),filename+" dropdown "+id);
    const js=text.match(/src="([^"]*site-menu\.js\?v=[0-9]+)"/);
    const expectedMenuVersion=suffix==="index.html"?3:2;

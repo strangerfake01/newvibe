@@ -1,0 +1,22 @@
+name: Diófa brand consistency
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - assets/diofa-muhely-koka-mark.webp
+      - assets/favicon.png
+      - favicon.ico
+      - scripts/diofa-brand-icons.py
+      - .github/workflows/diofa-brand.yml
+permissions:
+  contents: read
+jobs:
+  verify-brand:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/diofa-brand-icons.py --check
