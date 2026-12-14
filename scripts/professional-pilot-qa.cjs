@@ -36,8 +36,13 @@ const origin=process.env.QA_ORIGIN||'http://127.0.0.1:8138';
       nav.length===4 && nav.every((r,i)=>r.height>=44 && fits(r)&&nav.slice(i+1).every(other=>!overlap(r,other)));
     });
     assert(footer,lang+' footer layout at '+width);
+    assert.equal(await page.locator('.pilot-card img.pilot-mockup').count(),lang==='fr'?0:4);
     assert(await page.locator('.pilot-card img').evaluateAll(imgs=>imgs.every(img=>{
      const {height,width}=img.getBoundingClientRect();
+     if(img.classList.contains('pilot-mockup')){
+      const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'));
+      return w===1120 && h===840 && width>=200 && Math.abs(height-width*h/w)<1;
+     }
      return height>=230 && width>=200 && getComputedStyle(img).objectFit==='contain';
     })),lang+' cover presentation at '+width);
    }
