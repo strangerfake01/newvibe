@@ -36,3 +36,25 @@
 .pilot-small{color:var(--muted);font-size:.92rem}
 .pilot-form [role="status"]:empty{display:none}
 @media(max-width:760px){.pilot-hero,.pilot-origin,.pilot-signup,.pilot-steps{grid-template-columns:1fr}.pilot-hero figure{width:min(72%,320px);justify-self:start}}
+
+/* These pages do not load the catalogue styles. Keep their footer self-contained. */
+.fep-pilot-page .fep-footer{
+  display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,1.35fr) auto;
+  align-items:center;gap:12px clamp(16px,3vw,34px);border-top:1px solid var(--line);
+  padding-block:22px max(24px,env(safe-area-inset-bottom));font-size:.875rem;line-height:1.45
+}
+.fep-pilot-page .fep-footer-identity{
+  display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;color:var(--forest)
+}
+.fep-pilot-page .fep-footer-identity>img{display:block;width:30px;height:auto;grid-area:1/1/span 2}
+.fep-pilot-page .fep-footer-identity>span{grid-column:2;font-size:.81rem;color:var(--muted)}
+.fep-pilot-page .fep-footer-nav{display:flex;flex-wrap:wrap;column-gap:18px}
+.fep-pilot-page .fep-footer a{color:var(--forest);text-underline-offset:.2em}
+.fep-pilot-page .fep-footer-nav>a,.fep-pilot-page .fep-top-link{display:inline-flex;align-items:center;min-height:44px}
+.fep-pilot-page .fep-top-link{gap:7px;justify-self:start}
+.fep-pilot-page .fep-up-icon{display:block;flex:0 0 16px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.fep-pilot-page .fep-footer a:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+@media(max-width:840px){
+  .fep-pilot-page .fep-footer{grid-template-columns:minmax(0,1fr);gap:8px}
+  .fep-pilot-page .fep-footer-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+}

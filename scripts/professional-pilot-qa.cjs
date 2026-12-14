@@ -25,6 +25,17 @@ const origin=process.env.QA_ORIGIN||'http://127.0.0.1:8138';
     await page.evaluate(()=>document.fonts.ready);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),lang+' overflow at '+width);
     assert(await page.locator('.fep-skip').evaluate(el=>el.getBoundingClientRect().bottom<=0),lang+' link above header');
+    const footer=await page.locator('.fep-footer').evaluate(el=>{
+     const mark=el.querySelector('.fep-footer-identity img').getBoundingClientRect();
+     const arrow=el.querySelector('.fep-up-icon');
+     const nav=[...el.querySelectorAll('.fep-footer-nav a')].map(a=>a.getBoundingClientRect());
+     const fits=r=>r.left>=0 && r.right<=innerWidth+1;
+     const overlap=(a,b)=>a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top;
+     return getComputedStyle(el).display==='grid' && mark.width===30 && fits(mark) &&
+      arrow.getBoundingClientRect().width===16 && getComputedStyle(arrow).fill==='none' &&
+      nav.length===4 && nav.every((r,i)=>r.height>=44 && fits(r)&&nav.slice(i+1).every(other=>!overlap(r,other)));
+    });
+    assert(footer,lang+' footer layout at '+width);
     assert(await page.locator('.pilot-card img').evaluateAll(imgs=>imgs.every(img=>{
      const {height,width}=img.getBoundingClientRect();
      return height>=230 && width>=200 && getComputedStyle(img).objectFit==='contain';
