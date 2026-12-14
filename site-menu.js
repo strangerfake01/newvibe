@@ -8,6 +8,21 @@
   const close=document.getElementById("menuClose");
   if(!toggle||!menu||!close)return;
 
+  // Keep the new section in the shared menu on existing catalogue and product pages.
+  if(!menu.querySelector('a[href$="/professionals/"]')){
+    const lang=(document.documentElement.lang||"en").split("-")[0];
+    const label={hu:"Szakembereknek",en:"For professionals",de:"Für Fachkräfte",fr:"Pour les professionnels"};
+    const link=document.createElement("a");
+    link.className="fep-menu-link";
+    link.href=(lang==="en"||!label[lang]?"":"/"+lang)+"/professionals/";
+    const bullet=document.createElement("span");
+    bullet.className="fep-menu-bullet";
+    bullet.setAttribute("aria-hidden","true");bullet.textContent="•";
+    link.append(bullet,document.createTextNode(label[lang]||label.en));
+    const note=menu.querySelector(".menu-note");
+    if(note)note.before(link);
+  }
+
   // Optional editorial moment in the empty half of the menu.
   // Inspired by helloitsme's local random selection and approximate lunar cycle,
   // but deliberately excludes divination, tracking and personal interpretations.
