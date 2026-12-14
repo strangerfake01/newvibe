@@ -8,14 +8,7 @@ slug='karacsonyi-tortenetek'
 old='mesek-a-vilag-korul'
 image='assets/karacsonyi-borito.webp'
 og=origin+'assets/fep-collection-concept.webp'
-screens=list(root.glob('K*22.46.58.png'))
-assert len(screens)==1, screens
-im=Image.open(screens[0]).convert('RGB')
-# Keep the original symbol, trim only the surrounding blank screenshot margin.
-im=im.crop((10,25,88,103))
-im=ImageOps.contain(im,(192,192),Image.Resampling.LANCZOS)
-im.save('assets/favicon.png')
-im.save('favicon.ico',sizes=[(16,16),(32,32),(48,48)])
+# Favicon assets are shared with the rest of the site; keep the current brand.
 cover=Image.open('karacsonyi-borito.png').convert('RGB')
 cover.thumbnail((1000,1500),Image.Resampling.LANCZOS)
 cover.save(image,'WEBP',quality=88)
