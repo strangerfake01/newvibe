@@ -1,0 +1,24 @@
+name: Ami jó volt product checks
+on:
+  pull_request:
+    paths:
+      - '**/products/ami-jo-volt.html'
+      - assets/ami-jo-volt-latvanyterv.jpg
+      - scripts/ami-jo-volt-browser.cjs
+      - .github/workflows/ami-jo-volt-product.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-audit playwright@1.60.0
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8137 --bind 127.0.0.1 >/tmp/ami-fep-http.log 2>&1 &
+          for n in {1..20}; do curl -fsS http://127.0.0.1:8137/products/ami-jo-volt.html -o /dev/null && break; sleep .25; done
+          node scripts/ami-jo-volt-browser.cjs
