@@ -33,7 +33,10 @@ const origin=process.env.QA_ORIGIN||'http://127.0.0.1:8138';
    await page.locator('[data-pilot-form] input').nth(1).fill('sample@pilot-test.invalid');
    await page.locator('[data-pilot-form] input').nth(2).fill('Test role');
    await page.locator('[data-pilot-form] button').click();
-   assert(await page.locator('#pilot-draft').isVisible());
+   await page.locator('#pilot-draft').waitFor({state:'visible',timeout:5000}).catch(async cause=>{
+    const verdict=await page.locator('[data-pilot-form]').evaluate(f=>Array.from(f.elements).map(el=>[el.tagName,el.validity?.valid,el.validationMessage]));
+    throw new Error(lang+' draft not visible: '+JSON.stringify(verdict),{cause});
+   });
    const target=new URL(await page.locator('#pilot-email-link').getAttribute('href'));
    assert.equal(target.protocol,'mailto:');assert.equal(target.pathname,'diofamuhelykozosseg@gmail.com');
    assert.match(target.searchParams.get('body'),/PILOT-SAMPLE[\s\S]*sample@pilot-test\.invalid[\s\S]*Ami jó volt/);
