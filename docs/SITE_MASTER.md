@@ -391,7 +391,7 @@ A site jelenleg statikus HTML/CSS/JavaScript + GitHub Pages alapú, külön weba
 
 ### Strukturált adatok
 
-A jelenlegi oldal a forrásoknak megfelelő **Person, Brand, WebSite, WebPage és Product** objektumokat használhatja, a tényleges HTML-ben jelenlévő és igazolt tulajdonságokkal. `Organization`, `LocalBusiness`, termékár/`Offer`, `AggregateRating`, készlet, intézményi jóváhagyás, szakmai végzettség vagy ügyfélértékelés nem található ki.
+A **Person, Brand, WebSite, WebPage és Product** objektumok kizárólag látható, ellenőrzött tényeket tartalmazhatnak. `Offer` csak akkor tehető a Product objektumba, ha a nyilvános oldalon szereplő ár, pénznem és e-mailes előrendelési feltétel egyezik a `catalog.json` adattal; ez nem állíthat online fizetést vagy visszaigazolt rendelést. A Helyed van köztünk ára 5 999 HUF, ezért mind a négy nyelvi oldal Offer adatot kap. Ahol az ár csak válaszlevélben egyeztetendő, nem kerül Offer az oldalra. `Review` és `AggregateRating` csak valós, nyilvánosan megjelenített vásárlói értékelésből készülhet; ilyen adat jelenleg nincs. Készletet, intézményi jóváhagyást vagy szakmai végzettséget nem találunk ki; `Organization` és `LocalBusiness` csak igazolt jogi tény alapján használható.
 
 A stabil entitások kapcsolata:
 
