@@ -88,7 +88,7 @@ A `catalog.json` globális `email_preorders` blokkja és minden egyes termék `p
 
 - **SEO:** belső linkelés, egyedi oldal-cél, valós terméknév, pontos meta, sitemap, canonical és `hreflang`, valóban elérhető kép/URL.
 - **GEO / AEO / LLM:** rövid, tényszerű meghatározás: *ki készítette, mi ez, kinek, milyen nyelven, milyen stádiumban, hogyan kérhető*. `llms.txt` és `ai.txt` ne ígérjen többet, mint a nyilvános oldal.
-- **Schema:** a `Product` csak dokumentált tényeket írhat le. Amíg nincs hiteles, működő checkout, ár és feltétel, **nincs `Offer`, `AggregateRating`, `OrderAction`, stock claim** pusztán a konverzió kedvéért. A készítő nem válik „Organization”-né bizonyíték nélkül.
+- **Schema:** a `Product` csak dokumentált, a látható oldalon is egyező tényeket írhat le. `Offer` emailes előrendelésnél is használható, ha a tényleges ár, pénznem és előrendelési feltétel igazolt; ez nem jelent webshopos fizetést vagy visszaigazolt rendelést. Ha az ár válaszlevélben egyeztetendő, ne adj meg `Offer`-t. `Review` és `AggregateRating` csak nyilvánosan megjelenített, valódi vásárlói értékelések alapján kerülhet be. Készletet, `OrderAction`-t vagy nem létező értékelést ne állíts. A készítő nem válik „Organization”-né bizonyíték nélkül.
 - **E-E-A-T / AI Trust:** különítsd el az eredeti kéziratot, a szerkesztői feldolgozást és az AI-grafikát. Szakmai, egyházi vagy intézményi jóváhagyás csak ellenőrzött bizonyítékkal.
 - **GDPR:** adatminimalizálás, ne kerüljön fölösleges személyes adat a felületre; a mailto e-mailt a látogató saját levelezőjéből küldi. Kötelező fogyasztóvédelmi és adatkezelési tájékoztatásra a tényleges értékesítés megkezdése előtt legyen jogi ellenőrzés.
 
